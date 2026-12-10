@@ -109,7 +109,29 @@ const opisiMjesta = new Map<string, { naziv?: string; opis: string; veza?: strin
   ['cat-deluxe', { opis: 'Dom Vita Nova za smještaj i brigu o starijim osobama.' }],
   ['hotel-centar', { opis: 'Hotel u središtu Sanskog Mosta, u blizini gradskih sadržaja.' }],
   ['hotel-cat-deluxe', { opis: 'Hotel CAT Deluxe, jedan od smještajnih objekata u Sanskom Mostu.' }],
-  ['plaza', { opis: 'Trgovački centar u Mahali, u blizini natkrivene gradske pijace.' }],
+  ['mala-venecija', {
+    opis: 'Dio Sanskog Mosta gdje se rijeka Zdena grana u nekoliko rukavaca. Zbog rukavaca i malih mostova koji ih prelaze ovaj je kraj dobio nadimak Mala Venecija.',
+    veza: 'https://www.czusk.ba/files/media/pdf/67dd27927f6f06.03909896_ilovepdf_merged%20%281%29.pdf#page=124',
+  }],
+  ['plaza', {
+    opis: 'Vakufski tržni centar s prodavnicama i ugostiteljskim sadržajima. Otvoren je 2023. godine na prostoru stare gradske pijace u Mahali.',
+    veza: 'https://vakuf.ba/bs/aktuelnosti/sanski-most-krajem-aprila-svecano-otvara-vrata-prvog-vakufskog-trznog-centra-u-bih/2168',
+  }],
+  ['pijaca', {
+    naziv: 'Stara pijaca u Mahali',
+    opis: 'Na ovom prostoru u Mahali decenijama je radila gradska pijaca. Na dijelu nekadašnjeg pijačnog prostora danas je vakufski tržni centar Plaza.',
+    veza: 'https://www.akta.ba/vijesti/bih/164377/trzni-vakufski-centar-plaza-u-sanskom-mostu-otvorio-svoja-vrata',
+  }],
+  ['hipodrom', {
+    naziv: 'Hipodrom Šejkovača',
+    opis: 'Konjičko trkalište na Šejkovači u Sanskom Mostu. Na stazi se održavaju galopske konjičke utrke, među njima i Memorijal generala Mehmeda Alagića.',
+    veza: 'https://inmedia.ba/31-godina-slobode/',
+  }],
+  ['bazeni-hipodrom', {
+    naziv: 'Vodeni park',
+    opis: 'Kompleks otvorenih bazena na Šejkovači u Sanskom Mostu.',
+    veza: 'https://www.youtube.com/watch?v=bMTIMk2hKeQ',
+  }],
   ['robot', { opis: 'Prodajni centar trgovačkog lanca Robot u Sanskom Mostu.' }],
   ['kort', { opis: 'Poslovnica trgovačkog lanca KORT u Sanskom Mostu, uz mali park.' }],
   ['seja', { opis: 'Lokalna trgovina SEJA u Sanskom Mostu.' }],
