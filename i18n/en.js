@@ -227,6 +227,7 @@ I18N.en = {
   'nav.label': 'Main',
   'nav.home': 'Home',
   'nav.explore': 'Explore',
+  'nav.map3d': '3D map',
   'nav.plan': 'Visit',
   'nav.history': 'History',
   'nav.archive': 'Archive',

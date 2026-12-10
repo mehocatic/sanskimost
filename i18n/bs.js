@@ -229,6 +229,7 @@ I18N.bs = {
   'nav.label': 'Glavni meni',
   'nav.home': 'Početna',
   'nav.explore': 'Istraži',
+  'nav.map3d': '3D mapa',
   'nav.plan': 'Posjeta',
   'nav.history': 'Historija',
   'nav.archive': 'Arhiv',
