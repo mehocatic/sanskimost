@@ -48,6 +48,7 @@ window.ARCHIVE = {
     {"f": "caplje-1970e", "y": 1970, "cat": "ljudi", "cap": "arh.c.caplje-1970e", "w": 720, "h": 1600, "quiz": false, "yl": "hist.zv.70s"},
     {"f": "izlet-posta-1970", "y": 1970, "cat": "ljudi", "cap": "hist.zv.5.d", "w": 960, "h": 720, "yl": "hist.zv.70s"},
     {"f": "trg-1970", "y": 1970, "cat": "ulice", "cap": "hist.ul.2.c", "w": 836, "h": 529, "place": "trg", "src": "hist.src.postcard", "yl": "arh.y.early70"},
+    {"f": "trnova-1971", "y": 1971, "cat": "ljudi", "cap": "arh.c.trnova-1971", "w": 1254, "h": 1254, "quiz": false},
     {"f": "setnja-1972", "y": 1972, "cat": "ljudi", "cap": "hist.zv.5.g", "w": 843, "h": 528},
     {"f": "slet-1975", "y": 1975, "cat": "ljudi", "cap": "hist.zv.5.b", "w": 905, "h": 594},
     {"f": "stanica-1975", "y": 1975, "cat": "ulice", "cap": "hist.zv.1.c", "w": 684, "h": 553, "place": "stanica", "src": "photogalerija.com"},
