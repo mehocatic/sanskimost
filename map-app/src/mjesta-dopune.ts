@@ -198,7 +198,11 @@ const dodatniOpisi = new Map<string, { opis: string; veza?: string }>([
 ]);
 export function dopuniMjesto(objekat: Objekat): Objekat {
   const { id } = objekat;
-  if (objekat.vrsta === 'Stambena zgrada') return { ...objekat, naziv: 'Stambena zgrada' };
+  if (objekat.vrsta === 'Stambena zgrada') return {
+    ...objekat,
+    naziv: 'Stambena zgrada',
+    dijelovi: id === 'vkb-gradnja' ? obrisZgradeVkb : objekat.dijelovi,
+  };
   if (id === 'sup') return {
     ...objekat,
     vrsta: 'Školska radionica',
