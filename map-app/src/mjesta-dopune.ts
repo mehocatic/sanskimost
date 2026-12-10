@@ -44,7 +44,10 @@ const vrsteObjekata = new Map([
   ['milksan', 'Fabrika'],
   ['kort', 'Trgovina'],
   ['olimpija', 'Bazeni'],
-  ['bazeni-hipodrom', 'Bazeni'],
+  ['plaza', 'Vakufski tržni centar'],
+  ['pijaca', 'Gradska pijaca'],
+  ['hipodrom', 'Konjički sport'],
+  ['bazeni-hipodrom', 'Bazenski kompleks'],
 ]);
 
 const opisiMjesta = new Map<string, { opis: string; veza?: string }>([
