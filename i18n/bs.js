@@ -608,6 +608,7 @@ I18N.bs = {
   // footer
   'footer.country': 'Bosna i Hercegovina',
   'footer.top': 'Na vrh',
+  'footer.support': 'Podrži projekat',
   'footer.credit': 'Dizajn i izrada',
   'footer.pages': 'Stranice',
 

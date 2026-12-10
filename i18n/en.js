@@ -606,6 +606,7 @@ I18N.en = {
   // footer
   'footer.country': 'Bosnia and Herzegovina',
   'footer.top': 'Back to top',
+  'footer.support': 'Support the project',
   'footer.credit': 'Design and development',
   'footer.pages': 'Pages',
 
