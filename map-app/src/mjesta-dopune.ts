@@ -2,7 +2,7 @@ import type { Objekat } from './odabir';
 
 export const centarMostaMulez: [number, number, number] = [11505.7, -13793.2, 760];
 
-// Obris podrucja viseceg mosta u koordinatama modela; prati zaokruzeni dio referentnog kadra.
+// Obris područja visećeg mosta u koordinatama modela; prati zaokruženi dio referentnog kadra.
 const obrisMostaMulez: Objekat['dijelovi'] = [{
   p: [
     [11483.3, -13753.5], [11500.2, -13747.5], [11514.9, -13756.5],
