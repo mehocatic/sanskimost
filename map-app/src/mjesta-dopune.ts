@@ -192,7 +192,7 @@ const dodatniOpisi = new Map<string, { opis: string; veza?: string }>([
     veza: 'https://www.nezavisne.com/novosti/drustvo/Pecina-Dvogrla-u-njedrima-Grmeca-puna-tajni/706744',
   }],
   ['japra-izvor', {
-    opis: 'Izvorisni dio Japre, jedne od rjecica sanskog podrucja.',
+    opis: 'Izvorišni dio Japre, jedne od rječica sanskog područja.',
     veza: 'https://sanskimost.gov.ba/historija-opcine-sanski-most/',
   }],
 ]);
