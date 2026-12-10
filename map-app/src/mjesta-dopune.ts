@@ -219,7 +219,7 @@ export function dopuniMjesto(objekat: Objekat): Objekat {
   const opisPumpe = vrsta === 'Benzinska pumpa' ? 'Benzinska stanica za točenje goriva u Sanskom Mostu.' : undefined;
   return {
     ...objekat,
-    naziv: id === 'konzum' ? 'Konzum i VF' : objekat.naziv,
+    naziv: detalji?.naziv ?? objekat.naziv,
     vrsta,
     dijelovi: id === 'mulez' ? obrisMostaMulez : objekat.dijelovi,
     opis: detalji?.opis || objekat.opis || dopuna?.opis || opisPumpe,
