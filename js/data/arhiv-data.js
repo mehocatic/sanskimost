@@ -45,6 +45,7 @@ window.ARCHIVE = {
     {"f": "lovac-1968", "y": 1968, "cat": "ulice", "cap": "hist.ul.6.a", "w": 727, "h": 460, "place": "lovac", "src": "hist.src.book"},
     {"f": "novine-august-1968", "y": 1968, "cat": "dokumenti", "cap": "hist.zv.4.clip", "w": 720, "h": 1000},
     {"f": "rudnik-lokomotiva", "y": 1968, "cat": "ljudi", "cap": "hist.zv.1.b", "w": 800, "h": 572, "yl": "arh.y.late60"},
+    {"f": "caplje-1970e", "y": 1970, "cat": "ljudi", "cap": "arh.c.caplje-1970e", "w": 720, "h": 1600, "quiz": false, "yl": "hist.zv.70s"},
     {"f": "izlet-posta-1970", "y": 1970, "cat": "ljudi", "cap": "hist.zv.5.d", "w": 960, "h": 720, "yl": "hist.zv.70s"},
     {"f": "trg-1970", "y": 1970, "cat": "ulice", "cap": "hist.ul.2.c", "w": 836, "h": 529, "place": "trg", "src": "hist.src.postcard", "yl": "arh.y.early70"},
     {"f": "setnja-1972", "y": 1972, "cat": "ljudi", "cap": "hist.zv.5.g", "w": 843, "h": 528},
