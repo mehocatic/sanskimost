@@ -172,11 +172,11 @@ const opisiMjesta = new Map<string, { naziv?: string; opis: string; veza?: strin
 ]);
 
 const dodatniOpisi = new Map<string, { opis: string; veza?: string }>([
-  ['blihe', { opis: 'Vodopad na rijeci Blihi visok je oko 56 metara i zasticen je kao spomenik prirode.' }],
-  ['dabarska', { opis: 'Kraska pecina uz izvor rijeke Dabar, s vodom u unutrasnjosti i tragovima praistorijskog zivota.' }],
-  ['hrustovacka', { opis: 'Pecina kod Hrustova u kojoj su pronadeni predmeti iz praistorije, ukljucujuci keramiku vucedolske kulture.' }],
-  ['bobijasko-oko', { opis: 'Okomita kraska jama koja iz pticje perspektive podsjeca na oko.' }],
-  ['tvrdjava-kamengrad', { opis: 'Ostaci srednjovjekovne tvrdave iznad Donjeg Kamengrada. Tvrdava se spominje 1374. godine.' }],
+  ['blihe', { opis: 'Vodopad na rijeci Blihi visok je oko 56 metara i zaštićen je kao spomenik prirode.' }],
+  ['dabarska', { opis: 'Kraška pećina uz izvor rijeke Dabar, s vodom u unutrašnjosti i tragovima praistorijskog života.' }],
+  ['hrustovacka', { opis: 'Pećina kod Hrustova u kojoj su pronađeni predmeti iz praistorije, uključujući keramiku vučedolske kulture.' }],
+  ['bobijasko-oko', { opis: 'Okomita kraška jama koja iz ptičje perspektive podsjeća na oko.' }],
+  ['tvrdjava-kamengrad', { opis: 'Ostaci srednjovjekovne tvrđave iznad Donjeg Kamengrada. Tvrđava se spominje 1374. godine.' }],
   ['musala-kamengrad', { opis: 'Mjesto za molitvu na otvorenom iz osmanskog perioda u Donjem Kamengradu.' }],
   ['susnjar', { opis: 'Memorijalni kompleks na juznoj padini Susnjara posvecen je zrtvama fasistickog terora i borcima Narodnooslobodilacke borbe.' }],
   ['slapovi-sanice', {
