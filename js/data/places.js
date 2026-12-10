@@ -219,10 +219,10 @@ const PLACES = [
     kmKey: "place.km.air",
     see: ["korcanica", "bobijasko-oko"],
     photos: [
-      pic("grmec.jpg", { captionKey: "photo.grmec.view" }),
+      pic("grmec.jpg", { captionKey: "photo.grmec.view" })
       // photos/grmec2.jpg (in originals/) is a duplicate of grmec.jpg (same photo, 1 px taller)
-      // note: none of these photos shows the primeval forest itself (a viewpoint with a table, and a rocky gorge)
-      pic("grmec3.webp", { captionKey: "photo.grmec.gorge" })
+      // photos/grmec3.webp (stream in a rocky gorge) removed from the card on 9 Dec 2026 at Meho's request
+      // note: the photo does not show the primeval forest itself (a viewpoint with a table)
     ]
   },
   {

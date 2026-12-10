@@ -1,0 +1,9 @@
+{
+  "name": "vodopad-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 static.test.mjs security.test.mjs browser.test.mjs"
+  },
+  "devDependencies": { "playwright-core": "^1.50.0" }
+}

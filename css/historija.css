@@ -114,6 +114,143 @@
   font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; line-height: 1.3;
 }
 
+/* The atlas occupies a full-width row of its chapter and scrolls with the article. */
+.hist-atlas {
+  --atlas-scan-width: 658px;
+  --atlas-aspect: 658 / 736;
+  --atlas-scan-fit: 89.4cqh;
+  grid-column: 1 / -1; min-width: 0; margin: clamp(12px, 3vw, 44px) calc(-1 * var(--gutter)) 0;
+  border-block: 1px solid var(--rule);
+}
+.hist-atlas-vucedol {
+  --atlas-scan-width: 800px; --atlas-aspect: 800 / 1116; --atlas-scan-fit: 71.68cqh;
+}
+.hist-atlas [hidden] { display: none !important; }
+.hist-atlas-context { grid-column: 1 / -1; }
+.hist-atlas-context .arch { margin-top: 0; }
+#prahistorija .hist-atlas-context .arch { max-width: 360px; }
+@media (min-width: 960px) { .hist-atlas-context { grid-column: 2; } }
+
+.hist-atlas-stage {
+  position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; isolation: isolate; overflow: hidden;
+  height: max(430px, calc(100svh - 174px));
+  background: radial-gradient(ellipse at 50% 39%, var(--paper) 14%, var(--sec-bg) 83%);
+}
+.hist-atlas-archive {
+  display: grid; min-width: 0; min-height: 0; container-type: size; place-items: center;
+  padding: 10px 14px;
+}
+.hist-atlas-sheet {
+  width: min(100%, var(--atlas-scan-width), max(0px, calc(var(--atlas-scan-fit) - 10px)));
+  aspect-ratio: var(--atlas-aspect);
+  border: 1px solid var(--rule); background: var(--paper);
+  box-shadow: 0 24px 44px -26px color-mix(in srgb, var(--ink) 48%, transparent);
+}
+.hist-atlas-paper { position: relative; width: 100%; height: 100%; }
+.hist-atlas-original, .hist-atlas-ink {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block;
+}
+.hist-atlas-ink { opacity: 0; pointer-events: none; mix-blend-mode: multiply; }
+.hist-atlas[data-phase="waiting"] .hist-atlas-original { opacity: .14; }
+.hist-atlas[data-phase="drawing"] .hist-atlas-original { animation: hist-atlas-ink-in .43s 5.42s both; }
+.hist-atlas[data-phase="drawing"] .hist-atlas-ink { animation: hist-atlas-run 5.85s linear both; }
+.hist-atlas-outline path, .hist-atlas-streams path {
+  fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1;
+}
+.hist-atlas-outline path { stroke: var(--ink); stroke-width: 3; }
+.hist-atlas-streams path { stroke: var(--sand-dark); stroke-width: 2.15; }
+.hist-atlas-streams path:first-child { stroke-width: 4.2; }
+.hist-atlas-impressions { fill: var(--paper); stroke: var(--ink); stroke-width: 2.35; }
+.hist-atlas-area { fill: var(--sand); fill-opacity: .38; }
+.hist-atlas-core { fill: var(--sand-dark); fill-opacity: .34; }
+.hist-atlas-print { opacity: .9; }
+.hist-atlas[data-phase="drawing"] .hist-atlas-outline path { animation: hist-atlas-draw 2.15s .24s cubic-bezier(.42, 0, .35, 1) both; }
+.hist-atlas[data-phase="drawing"] .hist-atlas-outline path:nth-child(2) { animation-delay: .55s; }
+.hist-atlas[data-phase="drawing"] .hist-atlas-outline path:nth-child(3) { stroke-width: 1.8; animation-duration: 1.6s; animation-delay: 1.12s; }
+.hist-atlas[data-phase="drawing"] .hist-atlas-streams path { animation: hist-atlas-draw 1.75s 1.1s ease-out both; }
+.hist-atlas[data-phase="drawing"] .hist-atlas-streams path:first-child { animation: hist-atlas-draw 2.7s .06s ease-in-out both; }
+.hist-atlas[data-phase="drawing"] .hist-atlas-streams path:nth-child(2n + 3) { animation-delay: 1.5s; }
+.hist-atlas[data-phase="drawing"] .hist-atlas-impressions { animation: hist-atlas-ink-in .62s 2.45s both; }
+.hist-atlas[data-phase="drawing"] .hist-atlas-area { animation: hist-atlas-ink-in 1s 1.9s ease-out both; }
+.hist-atlas[data-phase="drawing"] .hist-atlas-mask-ink { stroke-dasharray: 1; animation: hist-atlas-draw 2.45s 3s both; }
+@keyframes hist-atlas-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hist-atlas-ink-in { from { opacity: 0; } }
+@keyframes hist-atlas-run { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+.hist-atlas-pins { position: absolute; inset: 0; pointer-events: none; }
+.hist-atlas-pin {
+  --pin-offset: 50%;
+  position: absolute; z-index: 1; top: var(--pin-y); left: var(--pin-x);
+  display: inline-flex; align-items: center; min-height: 44px; padding: .25rem .55rem .25rem 21px;
+  transform: translate(-10px, calc(-1 * var(--pin-offset)));
+  border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--ink) 15%, transparent);
+  white-space: nowrap; pointer-events: auto;
+}
+.hist-atlas-pin::before {
+  content: ''; position: absolute; width: 10px; height: 10px; top: var(--pin-offset); left: 10px;
+  transform: translate(-50%, -50%); border: 1px solid var(--sand-dark); border-radius: 50%; background: var(--paper);
+}
+.hist-atlas-pin:hover, .hist-atlas-pin[aria-pressed="true"] {
+  z-index: 2; background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+.hist-atlas-pin[aria-pressed="true"]::before { background: var(--sand); border-color: var(--sand); }
+
+.hist-atlas-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .2rem 1rem;
+  min-height: 58px; padding: .35rem var(--gutter); border-top: 1px solid var(--rule);
+  background: var(--sec-bg);
+}
+.hist-atlas-actions, .hist-atlas-modern-actions { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: center; }
+.hist-atlas-credit { color: var(--fg-muted); font-size: .78rem; }
+.hist-atlas-caption { display: block; color: var(--fg); font-size: .86rem; }
+.hist-atlas :is(button, a):focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.hist-atlas button, .hist-atlas :is(.hist-atlas-footer, .hist-atlas-note) a { font: 650 .82rem/1.25 var(--sans); }
+.hist-atlas button { cursor: pointer; }
+.hist-atlas :is(.hist-atlas-footer, .hist-atlas-note) :is(a, button) {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--acc); text-underline-offset: .3em;
+}
+.hist-atlas :is(.hist-atlas-footer, .hist-atlas-note) button {
+  background: transparent; border: 0; text-decoration: underline;
+}
+.hist-atlas-note {
+  position: absolute; z-index: 2; bottom: 16px; right: var(--gutter); width: min(240px, 26%);
+  padding: .8rem .95rem .5rem; border: 1px solid var(--rule); border-top: 2px solid var(--sand-dark);
+  background: var(--paper); box-shadow: 0 13px 32px color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.hist-atlas-note h3 { margin: 0 0 .3rem; font: 400 1.45rem/1.12 var(--serif); }
+.hist-atlas-note-copy, .hist-atlas-message { font-size: .85rem; line-height: 1.45; }
+.hist-atlas-message { margin: .3rem 0; }
+
+.hist-atlas-terrain { position: absolute; z-index: 3; inset: 0; visibility: hidden; pointer-events: none; }
+.hist-atlas-terrain iframe { display: block; width: 100%; height: 100%; border: 0; }
+.hist-atlas[data-phase="loading"] .hist-atlas-terrain { visibility: visible; clip-path: inset(100%); }
+.hist-atlas[data-phase="reveal"] .hist-atlas-terrain {
+  visibility: visible; animation: hist-atlas-terrain .95s cubic-bezier(.28, .64, .22, 1) both;
+}
+.hist-atlas[data-phase="modern"] .hist-atlas-terrain { visibility: visible; pointer-events: auto; }
+.hist-atlas[data-phase="modern"] .hist-atlas-archive { visibility: hidden; }
+@keyframes hist-atlas-terrain {
+  from { clip-path: circle(0px at var(--atlas-x, 50%) var(--atlas-y, 50%)); }
+  to { clip-path: circle(150vmax at var(--atlas-x, 50%) var(--atlas-y, 50%)); }
+}
+@media (max-width: 1320px), (max-height: 600px) {
+  .hist-atlas-note {
+    position: relative; inset: auto; justify-self: center; width: min(100%, 640px);
+    border: 0; border-top: 1px solid var(--rule); box-shadow: none;
+    padding-inline: var(--gutter); padding-top: .6rem;
+  }
+  .hist-atlas-note h3 { font-size: 1.25rem; }
+}
+@media (max-width: 640px) {
+  .hist-atlas-stage { height: max(410px, calc(100svh - 195px)); }
+  .hist-atlas-pin-vucedol { --pin-offset: 100%; }
+  .hist-atlas button.hist-atlas-pin { font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hist-atlas *, .hist-atlas *::before { animation-duration: .01ms !important; transition: none !important; }
+}
+
 /* a few figures of the chapter */
 .facts { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px 24px; margin-top: 2.4rem; max-width: 900px; }
 .facts li { padding-top: .9rem; border-top: 2px solid var(--acc); }

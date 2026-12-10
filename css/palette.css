@@ -1,0 +1,13 @@
+:root {
+  --deep: #151a18;
+  --river: #1795a0;
+  --mist: #eeebe3;
+  --paper: #f6f4ee;
+  --ink: #151a18;
+  --sand: #7fd6dc;
+  --sand-dark: #0f7a85;
+  --river-light: #7fd6dc;
+  --river-text: #d9f3f4;
+  --serif: "EB Garamond", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

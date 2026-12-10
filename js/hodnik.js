@@ -86,6 +86,8 @@
     tag.textContent = t('lic.' + p.kind);
     $('lb-text').textContent = bio(p, 'text');
     const a = $('lb-src');
+    a.hidden = !p.src;
+    if (!p.src) return;
     a.href = p.src.url;
     if (p.src.internal) { a.removeAttribute('target'); a.removeAttribute('rel'); }
     else { a.target = '_blank'; a.rel = 'noopener'; }

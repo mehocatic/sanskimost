@@ -4,6 +4,7 @@
 // Rules: no ethnicity, no private details. Ranges use "do" (no dashes).
 // Portraits: photos/licnosti/<id>.webp (at most 900 px) and photos/licnosti/t/<id>.webp (at most 320 px), made from Meho's folder
 // (22 Nov 2026, originals in originals/licnosti/). Sizes in LICNOSTI_PHOTOS below. TODO(verify): author and licence of each portrait are not recorded yet.
+// Catic removed on 9 Dec 2026 at Meho's request. Haris Dubica added the same day from Meho's text, no source link yet, TODO(verify).
 // No portrait yet: Hasan-beg Cekic, Arif Hukanovic (the corridor shows their initials).
 // Removed on 22 Nov 2026 at Meho's request: Politics (except Hasan-beg Cekic, now under heritage) and Health.
 // Pantelic: born in Kozica on Grmeč, inmedia.ba ("Fudbaleri porijeklom iz Sanskog Mosta", 2023) (checked 2026-11-23). Alagic: Meho's notes, sources in FACTS.md.
@@ -13,7 +14,7 @@
 // different person (Haris Tabakovic, a footballer from Stolac).
 // Not added (Meho, 2026-11-23): Enver Burnic (killed in 1992, not an ICTY witness), Adil Draganovic, Rezak Hukanovic (born in Prijedor or Sanica,
 // no link to Sanski Most); Hamza-beg is already in Historija.
-// Catic, Begic and Kugic (survivors and witnesses) were added with Meho's approval on 18 Nov 2026; they rest on the sources named in the entries only, TODO(verify).
+// Begic and Kugic (survivors and witnesses) were added with Meho's approval on 18 Nov 2026; they rest on the sources named in the entries only, TODO(verify).
 window.LICNOSTI_CATS = [
   { id: 'bastina', key: 'lic.heritage' },
   { id: 'sport', bs: 'Sport', en: 'Sport' },
@@ -26,6 +27,13 @@ window.LICNOSTI_CATS = [
 window.LICNOSTI = [
   { id: 'sinanovic', name: 'Samir Sinanović', cat: 'kultura', kind: 'linked', copyKey: 'bio.sinanovic',
     src: { label: 'SBS Bosanski', url: 'https://www.sbs.com.au/language/bosnian/bs/podcast-episode/samir-sinanovic-o-novoj-knjizi-umjetnicke-fotografije-homo-faber/8imex1vbw' } },
+  { id: 'dubica', cat: 'kultura', kind: 'origin', name: 'Haris Dubica',
+    role: { bs: 'Producent, pisac i režiser', en: 'Producer, writer and director' },
+    text: {
+      bs: 'Rođen 23. decembra 1982. u Lucernu u Švicarskoj, od roditelja iz Sanskog Mosta. Producent, pisac i režiser više od 200 muzičkih spotova i reklama te autor filma Pisma snova. Dobitnik je plakete Općine Sanski Most za poseban doprinos promociji grada, u kojem je snimao i muzičke spotove za domaće i regionalne izvođače.',
+      en: 'Born on 23 December 1982 in Lucerne, Switzerland, to parents from Sanski Most. A producer, writer and director of more than 200 music videos and commercials, and the author of the film Pisma snova. He received the plaque of the Municipality of Sanski Most for a special contribution to promoting the town, where he also shot music videos for local and regional artists.' },
+    src: null }, // TODO(verify): no source link yet, text from Meho
+
   { id: 'cikan', name: 'Hasan Hadžić Ćikan', cat: 'sport', kind: 'linked', copyKey: 'bio.cikan',
     src: { label: 'USN Krajina', url: 'https://usnkrajina.com.ba/sanski-most-u-ponedeljak-starta-novogodisnji-malonogometni-turnir-nagradni-fond-12-000-km-izvlacenje-parova-08-decembra/' } },
   { id: 'beno', name: 'Benjamin Ključanin', cat: 'sport', kind: 'linked', copyKey: 'bio.beno',
@@ -304,13 +312,6 @@ window.LICNOSTI = [
       en: 'He was one of the organisers of the defence of Vrhpolje in 1992. He commanded the Vrhpolje Territorial Defence unit and later served as deputy commander of the Ključ-Sana battalion.' },
     src: { label: 'Grad na devet rijeka', url: 'https://gradnadevetrijeka.ba/2025/06/13/sve-sto-moras-znati-o-herojskom-vrhpolju-foto-video/' } },
 
-  { id: 'catic', cat: 'rat', kind: 'linked', name: 'Aziz Ćatić',
-    role: { bs: 'Preživjeli i svjedok', en: 'Survivor and witness' },
-    text: {
-      bs: 'Preživio je strijeljanje zatočenika u logoru Sanakeram na području Sanskog Mosta u oktobru 1995, kao jedini preživjeli iz grupe, kad je imao 25 godina. O zločinu je svjedočio, a njegovo ime zabilježeno je u izvještaju o presudi Kantonalnog suda u Bihaću iz 2011.',
-      en: 'He survived the shooting of detainees at the Sanakeram camp in the Sanski Most area in October 1995, as the only survivor of the group, at the age of 25. He testified about the crime, and his name is recorded in the report on the 2011 verdict of the Cantonal Court in Bihać.' },
-    src: { label: 'Inmedia', url: 'https://inmedia.ba/prezivio-strijeljanje-u-sanakeramu-svjedocenje-aziza-catica/' } },
-
   { id: 'begic', cat: 'rat', kind: 'linked', name: 'Rajif Begić',
     role: { bs: 'Preživjeli i svjedok', en: 'Survivor and witness' },
     text: {
@@ -337,7 +338,6 @@ window.LICNOSTI_PHOTOS = {
   redzic: [247, 386],
   talic: [399, 501],
   abilajbegovic: [500, 671],
-  catic: [650, 362],
   beno: [900, 650],
   ceric: [678, 452],
   burnic: [365, 547],
@@ -373,7 +373,8 @@ window.LICNOSTI_PHOTOS = {
   brajic: [495, 619],
   zukic: [754, 498],
   kljucanin: [900, 506],
-  cikan: [235, 194]
+  cikan: [235, 194],
+  dubica: [662, 900]
 };
 
 // Golden Lily (Zlatni ljiljan) recipients from the pre-war municipality of Sanski Most (today Sanski Most and Ostra Luka), in order of award year.

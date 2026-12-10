@@ -46,7 +46,7 @@
     { id: 'mulez', tags: ['nature'], img: ['photos/mulez4.webp', 'photos/mulez4-675.webp 675w, photos/mulez4.webp 1200w'], stamp: 'photos/mulez3.jpg', ps: () => P('mulez', 'note') },
     { id: 'musalla', tags: ['past'], img: ['photos/musalla.webp'], stamp: 'photos/arhiv/musala-razglednica.webp', ps: () => t('plan.y.musalla'),
       when: () => `${t('plan.y.musalla.when')} · ${inDays(daysTo(firstFriJuly()))}` },
-    { id: 'grmec-forest', tags: ['nature'], img: ['photos/grmec3.webp'], stamp: 'photos/grmec.jpg', km: 17, air: true },
+    { id: 'grmec-forest', tags: ['nature'], img: ['photos/grmec.jpg'], stamp: 'photos/grmec.jpg', km: 17, air: true },
     { id: 'korcanica', tags: ['past', 'nature'], img: ['photos/korcanica-snijeg.webp'], stamp: 'photos/arhiv/korcanica-razglednica-1001.webp', km: 32 },
     { id: 'stari-majdan-most', tags: ['past'], img: ['photos/stari-majdan-most-1080.webp'], stamp: 'photos/stari-majdan-most-1080.webp' },
     { id: 'zavnobih', tags: ['past', 'town'], img: ['photos/zavnobih.webp'], stamp: 'photos/arhiv/delegati-zavnobih.webp' },

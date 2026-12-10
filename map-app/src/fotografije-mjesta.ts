@@ -1,0 +1,37 @@
+type Fotografija = ({ fajl: string; url?: never } | { fajl?: never; url: string }) & { mjesto?: string; potpis?: string; izvor?: string; licenca?: string };
+
+export const fotografijeMjesta = new Map<string, Fotografija>([
+  ['gradski-most', { fajl: 'grad/gradski-most-rijeka.webp' }],
+  ['masinski-most', { fajl: 'grad/masinski-most-sumrak.webp' }],
+  ['hamzibegova', { fajl: 'hamzibegova5-626.webp', mjesto: 'hamzibegova' }],
+  ['blihe', { fajl: 'bliha3-721.webp', mjesto: 'blihe' }],
+  ['bobijasko-oko', { fajl: 'bobijasko-oko.webp', mjesto: 'bobijasko-oko' }],
+  ['dabarska', { fajl: 'dabarska2-1200.webp', mjesto: 'dabarska' }],
+  ['hrustovacka', { fajl: 'hrustovacka3.webp', mjesto: 'hrustovacka' }],
+  ['korcanica', { fajl: 'korcanica3.jpg', mjesto: 'korcanica' }],
+  ['mulez', { fajl: 'mulez4-675.webp', mjesto: 'mulez' }],
+  ['tvrdjava-kamengrad', { fajl: 'kamengrad3.jpg', mjesto: 'kamengrad' }],
+  ['musala-kamengrad', { fajl: 'musalla.webp', mjesto: 'musalla', potpis: 'Almedin Handanovic' }],
+  ['turbe-alagic', { fajl: 'turbe.webp', mjesto: 'turbe-alagic' }],
+  ['rimski-most', { fajl: 'stari-majdan-most-1080.webp', mjesto: 'stari-majdan-most' }],
+  ['susnjar', { fajl: 'susnjar-1080.webp', mjesto: 'susnjar', potpis: 'ArchitectonicTravels · Arhiv Zavoda USK', izvor: 'https://www.kulturnonaslijedjeusk.ba/bs/clanak/memorijalni-kompleks-susnjari-sanski-most-graditeljska-cjelina/80' }],
+  ['stanica', { fajl: 'arhiv/stanica-zgrada.webp', potpis: 'Arhivska fotografija' }],
+  ['sasina', { fajl: 'arhiv/crkva-sasina-1938.webp', potpis: 'Gradnja crkve, 1938.' }],
+  ['posta', { fajl: 'arhiv/posta-1996.webp', potpis: 'Edin Šarčević · 1996.' }],
+  ['korzo-w387998908', { fajl: 'arhiv/kino-sana-razglednica.webp', potpis: 'Stara razglednica' }],
+  ['lovac', { fajl: 'arhiv/lovac-1968.webp', potpis: 'Arhivska fotografija · 1968.' }],
+  ['gimnazija', { fajl: 'grad/gimnazija-na-sani.webp', potpis: 'Kolaž fotografija gimnazije i obale Sane' }],
+  ['opcina', {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Zgrada_op%C4%87ine_Sanski_Most.jpg/960px-Zgrada_op%C4%87ine_Sanski_Most.jpg',
+    potpis: 'Arnel · CC BY-SA 4.0',
+    izvor: 'https://commons.wikimedia.org/wiki/File:Zgrada_op%C4%87ine_Sanski_Most.jpg',
+    licenca: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  }],
+  ['pravoslavna', {
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Pravoslavna_crkva_sv._Petra_i_Pavla.jpg/500px-Pravoslavna_crkva_sv._Petra_i_Pavla.jpg',
+    potpis: 'Arnel · CC BY-SA 4.0',
+    izvor: 'https://commons.wikimedia.org/wiki/File:Pravoslavna_crkva_sv._Petra_i_Pavla.jpg',
+    licenca: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  }],
+  ['trg-ljiljana', { fajl: 'grad/trg-ljiljana.webp', potpis: 'Arhivska fotografija' }],
+]);

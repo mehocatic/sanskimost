@@ -47,6 +47,10 @@ body { color: var(--fg); min-height: 100svh; }
 .place-slider { --row-h: 300px; background: #212825; padding-top: 12px; }
 .place-slider[hidden] { display: none; }
 @media (min-width: 769px) { .place-slider { --row-h: 440px; } }
+/* a place with one photo: centred, with a blurred, darkened copy of the same photo behind it (the photo itself is not enlarged) */
+.place-slider.solo { position: relative; overflow: hidden; }
+.place-slider.solo::before { content: ""; position: absolute; inset: -48px; background: var(--solo) center / cover no-repeat; filter: blur(28px) brightness(.5) saturate(.9); }
+.place-slider.solo .slider-track { z-index: 1; justify-content: center; }
 .slider-track {
   position: relative; display: flex; gap: 12px; height: var(--row-h);
   overflow-x: auto; overflow-y: hidden; padding: 0 var(--gutter); scroll-padding-inline: var(--gutter);
