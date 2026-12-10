@@ -9,20 +9,24 @@
 <title>3D mapa | Sanski Most</title>
 <link rel="stylesheet" href="/vendor/fonts/fonts.css" >
 <script src="/js/vt.js" ></script>
-  <script type="module" crossorigin src="/3d-mapa/assets/index-BrVee8lP.js"></script>
-  <link rel="stylesheet" crossorigin href="/3d-mapa/assets/index-DoDmuV4q.css">
+<script defer src="/i18n/en.js" ></script>
+<script defer src="/i18n/bs.js" ></script>
+<script defer src="/js/i18n.js" ></script>
+  <script type="module" crossorigin src="/3d-mapa/assets/index-BzfrhS3D.js"></script>
+  <link rel="stylesheet" crossorigin href="/3d-mapa/assets/index-hH6Mc8zG.css">
 </head>
 <body>
 <main id="kt-karta" aria-label="Izometrijska karta Sanskog Mosta"></main>
 
-<section id="kt-ploca" class="kt-ploca" aria-label="Mjesta na karti">
+<section id="kt-ploca" class="kt-ploca" aria-labelledby="kt-ploca-naslov">
   <header>
-    <h1>Sanski Most</h1>
-    <a class="kt-povratak" href="/">Na početnu</a>
-    <button id="kt-sazmi" data-ikona="dolje" aria-label="Prikaži ili sakrij popis" aria-controls="kt-sadrzaj" aria-expanded="true"></button>
+    <h1 id="kt-ploca-naslov" data-i18n="hist.atlas.places">Mjesta na karti</h1>
+    <div class="kt-ploca-akcije">
+      <a class="kt-povratak" id="kt-povratak" href="/"><span aria-hidden="true">&larr;</span> <span data-i18n="nav.home">Početna</span></a>
+      <button id="kt-sazmi" data-ikona="dolje" aria-label="Prikaži ili sakrij popis" aria-controls="kt-sadrzaj" aria-expanded="true"></button>
+    </div>
   </header>
   <div id="kt-sadrzaj">
-    <p class="kt-otkrij">Otkrij</p>
     <div id="kt-teme" class="kt-teme" role="group" aria-label="Teme"></div>
     <ul id="kt-mjesta"></ul>
   </div>
