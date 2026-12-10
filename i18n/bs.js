@@ -770,7 +770,7 @@ I18N.bs = {
   'hist.6.g1': 'Poplava u centru grada, stara fotografija',
   'hist.6.g2': 'Poplavljene kuće uz Sanu',
   'hist.6.g3': 'Nabujala Sana kod Gradskog mosta, 2014.',
-  'hist.6.g4': 'Zaleđena Sana',
+  'hist.6.g4': 'Zaleđena Sana, 2012.',
   'hist.6.g5': 'Veliki snijeg',
   'hist.6.g6': 'Kupanje na Sani',
   'hist.6.g7': 'Skok s drvenog mosta',
