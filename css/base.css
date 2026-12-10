@@ -162,6 +162,22 @@ h2.h3 { font-size: clamp(2.4rem, 5.4vw, 4.8rem); }
   grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px;
   padding-top: 22px; border-top: 1px solid var(--rule); font-size: .8rem;
 }
+.sf-support { width: 100%; }
+.sf-support summary {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 46px; max-width: 100%;
+  padding: .25rem 1.15rem; border-radius: 999px; background: #0079ae; color: #fff;
+  cursor: pointer; font-size: 1rem; font-weight: 700; line-height: 1.2;
+}
+.sf-support summary::-webkit-details-marker { display: none; }
+.sf-support summary::before {
+  content: ""; width: 2.35rem; height: 2rem; flex-shrink: 0;
+  background: url("../photos/ko-fi-cup.png") center / contain no-repeat;
+}
+.sf-support summary:hover { background: #006b9a; }
+.sf-support summary:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.sf-support iframe {
+  display: block; width: min(100%, 32rem); margin: .75rem 0; border: 0; border-radius: .75rem; background: #f9f9f9;
+}
 .sf-credit a { color: var(--fg); text-decoration: none; }
 .sf-credit a:hover .sf-url { color: var(--acc); }
 .sf-url { margin-left: .5rem; color: var(--fg-muted); transition: color .2s ease; }
