@@ -72,6 +72,10 @@ const opisiMjesta = new Map<string, { naziv?: string; opis: string; veza?: strin
     opis: 'Jama kod Podvidače i mjesto sjećanja na žrtve ubijene 1992. godine. Posmrtni ostaci žrtava pronađeni su u jami 1998. godine.',
     veza: 'https://kulturasjecanja.org/sanski-most-spomen-obiljezje-jama-hrastova-glavica/',
   }],
+  ['spomenik-kamengrad', {
+    opis: 'Spomenik u Donjem Kamengradu podignut je 2001. godine u znak sjećanja na osmanske vojnike poginule pri osvajanju Kamengrada. Nalazi se na brdu nedaleko od musalle sultana Mehmeda Fatiha.',
+    veza: 'https://islamskazajednica.ba/images/glasnik-iz/2018/GLASNIK%2011-12-2018.pdf#page=78',
+  }],
   ['hrustovo', {
     opis: 'Spomen-obilježje kod škole u Hrustovu posvećeno je mještanima stradalim 1992. godine. Ovdje se svake godine odaje počast žrtvama.',
     veza: 'https://inmedia.ba/obiljezavanje-dana-bijelih-traka-i-dana-stradanja-mjestana-hrustova-i-vrhpolja/',
