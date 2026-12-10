@@ -768,7 +768,7 @@ I18N.en = {
   'hist.6.g1': 'A flood in the town centre, an old photograph',
   'hist.6.g2': 'Flooded houses by the Sana',
   'hist.6.g3': 'The swollen Sana by the Town Bridge, 2014',
-  'hist.6.g4': 'The Sana frozen over',
+  'hist.6.g4': 'The Sana frozen over, 2012',
   'hist.6.g5': 'Heavy snow',
   'hist.6.g6': 'Bathing in the Sana',
   'hist.6.g7': 'A jump from the wooden bridge',
