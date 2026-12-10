@@ -184,7 +184,7 @@ const dodatniOpisi = new Map<string, { opis: string; veza?: string }>([
     veza: 'https://www.nezavisne.com/zivot-stil/putovanje/Usce-Sanice-u-Sanu-prezivjeli-komadic-raja-na-zemlji/913686',
   }],
   ['kerkezova', {
-    opis: 'Kraska pecina evidentirana medu prirodnim znamenitostima sanskog podrucja. Spominje se i u geografskom pregledu Grmeca.',
+    opis: 'Kraška pećina evidentirana među prirodnim znamenitostima sanskog područja. Spominje se i u geografskom pregledu Grmeča.',
     veza: 'https://geoubih.ba/V2/Izdanja/Actavol5br10/14.%20Behram%20Selma%20-%20Grmec.pdf#page=10',
   }],
   ['dvogrla', {
