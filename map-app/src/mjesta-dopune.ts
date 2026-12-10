@@ -25,6 +25,13 @@ export const bingoKodDvorane: Objekat = {
     v: 8.1,
   }],
 };
+// Zidovi zgrade iz modela 17. VKB istok, bez geometrije krana.
+const obrisZgradeVkb: Objekat['dijelovi'] = [{
+  p: [[-673, 318], [-642, 318], [-642, 288], [-658, 288], [-658, 302], [-673, 302]],
+  z: 1.481,
+  v: 20.481,
+}];
+
 const vrsteObjekata = new Map([
   ['korzo-w1081824428', 'Ugostiteljstvo'],
   ['korzo-w959149546', 'Drogerija'],
