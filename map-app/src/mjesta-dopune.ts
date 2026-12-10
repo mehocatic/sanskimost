@@ -50,8 +50,8 @@ const vrsteObjekata = new Map([
   ['bazeni-hipodrom', 'Bazenski kompleks'],
 ]);
 
-const opisiMjesta = new Map<string, { opis: string; veza?: string }>([
-  ['konzum', { opis: 'Trgovina Konzum u prizemlju i restoran VF na spratu, u centru Sanskog Mosta.' }],
+const opisiMjesta = new Map<string, { naziv?: string; opis: string; veza?: string }>([
+  ['konzum', { naziv: 'Konzum i VF', opis: 'Trgovina Konzum u prizemlju i restoran VF na spratu, u centru Sanskog Mosta.' }],
   ['bingo', {
     opis: 'Supermarket trgovačkog lanca Bingo u Ulici Muse Ćazima Ćatića 24 u Sanskom Mostu.',
     veza: 'https://www.bingotuzla.ba/bingo-prodavnice/',
