@@ -52,6 +52,7 @@ window.ARCHIVE = {
     {"f": "setnja-1972", "y": 1972, "cat": "ljudi", "cap": "hist.zv.5.g", "w": 843, "h": 528},
     {"f": "slet-1975", "y": 1975, "cat": "ljudi", "cap": "hist.zv.5.b", "w": 905, "h": 594},
     {"f": "stanica-1975", "y": 1975, "cat": "ulice", "cap": "hist.zv.1.c", "w": 684, "h": 553, "place": "stanica", "src": "photogalerija.com"},
+    {"f": "prijedorska-1976-b", "y": 1976, "cat": "sana", "cap": "arh.c.prijedorska-1976-b", "w": 1200, "h": 1600, "quiz": false, "place": "prijedorska"},
     {"f": "prijedorska-1976", "y": 1976, "cat": "poplave", "cap": "hist.ul.1.b", "w": 825, "h": 1100, "place": "prijedorska"},
     {"f": "plivaci-1", "y": 1983, "cat": "dokumenti", "cap": "sport.plivaci-1", "w": 590, "h": 587, "quiz": false},
     {"f": "plivaci-2", "y": 1983, "cat": "sana", "cap": "sport.plivaci-2", "w": 1280, "h": 816},
