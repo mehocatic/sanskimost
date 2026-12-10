@@ -19,6 +19,7 @@ const CENTAR_POCETNOG_KADRA: Vektor = [-96.3, -168.2, 14.8];
 const OKVIR = new URLSearchParams(location.search).get('okvir') || 'grad';
 const izHistorije = window.parent !== window && new URLSearchParams(location.search).get('historija') === '1';
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+if (izHistorije) el('kt-povratak').hidden = true;
 const skalar = (a: Vektor, b: Vektor) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 // piksel slike -> tačka na tlu (visina z), i obratno; kamera je ortografska
@@ -47,7 +48,6 @@ async function pokreni() {
   // adresa može zadati ugao (a), tačku (x, y, z) s razmjerom (m) ili mjesto općine (mjesto)
   const upit = new URLSearchParams(location.search);
   if (izHistorije) {
-    document.body.classList.add('kt-historija');
     if (!op?.mjesta.some((m) => m.id === upit.get('mjesto'))) throw new Error('nema prikaza traženog mjesta');
   }
   let i = Math.max(0, karta.pogledi.findIndex((q) => q.azimut === Number(upit.get('a')))), ucitava = true;

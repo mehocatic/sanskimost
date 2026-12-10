@@ -66,7 +66,6 @@ export function postaviPopis(imaOpcine: string[], izaberi: (c: Cilj) => void) {
     const kljucevi = TEME.find(([naziv]) => naziv === tema)?.[1] ?? GLAVNA;
     popis.replaceChildren(...kljucevi.filter((k) => ima(M[k])).map((k) => {
       const c = M[k], li = document.createElement('li'), b = document.createElement('button');
-      if (k === 'hamzibegova' || c.n.length >= 34) li.className = 'kt-mjesto-siroko';
       const naziv = document.createElement('span');
       naziv.textContent = c.n;
       b.append(naziv);

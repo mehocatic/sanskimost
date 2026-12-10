@@ -4,6 +4,8 @@
 //  - one photograph opens in a dialog; its address is kept in the hash (#foto=<file>), so it can be shared
 (() => {
   const A = window.ARCHIVE;
+  // A saved scroll position can put a returning visitor at the far end of the archive.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   // time order, whatever the order in arhiv-data.js (new photographs are often added at its end); undated ones last.
   // The sort is stable, so photographs of the same year keep their order from the file.
   A.photos.sort((a, b) => (a.y == null) - (b.y == null) || (a.y || 0) - (b.y || 0));
@@ -491,6 +493,10 @@
   });
 
   /* ---------- start ---------- */
+  addEventListener('pageshow', event => {
+    if (event.persisted) scrollTo(0, 0);
+  });
+  scrollTo(0, 0);
   buildChips();
   buildStrip();
   const h = decodeURIComponent(location.hash);
