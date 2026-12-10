@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#c9d3bd" />
+<meta name="description" content="Izometrijska karta Sanskog Mosta: renderovana minijatura grada i rijeke Sane." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<title>3D mapa | Sanski Most</title>
+<link rel="stylesheet" href="/vendor/fonts/fonts.css" vite-ignore>
+<script src="/js/vt.js" vite-ignore></script>
+</head>
+<body>
+<main id="kt-karta" aria-label="Izometrijska karta Sanskog Mosta"></main>
+
+<section id="kt-ploca" class="kt-ploca" aria-label="Mjesta na karti">
+  <header>
+    <h1>Sanski Most</h1>
+    <a class="kt-povratak" href="/">Na početnu</a>
+    <button id="kt-sazmi" data-ikona="dolje" aria-label="Prikaži ili sakrij popis" aria-controls="kt-sadrzaj" aria-expanded="true"></button>
+  </header>
+  <div id="kt-sadrzaj">
+    <p class="kt-otkrij">Otkrij</p>
+    <div id="kt-teme" class="kt-teme" role="group" aria-label="Teme"></div>
+    <ul id="kt-mjesta"></ul>
+  </div>
+</section>
+
+<div class="kt-alati" role="group" aria-label="Upravljanje kartom">
+  <div class="kt-grupa">
+    <button id="kt-kompas" aria-label="Kompas: okreni kartu" title="Kompas (klik okreće kartu)">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g id="kt-igla"><path class="kt-sjever" d="M16 4l5 12H11z"/><path class="kt-jug" d="M16 28l-5-12h10z"/></g></svg>
+    </button>
+    <button id="kt-lijevo" data-ikona="lijevo" aria-label="Okreni lijevo" title="Okreni lijevo (Q ili desni klik i povlačenje)"></button>
+    <button id="kt-desno" data-ikona="desno" aria-label="Okreni desno" title="Okreni desno (E ili desni klik i povlačenje)"></button>
+  </div>
+  <div class="kt-grupa kt-zum">
+    <button id="kt-plus" data-ikona="plus" aria-label="Uvećaj" title="Uvećaj"></button>
+    <button id="kt-minus" data-ikona="minus" aria-label="Umanji" title="Umanji"></button>
+  </div>
+  <div class="kt-grupa">
+    <button id="kt-pocetak" data-ikona="kuca" aria-label="Centar grada" title="Centar grada"></button>
+    <button id="kt-sve" data-ikona="opcina" aria-label="Cijela općina" title="Cijela općina" hidden></button>
+    <button id="kt-doba" data-ikona="mjesec" aria-label="Uključi noć" title="Uključi noć (N)" hidden></button>
+    <button id="kt-zima" data-ikona="pahulja" aria-label="Uključi snijeg" title="Uključi snijeg (S)" aria-pressed="false" hidden></button>
+  </div>
+</div>
+
+<details class="kt-izvori">
+  <summary>&copy; OpenStreetMap &middot; Meho &#262;ati&#263;</summary>
+  <span id="kt-atribucija"></span>
+</details>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

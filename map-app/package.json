@@ -1,0 +1,16 @@
+{
+  "name": "sanski-most-mapa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build --base /3d-mapa/ --outDir ../3d-mapa --emptyOutDir"
+  },
+  "dependencies": {
+    "lucide": "npm:lucide-static@0.468.0",
+    "openseadragon": "5.0.1"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  }
+}
