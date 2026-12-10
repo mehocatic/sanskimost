@@ -188,7 +188,7 @@ const dodatniOpisi = new Map<string, { opis: string; veza?: string }>([
     veza: 'https://geoubih.ba/V2/Izdanja/Actavol5br10/14.%20Behram%20Selma%20-%20Grmec.pdf#page=10',
   }],
   ['dvogrla', {
-    opis: 'Kraska pecina na Grmecu, udaljena od seoskih i sumskih puteva.',
+    opis: 'Kraška pećina na Grmeču, udaljena od seoskih i šumskih puteva.',
     veza: 'https://www.nezavisne.com/novosti/drustvo/Pecina-Dvogrla-u-njedrima-Grmeca-puna-tajni/706744',
   }],
   ['japra-izvor', {
