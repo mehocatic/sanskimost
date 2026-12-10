@@ -286,6 +286,7 @@ I18N.en = {
   'arh.y.8182': '1981/82',
   'arh.y.80s': '1980s',
   'arh.y.40s': '1940s',
+  'arh.y.apr2024': 'April 2024',
   'arh.end': "Explore the photographs by location",
   'arh.end.map': 'See them on the map →',
   'arh.map': 'Map of old photographs',
