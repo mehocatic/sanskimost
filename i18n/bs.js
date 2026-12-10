@@ -288,6 +288,7 @@ I18N.bs = {
   'arh.y.8182': '1981/82.',
   'arh.y.80s': '1980-ih',
   'arh.y.40s': '1940-ih',
+  'arh.y.apr2024': 'april 2024.',
   'arh.end': "Istraži fotografije po mjestu",
   'arh.end.map': 'Pogledaj na karti →',
   'arh.map': 'Karta starih fotografija',
