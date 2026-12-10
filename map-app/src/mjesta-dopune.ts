@@ -77,7 +77,7 @@ const opisiMjesta = new Map<string, { naziv?: string; opis: string; veza?: strin
     veza: 'https://islamskazajednica.ba/images/glasnik-iz/2018/GLASNIK%2011-12-2018.pdf#page=78',
   }],
   ['hrustovo', {
-    opis: 'Spomen-obilježje kod škole u Hrustovu posvećeno je mještanima stradalim 1992. godine. Ovdje se svake godine odaje počast žrtvama.',
+    opis: 'Spomen-obilježje kod škole u Hrustovu posvećeno je mještanima stradalim 1992. godine.',
     veza: 'https://inmedia.ba/obiljezavanje-dana-bijelih-traka-i-dana-stradanja-mjestana-hrustova-i-vrhpolja/',
   }],
   ['vrhpolje', {
