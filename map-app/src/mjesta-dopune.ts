@@ -180,7 +180,7 @@ const dodatniOpisi = new Map<string, { opis: string; veza?: string }>([
   ['musala-kamengrad', { opis: 'Mjesto za molitvu na otvorenom iz osmanskog perioda u Donjem Kamengradu.' }],
   ['susnjar', { opis: 'Memorijalni kompleks na južnoj padini Šušnjara posvećen je žrtvama fašističkog terora i borcima Narodnooslobodilačke borbe.' }],
   ['slapovi-sanice', {
-    opis: 'Niz manjih slapova i kaskada na Sanici kod Vrhpolja, u blizini usca u Sanu.',
+    opis: 'Niz manjih slapova i kaskada na Sanici kod Vrhpolja, u blizini ušća u Sanu.',
     veza: 'https://www.nezavisne.com/zivot-stil/putovanje/Usce-Sanice-u-Sanu-prezivjeli-komadic-raja-na-zemlji/913686',
   }],
   ['kerkezova', {
