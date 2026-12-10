@@ -622,7 +622,6 @@ I18N.en = {
   'place.km': 'about {km} km',
   'place.km.air': 'about {km} km in a straight line from the town centre',
   'photo.grmec.view': 'View from a lookout on Grmeč',
-  'photo.grmec.gorge': 'A stream in a rocky gorge on Grmeč',
   'photo.blihe.path': 'The path to the Blihe waterfall',
   'photo.musalla.postcard': 'The Musalla of Sultan Fatih Mehmed II, Donji Kamengrad',
   'photo.mulez.view': 'View from the mountain over the valley',

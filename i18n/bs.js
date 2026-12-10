@@ -624,7 +624,6 @@ I18N.bs = {
   'place.km': 'oko {km} km',
   'place.km.air': 'oko {km} km zračne linije od centra',
   'photo.grmec.view': 'Pogled s vidikovca na Grmeču',
-  'photo.grmec.gorge': 'Potok u kamenitom klancu na Grmeču',
   'photo.blihe.path': 'Staza do vodopada Blihe',
   'photo.musalla.postcard': 'Musalla Sultan Fatih Mehmed II., D. Kamengrad',
   'photo.mulez.view': 'Pogled s planine na dolinu',

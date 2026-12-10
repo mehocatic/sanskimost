@@ -135,6 +135,12 @@
     track.appendChild(fig);
   });
 
+  // one photo only: it stays at its own size in the middle, with a blurred copy of itself filling the band behind it
+  if (track.children.length === 1) {
+    const solo = items.find(g => g !== heroItem);
+    if (solo) { slider.classList.add('solo'); slider.style.setProperty('--solo', `url("${new URL(pickSrc(solo.entry), location.href).href}")`); }
+  }
+
   const slides = () => [...track.children];
   const pad = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
   const target = s => s.offsetLeft - pad(); // scrollLeft that puts the slide at the start edge
