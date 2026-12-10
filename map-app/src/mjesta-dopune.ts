@@ -178,7 +178,7 @@ const dodatniOpisi = new Map<string, { opis: string; veza?: string }>([
   ['bobijasko-oko', { opis: 'Okomita kraška jama koja iz ptičje perspektive podsjeća na oko.' }],
   ['tvrdjava-kamengrad', { opis: 'Ostaci srednjovjekovne tvrđave iznad Donjeg Kamengrada. Tvrđava se spominje 1374. godine.' }],
   ['musala-kamengrad', { opis: 'Mjesto za molitvu na otvorenom iz osmanskog perioda u Donjem Kamengradu.' }],
-  ['susnjar', { opis: 'Memorijalni kompleks na juznoj padini Susnjara posvecen je zrtvama fasistickog terora i borcima Narodnooslobodilacke borbe.' }],
+  ['susnjar', { opis: 'Memorijalni kompleks na južnoj padini Šušnjara posvećen je žrtvama fašističkog terora i borcima Narodnooslobodilačke borbe.' }],
   ['slapovi-sanice', {
     opis: 'Niz manjih slapova i kaskada na Sanici kod Vrhpolja, u blizini usca u Sanu.',
     veza: 'https://www.nezavisne.com/zivot-stil/putovanje/Usce-Sanice-u-Sanu-prezivjeli-komadic-raja-na-zemlji/913686',
