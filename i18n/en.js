@@ -945,6 +945,8 @@ I18N.en = {
   'explore.sub': '{n} places. Blue lines are rivers, rings show the distance from the town centre.',
   'explore.list.show': 'Show list',
   'explore.map.show': 'Show map',
+  'explore.you.km': '{km} from you',
+  'explore.k.you': 'From you',
   'cat.nature': 'Nature',
   'cat.water': 'Water',
   'cat.history': 'History',
