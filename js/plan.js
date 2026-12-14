@@ -434,5 +434,146 @@
     main.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === filter)));
   }
 
+  /* ---------- adding and removing ---------- */
+  function toggle(id, li) {
+    const adding = !plan.includes(id);
+    plan = adding ? [...plan, id] : plan.filter(x => x !== id);
+    save();
+    sync();
+    dock(adding);
+    if (adding && !reduce && li) fly(li.querySelector('.pl-img img'));
+  }
+  function sync() {
+    list().querySelectorAll('.pl').forEach(li => {
+      const id = li.dataset.id, on = plan.includes(id), name = nameOf(card[id]);
+      li.classList.toggle('in-plan', on);
+      const a = li.querySelector('.pl-add'), b = li.querySelector('.add2');
+      a.setAttribute('aria-pressed', String(on));
+      a.setAttribute('aria-label', t(on ? 'vis.remove.aria' : 'vis.add.aria', { name }));
+      a.innerHTML = on ? CHECK : PLUS;
+      b.setAttribute('aria-pressed', String(on));
+      b.innerHTML = `${on ? CHECK : PLUS}<span>${esc(t(on ? 'vis.remove' : 'vis.add'))}</span>`;
+    });
+    $('compass').querySelectorAll('.dot').forEach(d => d.classList.toggle('in-plan', plan.includes(d.dataset.id)));
+  }
+  // a copy of the photo flies down into the plan bar
+  function fly(img) {
+    if (!img || !img.complete) return;
+    const r = img.getBoundingClientRect();
+    if (r.width === 0) return;
+    const f = document.createElement('img');
+    f.className = 'fly'; f.src = img.currentSrc || img.src; f.alt = '';
+    Object.assign(f.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+    document.body.appendChild(f);
+    const d = $('dock'), e = d.hidden ? { left: innerWidth / 2, top: innerHeight - 40, width: 0, height: 0 } : d.getBoundingClientRect();
+    const dx = e.left + 30 - (r.left + r.width / 2), dy = e.top + e.height / 2 - (r.top + r.height / 2);
+    f.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${dx * .5}px, ${dy * .3 - 50}px) scale(.85)`, opacity: 1, offset: .45 },
+      { transform: `translate(${dx}px, ${dy}px) scale(.35)`, opacity: .3 }
+    ], { duration: 700, easing: 'cubic-bezier(.45,.05,.4,1)' }).finished.then(() => f.remove());
+  }
 
+  /* ---------- the plan bar ---------- */
+  let pastTop = false;
+  function dock(bump) {
+    const d = $('dock');
+    d.hidden = !pastTop; // not over the top of the page
+    $('dock-title').textContent = t('vis.plan.title');
+    $('dock-n').textContent = countText(plan.length);
+    d.classList.toggle('empty', !plan.length);
+    d.setAttribute('aria-label', `${t('vis.plan.open')}: ${countText(plan.length)}`);
+    $('dock-thumbs').innerHTML = plan.slice(-3).map(id => `<img src="${thumb(card[id])}" alt="">`).join('');
+    if (bump && !reduce) { d.classList.remove('bump'); void d.offsetWidth; d.classList.add('bump'); }
+  }
+  addEventListener('scroll', () => {
+    const p = scrollY > innerHeight * .6;
+    if (p !== pastTop) { pastTop = p; dock(false); }
+  }, { passive: true });
+  $('dock').addEventListener('click', openSheet);
+
+  /* ---------- the plan sheet ---------- */
+  const sheet = $('sheet');
+  function sheetHTML() {
+    const ids = sorted();
+    const ready = `<p class="sh-ready-t">${esc(t('vis.ready.title'))}</p><ul class="sh-ready">${ROUTES.map(r =>
+      `<li><div><b>${esc(t(`route.${r.id}.name`))}</b><span>${esc(r.stops.filter(s => card[s.slug]).map(s => nameOf(card[s.slug])).join(', '))}</span></div><button class="btn" type="button" data-route="${r.id}">${esc(t('vis.ready.take'))}</button></li>`).join('')}</ul>`;
+    return `
+      <div class="sh-head"><div><h2 id="sheet-t">${esc(t('vis.plan.title'))}</h2><p>${esc(countText(ids.length))}</p></div>
+        <button class="sh-x" type="button" data-close aria-label="${esc(t('lb.close'))}">${SVG('<path d="M5 5l10 10M15 5 5 15"/>')}</button></div>
+      ${received ? `<p class="sh-note">${esc(t('vis.plan.received'))}</p>` : ''}
+      ${ids.length ? `<p class="sh-order">${esc(t('vis.plan.order'))}</p>
+      <ol class="sh-list">${ids.map((id, i) => { const c = card[id], name = nameOf(c), ps = c.ps ? c.ps() : '';
+        return `<li><span class="n">${i + 1}</span><img src="${thumb(c)}" alt="" loading="lazy">
+          <div>${bySlug[id] ? `<a class="nm" href="place?slug=${encodeURIComponent(id)}">${esc(name)}</a>` : `<span class="nm">${esc(name)}</span>`}
+          <span class="d">${esc(distLong(c))}</span>${ps ? `<span class="ps">${esc(ps)}</span>` : ''}</div>
+          <button class="rm" type="button" data-rm="${id}" aria-label="${esc(t('vis.remove.aria', { name }))}">${SVG('<path d="M5 5l10 10M15 5 5 15"/>')}</button></li>`; }).join('')}</ol>
+      <div class="sh-act">
+        <a class="btn main" href="explore?places=${ids.map(encodeURIComponent).join(',')}">${PIN}${esc(t('vis.plan.map'))}</a>
+        <button class="btn" type="button" data-share>${esc(t('vis.plan.share'))}</button>
+        <button class="btn quiet" type="button" data-clear>${esc(t('vis.plan.clear'))}</button>
+      </div>` : `<p class="sh-empty">${esc(t('vis.plan.empty'))}</p>`}
+      ${ready}`;
+  }
+  function openSheet() {
+    $('sheet-in').innerHTML = sheetHTML();
+    if (!sheet.open) sheet.showModal();
+  }
+  sheet.addEventListener('click', e => {
+    if (e.target === sheet || e.target.closest('[data-close]')) { sheet.close(); return; }
+    const rm = e.target.closest('[data-rm]');
+    if (rm) { plan = plan.filter(x => x !== rm.dataset.rm); save(); sync(); dock(false); openSheet(); return; }
+    const take = e.target.closest('[data-route]');
+    if (take) { ROUTES.find(r => r.id === take.dataset.route).stops.forEach(s => { if (card[s.slug] && !plan.includes(s.slug)) plan.push(s.slug); }); save(); sync(); dock(true); openSheet(); return; }
+    if (e.target.closest('[data-clear]')) { plan = []; received = false; save(); sync(); dock(false); openSheet(); return; }
+    if (e.target.closest('[data-share]')) share();
+  });
+  sheet.addEventListener('close', () => { received = false; });
+  async function share() {
+    const url = `${location.origin}${location.pathname}?p=${sorted().join(',')}`;
+    if (navigator.share) { try { await navigator.share({ title: t('vis.plan.share.text'), url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(url); toast(t('vis.plan.copied')); } catch (e) { toast(url); }
+  }
+  let toastT = 0;
+  function toast(s) {
+    const el = $('toast');
+    el.textContent = s; el.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600);
+  }
+
+  /* ---------- appearing on scroll ---------- */
+  function reveal() {
+    const els = main.querySelectorAll('.rv');
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(e => io.observe(e));
+  }
+
+  /* ---------- live: the weather in town now (Open-Meteo, CC BY 4.0) ---------- */
+  let wx = null;
+  const SKY = c => c === 0 ? 'clear' : c <= 2 ? 'partly' : c === 3 ? 'cloudy' : c <= 48 ? 'fog' : c <= 57 ? 'drizzle' : c <= 67 ? 'rain'
+    : c <= 77 ? 'snow' : c <= 82 ? 'showers' : c <= 86 ? 'snow' : 'storm'; // WMO weather codes
+  function showWeather() {
+    const now = $('v-now');
+    if (!now || !wx) return;
+    now.textContent = t('pv.now', { t: Math.round(wx.temp), sky: t('pv.sky.' + SKY(wx.code)) }) + (wx.hm ? ' ' + t(wx.past ? 'pv.sunset.past' : 'pv.sunset', { hm: wx.hm }) : '');
+    now.hidden = false;
+  }
+  (async () => {
+    try {
+      const ac = new AbortController(); setTimeout(() => ac.abort(), 7000);
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CENTRE[0]}&longitude=${CENTRE[1]}&current=temperature_2m,weather_code&daily=sunset&forecast_days=1&timezone=Europe%2FSarajevo`, { signal: ac.signal });
+      if (!r.ok) return;
+      const j = await r.json(), c = j.current || {};
+      if (typeof c.temperature_2m !== 'number') return;
+      const set = j.daily && j.daily.sunset && j.daily.sunset[0], hm = set ? set.slice(11, 16) : '';
+      const past = !!set && new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Sarajevo', hour: '2-digit', minute: '2-digit' }) > hm;
+      wx = { temp: c.temperature_2m, code: c.weather_code, hm, past };
+      showWeather();
+    } catch (e) { /* no weather: the line stays hidden */ }
+  })();
+
+  addEventListener('langchange', () => { build(); if (sheet.open) openSheet(); });
+  build();
+  if (received) openSheet();
 })();
