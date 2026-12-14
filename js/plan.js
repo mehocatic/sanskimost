@@ -280,5 +280,159 @@
   }
   const ROADS = [['1 h 45', 'Bihać', 'plan.get.bihac'], ['2 h 45', 'Zagreb', 'plan.get.zagreb'], ['4 h', 'Sarajevo', 'plan.get.sarajevo']];
 
+  /* ---------- page ---------- */
+  let filter = 'all', openId = null;
+  function build() {
+    const counts = Object.fromEntries(TAGS.map(k => [k, CARDS.filter(c => c.tags.includes(k)).length]));
+    main.innerHTML = `
+      <section class="v-hero" aria-labelledby="v-title">
+        <div class="v-txt">
+          <h1 id="v-title">${esc(t('vis.title'))}</h1>
+          <p class="v-lead">${esc(t('vis.lead'))}</p>
+          <p class="v-now" id="v-now" hidden></p>
+          <div class="v-cta">
+            <a class="btn main" href="#mjesta" id="v-go">${DOWN}<span>${esc(t('vis.go'))}</span></a>
+            <a class="btn" href="#rute">${esc(t('vis.ready.title'))}</a>
+          </div>
+        </div>
+        <div class="post" role="group" aria-label="${esc(t('vis.sign.label'))}">
+          <span class="post-pole" aria-hidden="true"></span>
+          <span class="post-top" aria-hidden="true">Sanski Most</span>
+          <div class="post-signs" id="signs">${signsHTML()}</div>
+        </div>
+      </section>
+
+      <section class="v-pick" id="mjesta" aria-labelledby="pick-t">
+        <div class="v-head">
+          <h2 id="pick-t">${esc(t('vis.deck.title'))}</h2>
+          <p class="v-hint">${esc(t(fine ? 'vis.deck.hint.mouse' : 'vis.deck.hint.touch'))}</p>
+        </div>
+        <div class="chips" role="group" aria-label="${esc(t('vis.f.label'))}">
+          <button class="chip" type="button" data-f="all" aria-pressed="${filter === 'all'}">${esc(t('vis.f.all'))} <b>${CARDS.length}</b></button>
+          ${TAGS.map(k => `<button class="chip" type="button" data-f="${k}" aria-pressed="${filter === k}">${esc(tagName(k))} <b>${counts[k]}</b></button>`).join('')}
+        </div>
+        <div class="pick">
+          <figure class="pick-c">
+            ${compassHTML()}
+            <figcaption>${esc(t('vis.compass.note'))}</figcaption>
+          </figure>
+          <ol class="pick-l" id="list">${CARDS.map(itemHTML).join('')}</ol>
+        </div>
+      </section>
+
+      <section class="v-routes" id="rute" aria-labelledby="ready-t">
+        <div class="v-head"><h2 id="ready-t" class="rv">${esc(t('vis.ready.title'))}</h2><p class="v-hint rv">${esc(t('vis.ready.lead'))}</p></div>
+        <ol class="rts">${routesHTML()}</ol>
+      </section>
+
+      <section class="v-info on-deep" aria-labelledby="info-t">
+        <div class="v-head"><h2 id="info-t" class="rv">${esc(t('plan.before.title'))}</h2><p class="v-hint rv">${esc(t('plan.lead'))}</p></div>
+        <div class="blocks">
+          <div class="blk rv">
+            <h3 class="k">${esc(t('plan.get.title'))}</h3>
+            <ul class="roads">${ROADS.map(([tm, city, k]) => `<li><span class="c">${city}</span><span class="d">${esc(t(k))}</span><span class="t">${tm}</span></li>`).join('')}</ul>
+            <dl class="facts">
+              <div><dt>${esc(t('plan.get.air.k'))}</dt><dd>${esc(t('plan.get.air'))}</dd></div>
+              <div><dt>${esc(t('plan.get.bus.k'))}</dt><dd>${esc(t('plan.get.bus'))}</dd></div>
+              <div><dt>${esc(t('plan.get.town.k'))}</dt><dd>${esc(t('plan.get.town'))}</dd></div>
+            </dl>
+            <p class="fine">${esc(t('plan.get.note'))}</p>
+          </div>
+          <div class="blk rv">
+            <h3 class="k">${esc(t('plan.stay.title'))}</h3>
+            <div class="stay">
+              <p><b>279</b><span>${esc(t('plan.stay.beds'))}</span></p>
+              <p><b>4</b><span>${esc(t('plan.stay.hotels'))}</span></p>
+              <p><b>25</b><span>${esc(t('plan.stay.private'))}</span></p>
+            </div>
+            <p>${esc(t('plan.stay.lead'))}</p>
+            <p>${esc(t('plan.stay.tip'))}</p>
+            <div class="spa"><span class="lbl">${esc(t('plan.stay.spa.k'))}</span><h4>${esc(t('plan.stay.spa.t'))}</h4><p>${esc(t('plan.stay.spa'))}</p></div>
+            <p><a class="ext" href="https://exploresanskimost.ba/planiraj-posjetu/" rel="noopener" target="_blank">${esc(t('plan.stay.list'))} ↗</a></p>
+            <p class="fine">${esc(t('plan.stay.tz'))} · Prijedorska 5 · <a href="tel:+38761355120">061 355 120</a></p>
+          </div>
+          <div class="blk wide rv">
+            <h3 class="k">${esc(t('plan.when.eyebrow'))}</h3>
+            <p class="fine">${esc(t('vis.year.sub'))}</p>
+            ${yearHTML()}
+          </div>
+          <div class="blk wide rv">
+            <h3 class="k">${esc(t('plan.sum.title'))}</h3>
+            <p>${esc(t('plan.sum.lead'))}</p>
+            <ul class="river-l">${['plan.sum.fest', 'plan.sum.swim', 'plan.sum.fish', 'plan.sum.kayak'].map(k => `<li><h4>${esc(t(k + '.t'))}</h4><p>${esc(t(k))}</p></li>`).join('')}</ul>
+          </div>
+        </div>
+        <div class="v-end rv">
+          <h3>${esc(t('plan.cta.title'))}</h3>
+          <a class="btn main" href="explore">${esc(t('plan.cta.btn'))} ${ARROW}</a>
+        </div>
+        <p class="fine" style="margin-top:2rem">${esc(t('routes.conditions'))} ${esc(t('pv.weather'))}</p>
+      </section>`;
+
+    document.title = `${t('nav.plan')} · Sanski Most`;
+    const og = document.querySelector('meta[property="og:title"]');
+    if (og) og.content = document.title;
+    wire();
+    applyFilter();
+    if (openId) setOpen(openId, true, false);
+    showWeather();
+    dock(false);
+    reveal();
+  }
+
+  /* ---------- behaviour ---------- */
+  const list = () => $('list');
+  const itemOf = id => list().querySelector(`.pl[data-id="${id}"]`);
+  const dotOf = id => $('compass').querySelector(`.dot[data-id="${id}"]`);
+
+  function setOpen(id, on, scroll) {
+    // one place open at a time
+    list().querySelectorAll('.pl.open').forEach(li => { if (li.dataset.id !== id) { li.classList.remove('open'); li.querySelector('.pl-open').setAttribute('aria-expanded', 'false'); li.querySelector('.pl-more').hidden = true; } });
+    $('compass').querySelectorAll('.dot').forEach(d => d.classList.toggle('on', on && d.dataset.id === id));
+    const li = itemOf(id);
+    if (!li) return;
+    li.classList.toggle('open', on);
+    li.querySelector('.pl-open').setAttribute('aria-expanded', String(on));
+    li.querySelector('.pl-more').hidden = !on;
+    openId = on ? id : null;
+    if (on && scroll) setTimeout(() => li.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: wide.matches ? 'nearest' : 'start' }), 30);
+  }
+
+  function wire() {
+    list().addEventListener('click', e => {
+      const li = e.target.closest('.pl');
+      if (!li) return;
+      const id = li.dataset.id;
+      if (e.target.closest('.pl-add, .add2')) { toggle(id, li); return; }
+      if (e.target.closest('.pl-open')) setOpen(id, !li.classList.contains('open'), false);
+    });
+    // the list and the compass show each other: a place under the mouse lights up on the other one
+    const hot = (id, on) => { const d = id && dotOf(id); if (d) d.classList.toggle('hot', on); const li = id && itemOf(id); if (li) li.classList.toggle('hot', on); };
+    list().addEventListener('pointerover', e => { const li = e.target.closest('.pl'); if (li) hot(li.dataset.id, true); });
+    list().addEventListener('pointerout', e => { const li = e.target.closest('.pl'); if (li && !li.contains(e.relatedTarget)) hot(li.dataset.id, false); });
+    $('compass').addEventListener('pointerover', e => { const d = e.target.closest('.dot'); if (d) hot(d.dataset.id, true); });
+    $('compass').addEventListener('pointerout', e => { const d = e.target.closest('.dot'); if (d && !d.contains(e.relatedTarget)) hot(d.dataset.id, false); });
+    $('compass').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) setOpen(d.dataset.id, true, true); });
+    $('signs').addEventListener('click', e => {
+      const s = e.target.closest('.sign');
+      if (!s) return;
+      if (filter !== 'all') { filter = 'all'; applyFilter(); }
+      setOpen(s.dataset.id, true, true);
+    });
+    main.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; applyFilter(); }));
+    main.querySelectorAll('.take').forEach(b => b.addEventListener('click', () => {
+      ROUTES.find(x => x.id === b.dataset.route).stops.forEach(s => { if (card[s.slug] && !plan.includes(s.slug)) plan.push(s.slug); });
+      save(); sync(); dock(true); openSheet();
+    }));
+    $('v-go').addEventListener('click', e => { e.preventDefault(); $('mjesta').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+  }
+
+  function applyFilter() {
+    const show = el => filter === 'all' || el.dataset.tags.split(' ').includes(filter);
+    list().querySelectorAll('.pl').forEach(li => { li.hidden = !show(li); });
+    $('compass').querySelectorAll('.dot').forEach(d => d.classList.toggle('off', !show(d)));
+    main.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === filter)));
+  }
+
 
 })();
