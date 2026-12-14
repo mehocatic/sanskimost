@@ -1053,6 +1053,8 @@ I18N.bs = {
   'vis.deck.hint.mouse': 'Kliknite mjesto na kompasu ili u listi za više podataka.',
   'vis.f.label': 'Prikaži mjesta',
   'vis.sign.label': 'Putokaz do mjesta izvan grada',
+  'vis.compass.dirs': 'S,I,J,Z',
+  'vis.compass.note': 'Mjesta oko centra grada, po smjeru i udaljenosti. Krugovi su na 1, 5, 10, 20 i 35 km zračne linije; plave linije su rijeke.',
   'vis.f.all': 'Sve',
   'vis.f.cave': 'Pećine',
   'vis.f.town': 'U gradu',

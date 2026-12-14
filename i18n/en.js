@@ -1051,6 +1051,8 @@ I18N.en = {
   'vis.deck.hint.mouse': 'Click a place on the compass or in the list for more.',
   'vis.f.label': 'Show places',
   'vis.sign.label': 'Signpost to the places outside town',
+  'vis.compass.dirs': 'N,E,S,W',
+  'vis.compass.note': 'Places around the town centre by direction and distance. Rings at 1, 5, 10, 20 and 35 km as the crow flies; blue lines are rivers.',
   'vis.f.all': 'All',
   'vis.f.cave': 'Caves',
   'vis.f.town': 'In town',
