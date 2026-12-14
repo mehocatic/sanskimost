@@ -86,3 +86,43 @@ body { color: var(--fg); }
 .route-all::before { content: "\2190"; margin-right: .45rem; }
 .route-all:hover { text-decoration: underline; }
 
+.ex-tools { flex: none; display: flex; gap: 8px; padding: 2px 16px 10px; }
+.ex-search { position: relative; flex: 1 1 auto; min-width: 0; display: block; }
+.ex-search svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; fill: none; stroke: var(--fg-muted); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+.ex-search[hidden] { display: none; }
+.search {
+  width: 100%; min-height: 46px; padding: 0 14px 0 42px; border-radius: 14px; border: 1px solid var(--rule);
+  background: var(--card); color: var(--ink); font: inherit; font-size: 1rem; /* 16px: phones do not zoom in on focus */
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.search::placeholder { color: var(--fg-muted); opacity: 1; }
+.search:focus-visible { outline: none; border-color: var(--sand-dark); box-shadow: 0 0 0 3px rgba(15, 122, 133, .18); }
+.locate {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 46px; min-height: 46px; padding: 0 13px;
+  border-radius: 14px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; font: inherit; font-size: .88rem;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.locate svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.locate:hover { border-color: var(--fg-muted); }
+.locate[aria-pressed="true"] { background: #2a6fdb; border-color: #2a6fdb; color: #fff; }
+.locate:disabled { cursor: progress; opacity: .7; }
+.ex-msg { flex: none; padding: 0 16px 10px; font-size: .85rem; line-height: 1.45; color: var(--fg-muted); }
+.ex-msg[hidden] { display: none; }
+
+/* categories: a row that scrolls sideways on phones; each carries its sign and how many points it has */
+.ex-chips { flex: none; display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 12px; scrollbar-width: none; }
+.ex-chips::-webkit-scrollbar { display: none; }
+.ex-chips[hidden] { display: none; }
+.chip {
+  flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 13px 0 10px; border-radius: 12px;
+  background: var(--card); color: var(--fg-soft); border: 1px solid var(--rule); cursor: pointer; font: inherit; font-size: .85rem;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.chip-i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--c, var(--ink)); }
+.chip-i svg { width: 13px; height: 13px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chip b { font-weight: 400; font-size: .76rem; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.chip:hover { border-color: var(--fg-muted); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip[aria-pressed="true"] b { color: rgba(246, 244, 238, .7); }
+.chip[aria-pressed="true"] .chip-i { box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px rgba(246, 244, 238, .5); }
+
