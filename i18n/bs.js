@@ -948,6 +948,7 @@ I18N.bs = {
   'explore.list.show': 'Prikaži listu',
   'explore.map.show': 'Prikaži kartu',
   'explore.you.km': '{km} od vas',
+  'explore.k.centre': 'Od centra, zračnom linijom',
   'explore.k.you': 'Od vas',
   'cat.nature': 'Priroda',
   'cat.water': 'Voda',
