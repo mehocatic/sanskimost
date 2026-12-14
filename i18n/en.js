@@ -943,6 +943,8 @@ I18N.en = {
   'explore.locate.you': 'You are here',
   'explore.dist.note': 'Distance from you, in a straight line.',
   'explore.sub': '{n} places. Blue lines are rivers, rings show the distance from the town centre.',
+  'explore.list.show': 'Show list',
+  'explore.map.show': 'Show map',
   'cat.nature': 'Nature',
   'cat.water': 'Water',
   'cat.history': 'History',

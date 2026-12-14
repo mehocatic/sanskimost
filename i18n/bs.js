@@ -945,6 +945,8 @@ I18N.bs = {
   'explore.locate.you': 'Vi ste ovdje',
   'explore.dist.note': 'Udaljenost od vas, zračnom linijom.',
   'explore.sub': '{n} mjesta. Plave linije su rijeke, krugovi pokazuju udaljenost od centra grada.',
+  'explore.list.show': 'Prikaži listu',
+  'explore.map.show': 'Prikaži kartu',
   'cat.nature': 'Priroda',
   'cat.water': 'Voda',
   'cat.history': 'Historija',
