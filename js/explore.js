@@ -134,5 +134,74 @@
     if (path.length > 1) L.polyline(path, { color: '#151a18', weight: 3, opacity: .8, dashArray: '1 9', lineCap: 'round', interactive: false }).addTo(map);
   }
 
+  /* ---------- state ---------- */
+  const panel = $('panel'), list = $('poi-items'), detail = $('detail'), searchEl = $('search');
+  let active = 'all', query = '', me = null, meLayer = null, msg = null, sel = null, mode = 'peek'; // mode on phones: peek | open | detail
+  let detailFrom = 'peek';
+
+  const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+  const matches = p => !query || [nameOf(p), p.name.bs, p.name.en].some(n => fold(n).includes(query));
+  const visible = () => {
+    if (route) return stops.filter(x => x.p).map(x => x.p);
+    const l = (active === 'all' ? points : points.filter(p => p.cat === active)).filter(matches);
+    return me ? l.slice().sort((a, b) => km(me, a.coords) - km(me, b.coords)) : l;
+  };
+
+  /* ---------- the panel on phones: closed (a row of cards), open (the list) or the chosen place ---------- */
+  function setMode(m) {
+    mode = m;
+    panel.classList.toggle('peek', m === 'peek');
+    panel.classList.toggle('open', m !== 'peek');
+    panel.classList.toggle('detail', m === 'detail');
+    $('grip').setAttribute('aria-expanded', String(m !== 'peek'));
+    $('grip-t').textContent = t(m === 'peek' ? 'explore.list.show' : 'explore.map.show');
+    sheetHeight();
+  }
+  function sheetHeight() {
+    // the map's controls stay above the sheet
+    document.documentElement.style.setProperty('--sheet-h', `${panel.offsetHeight + 8}px`);
+  }
+  $('grip').addEventListener('click', () => {
+    if (mode === 'peek') setMode('open');
+    else { if (mode === 'detail') closeDetail(false); setMode('peek'); if (sel) centreCard(sel, false); }
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(sheetHeight).observe(panel);
+
+  /* ---------- filters (or the route bar) ---------- */
+  const filtersEl = $('filters'), routeBar = $('route-bar');
+  if (route) {
+    filtersEl.hidden = true;
+    routeBar.hidden = false;
+    searchEl.closest('.ex-search').hidden = true;
+  } else {
+    [{ id: 'all' }, ...CATS].forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.dataset.cat = c.id;
+      if (c.color) b.style.setProperty('--c', c.color);
+      const n = c.id === 'all' ? points.length : points.filter(p => p.cat === c.id).length;
+      b.innerHTML = `${c.id === 'all' ? '' : `<span class="chip-i">${icon(c.id)}</span>`}<span class="chip-n"></span><b>${n}</b>`;
+      b.addEventListener('click', () => setFilter(c.id, true));
+      filtersEl.appendChild(b);
+    });
+  }
+  function renderBar() {
+    $('ex-sub').textContent = route ? '' : t('explore.sub', { n: points.length });
+    if (route) {
+      routeBar.innerHTML = `<p class="route-name">${esc(t('explore.route', { name: t(`route.${route.id}.name`) }))}</p><a class="route-all" href="explore">${esc(t('explore.showAll'))}</a>`;
+      return;
+    }
+    filtersEl.querySelectorAll('.chip').forEach(b => {
+      b.querySelector('.chip-n').textContent = b.dataset.cat === 'all' ? t('explore.all') : catName(b.dataset.cat);
+      b.setAttribute('aria-pressed', String(b.dataset.cat === active));
+    });
+  }
+  const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); return CATS.some(c => c.id === h) ? h : 'all'; };
+  function setFilter(id, fromClick) {
+    active = id;
+    if (fromClick) history.replaceState(null, '', location.pathname + location.search + (id === 'all' ? '' : `#${id}`));
+    if (sel && !visible().includes(sel)) unchoose();
+    show(true);
+  }
+
 
 })();
