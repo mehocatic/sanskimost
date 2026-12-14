@@ -185,3 +185,23 @@ body { color: var(--fg); }
 .btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .dt-note { margin-top: 14px; font-size: .8rem; line-height: 1.45; color: var(--fg-muted); }
 
+/* ---------- phones: the sheet ---------- */
+@media (max-width: 899px) {
+  /* closed: the row of cards to swipe; each card is most of the screen wide and stops in the middle */
+  .ex-panel.peek .ex-views { overflow: visible; flex: none; }
+  .ex-panel.peek .ex-list { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 16px 16px; scroll-padding: 0 16px; scrollbar-width: none; }
+  .ex-panel.peek .ex-list::-webkit-scrollbar { display: none; }
+  .ex-panel.peek .ex-list li { flex: 0 0 82%; max-width: 340px; scroll-snap-align: center; }
+  .ex-panel.peek .pc { background: var(--card); border-color: var(--rule); }
+  .ex-panel.peek .pc.on { border-color: var(--c); }
+  .ex-panel.peek .ex-msg#dist-note { display: none; }
+  /* the location button shows only its sign; the word stays for screen readers */
+  .locate { padding: 0; width: 46px; }
+  .locate-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* open: the whole list, or the chosen place */
+  .ex-panel.open { max-height: calc(100% - 66px); height: calc(100% - 66px); }
+  .ex-panel.open .ex-list { padding: 0 8px 24px; }
+  .leaflet-bottom { bottom: var(--sheet-h, 250px); transition: bottom .4s var(--ease); }
+  .leaflet-top { top: 62px; }
+}
+
