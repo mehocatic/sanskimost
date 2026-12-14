@@ -33,14 +33,21 @@
     return { src: ph.src, small: ph.srcset ? ph.srcset.split(',')[0].trim().split(' ')[0] : ph.src, pos: ph.pos || '' };
   }
 
-  /* ---------- category signs (simple line drawings, white on the category colour) ---------- */
+  /* ---------- category signs: small drawings of what each kind of place looks like here, white on the category
+     colour. Lines are the drawing, `f` shapes are a soft fill behind it ---------- */
   const ICON = {
-    nature: '<path d="M12 3 5.5 12.5H9L6 17.5h12l-3-5h3.5z"/><path d="M12 17.5V21"/>',
-    water: '<path d="M12 3.5s5.5 6 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 9.5 12 3.5 12 3.5z"/>',
-    history: '<path d="M5 21V8.5h2.5V6h2.5v2.5h4V6h2.5v2.5H19V21z"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/>',
-    culture: '<path d="M4 20.5h16M6 20.5v-7M18 20.5v-7M5 13.5h14"/><path d="M12 5c-3.6 1.4-6 4.3-6 8.5h12c0-4.2-2.4-7.1-6-8.5zM12 5V2.5"/>',
-    camps: '<rect x="5" y="5" width="14" height="15" rx="1"/><path d="M9.5 5v15M14.5 5v15"/>',
-    memorials: '<path d="M10.3 20.5 11 7l1-3.5L13 7l.7 13.5zM7 20.5h10"/>'
+    // a fir on a hill: Grmeč, the caves and the parks
+    nature: '<path class="f" d="M2 20.5c2.6-4.2 6.2-6.4 10-5.6 4 .8 6.6 2.6 10 5.6z"/><path d="M2 20.5h20"/><path d="M15 3.5 11.2 9.6h2.3l-3.2 5h9.4l-3.2-5H19z"/><path d="M15 14.6v3.2"/>',
+    // water falling over a ledge into a pool: Blihe and the springs
+    water: '<path class="f" d="M3 4h11.5l1.8 3.6H3z"/><path d="M3 4h11.5l1.8 3.6"/><path d="M7 8.5v7.5M10.5 8.5v9.5M14.5 8.5c1 3 1 6 .2 9"/><path d="M2.5 20.5c1.6-1.2 3.3-1.2 4.9 0s3.3 1.2 4.9 0 3.3-1.2 4.9 0 3.2 1.2 4.3 0"/>',
+    // a tower with battlements on a rock: Kamengrad
+    history: '<path class="f" d="M2.5 21.5c1.4-2 3-2.8 4.5-2.6h10c1.5-.2 3.1.6 4.5 2.6z"/><path d="M6.5 19V9H5V4.5h2.5v2h2.4v-2h4.2v2h2.4v-2H19V9h-1.5v10"/><path d="M10.4 19v-2.6a1.6 1.6 0 0 1 3.2 0V19M12 10.2v2.3M5 9h14"/>',
+    // a dome and a minaret: the mosques and the musalla
+    culture: '<path class="f" d="M4.5 13.5c0-3.2 2.3-5.3 5.3-6.3 3 1 5.3 3.1 5.3 6.3z"/><path d="M4.5 13.5c0-3.2 2.3-5.3 5.3-6.3 3 1 5.3 3.1 5.3 6.3M9.8 7.2V4.8M4.5 13.5v7M15.1 13.5v7M3.5 13.5h12.6"/><path d="M8.3 20.5v-2.7a1.5 1.5 0 0 1 3 0v2.7M18.5 20.5V8.3l1-4 1 4v12.2M17.7 11.6h3.6M2.5 20.5h19.5"/>',
+    // a building with a barred window: the places used as camps
+    camps: '<path class="f" d="M8.3 9.3h7.4v6.4H8.3z"/><path d="M5 20.5V5.5h14v15M8.3 9.3h7.4v6.4H8.3zM10.8 9.3v6.4M13.2 9.3v6.4M3 20.5h18"/>',
+    // a memorial stone with a flower laid at it
+    memorials: '<path class="f" d="M8 20.5V8.6a4 4 0 0 1 8 0v11.9z"/><path d="M8 20.5V8.6a4 4 0 0 1 8 0v11.9M10.3 10.5h3.4M10.3 13h3.4M4 20.5h16"/><path d="M5.5 20.5v-4.2M5.5 18.6c-1.3-.1-2-.8-2.1-1.8 1.1 0 1.9.7 2.1 1.8z"/><circle class="f" cx="5.5" cy="14.6" r="1.8"/><circle cx="5.5" cy="14.6" r="1.8"/>'
   };
   const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id] || '<circle cx="12" cy="12" r="5"/>'}</svg>`;
 
@@ -300,9 +307,11 @@
 
   const BACK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>';
   const ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-  const NAV = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 17 3l-6.5 14-1.7-5.8z"/></svg>';
-  const PLUS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>';
-  const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>';
+  // a diamond road sign with a turn, for directions
+  const NAV = '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="f" d="M10 1.8 18.2 10 10 18.2 1.8 10z"/><path d="M10 1.8 18.2 10 10 18.2 1.8 10z"/><path d="M7.6 12.6V10a1.4 1.4 0 0 1 1.4-1.4h3.6M11 6.8l1.8 1.8L11 10.4"/></svg>';
+  // a pin with a plus, for adding a place to the plan
+  const PLUS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18.5s-5.8-5.2-5.8-9.6a5.8 5.8 0 0 1 11.6 0c0 4.4-5.8 9.6-5.8 9.6z"/><path d="M10 6.2v5.4M7.3 8.9h5.4"/></svg>';
+  const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path class="f" d="M10 18.5s-5.8-5.2-5.8-9.6a5.8 5.8 0 0 1 11.6 0c0 4.4-5.8 9.6-5.8 9.6z"/><path d="M10 18.5s-5.8-5.2-5.8-9.6a5.8 5.8 0 0 1 11.6 0c0 4.4-5.8 9.6-5.8 9.6z"/><path d="m7.4 9 1.9 1.9 3.4-3.6"/></svg>';
   function detailHTML(p) {
     const ph = photoOf(p), slug = page(p) ? p.slug : null, planned = slug && inPlan(slug);
     const facts = [[t('explore.k.centre'), inTown(p) ? t('vis.centre') : fmtKm(km(CENTRE, p.coords))]];

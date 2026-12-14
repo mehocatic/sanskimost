@@ -42,7 +42,7 @@ body { color: var(--fg); }
   background: var(--c); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(21, 26, 24, .35);
   transition: transform .25s var(--ease, ease), box-shadow .25s ease;
 }
-.pin-b svg { width: 16px; height: 16px; transform: rotate(45deg); stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pin-b svg { width: 19px; height: 19px; transform: rotate(45deg); stroke: #fff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .pin-n {
   position: absolute; left: 50%; bottom: 44px; transform: translate(-50%, 6px); white-space: nowrap; pointer-events: none;
   padding: 3px 9px; border-radius: 8px; background: var(--ink); color: var(--paper); font-size: .78rem; line-height: 1.3;
@@ -118,8 +118,8 @@ body { color: var(--fg); }
   background: var(--card); color: var(--fg-soft); border: 1px solid var(--rule); cursor: pointer; font: inherit; font-size: .85rem;
   transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
-.chip-i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--c, var(--ink)); }
-.chip-i svg { width: 13px; height: 13px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chip-i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--c, var(--ink)); }
+.chip-i svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .chip b { font-weight: 400; font-size: .76rem; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
 .chip:hover { border-color: var(--fg-muted); color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -242,3 +242,8 @@ body { color: var(--fg); }
   body, .ex-detail.in { animation: none !important; }
   .ex-panel, .pin-b, .pin-n, .leaflet-bottom { transition: none !important; }
 }
+
+/* ---------- icons: the `f` shapes are a soft fill in the colour of the line ---------- */
+.ex svg .f { fill: currentColor; fill-opacity: .28; stroke: none; }
+.pin-b svg, .chip-i svg, .pc-img svg, .dt-photo svg { color: #fff; }
+.btn svg .f { fill-opacity: .22; }
