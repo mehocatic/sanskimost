@@ -131,5 +131,61 @@
     }).join('');
   }
 
+  /* ---------- the compass ----------
+     a place is drawn at its direction from the centre; its distance on a log scale, so the town and the mountains both fit */
+  const R = 440, MAXKM = 40;
+  const rOf = km => R * Math.log1p(Math.min(km, MAXKM)) / Math.log1p(MAXKM);
+  const xy = (km, deg) => [500 + rOf(km) * Math.sin(rad(deg)), 500 - rOf(km) * Math.cos(rad(deg))];
+  function riversPath() {
+    if (!window.ZLJ_RIVERS) return '';
+    return ZLJ_RIVERS.map(r => {
+      let d = '', pen = false;
+      r.p.forEach(co => {
+        const g = polar(co);
+        if (g.km > MAXKM) { pen = false; return; }
+        const [x, y] = xy(g.km, g.deg);
+        d += `${pen ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+        pen = true;
+      });
+      return d ? `<path class="${r.n === 'Sana' ? 'sana' : ''}" d="${d}"/>` : '';
+    }).join('');
+  }
+  function compassHTML() {
+    const rings = [1, 5, 10, 20, 35];
+    const dirs = t('vis.compass.dirs').split(',');
+    // the places in town sit in a small circle around the centre, so they do not cover each other
+    const inTown = CARDS.filter(c => geo(c) && geo(c).km < .8);
+    const placed = CARDS.filter(c => geo(c)).map(c => {
+      const g = geo(c), k = inTown.indexOf(c);
+      if (k >= 0) { const a = rad(k * 360 / inTown.length - 90); return { c, x: 500 + 52 * Math.cos(a), y: 500 + 52 * Math.sin(a) }; }
+      const [x, y] = xy(g.km, g.deg);
+      return { c, x, y };
+    });
+    // places that would cover each other are pushed apart a little (the drawing stays close to the real direction)
+    for (let n = 0; n < 40; n++) {
+      placed.forEach((a, i) => placed.forEach((b, j) => {
+        if (j <= i) return;
+        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, min = 78;
+        if (d < min) { const m = (min - d) / 2, ux = dx / d, uy = dy / d; a.x -= ux * m; a.y -= uy * m; b.x += ux * m; b.y += uy * m; }
+      }));
+    }
+    const dots = placed.map(({ c, x, y }) => {
+      return `<button class="dot" type="button" data-id="${c.id}" data-tags="${c.tags.join(' ')}" style="left:${x / 10}%;top:${y / 10}%"
+        aria-label="${esc(`${nameOf(c)}, ${distShort(c)}`)}"><img src="${thumb(c)}" alt="" loading="lazy" decoding="async"><span class="dot-n">${esc(nameOf(c))}</span></button>`;
+    }).join('');
+    return `<div class="compass" id="compass">
+      <svg class="cp-svg" viewBox="0 0 1000 1000" aria-hidden="true">
+        <circle class="cp-disc" cx="500" cy="500" r="${R + 30}"/>
+        <g class="cp-rivers">${riversPath()}</g>
+        ${rings.map(k => `<circle class="cp-ring" cx="500" cy="500" r="${rOf(k).toFixed(1)}"/>`).join('')}
+        ${rings.map(k => { const [x, y] = xy(k, 135); return `<text class="cp-km" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${k} km</text>`; }).join('')}
+        <path class="cp-axis" d="M500 ${500 - R - 30}V${500 + R + 30}M${500 - R - 30} 500H${500 + R + 30}"/>
+        ${[[500, 40], [968, 500], [500, 966], [32, 500]].map(([x, y], i) => `<text class="cp-dir" x="${x}" y="${y}">${esc(dirs[i])}</text>`).join('')}
+        <circle class="cp-c" cx="500" cy="500" r="7"/>
+      </svg>
+      ${dots}
+    </div>`;
+  }
+
 
 })();
