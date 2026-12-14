@@ -33,17 +33,15 @@ function load(i) {
   });
 }
 
-// Progressive loading. First pass: every 8th frame (and the last one); the page starts when it is in.
-// Then the rest arrive in the background, the in-between frames first (4, 12 ... then 2, 6, 10 ...), then the odd ones,
-// so the motion gets smoother step by step. Until a frame is in, its nearest loaded neighbour is drawn.
+// Progressive loading. The first frame comes alone and the page starts as soon as it is in (index.html preloads it).
+// First pass, in the background: every 8th frame (and the last one). Then the rest: the in-between frames first
+// (4, 12 ... then 2, 6, 10 ...), then the odd ones, so the motion gets smoother step by step.
+// Until a frame is in, its nearest loaded neighbour is drawn.
 function firstPass() {
   const idx = [];
-  for (let i = 0; i < FRAME_COUNT; i += 8) idx.push(i);
+  for (let i = 8; i < FRAME_COUNT; i += 8) idx.push(i);
   if (idx[idx.length - 1] !== FRAME_COUNT - 1) idx.push(FRAME_COUNT - 1);
-  let done = 0;
-  return Promise.all(idx.map(i => load(i).then(() => {
-    loaderText.textContent = Math.round((++done / idx.length) * 100) + '%';
-  })));
+  return Promise.all(idx.map(i => load(i).then(scheduleFrame)));
 }
 
 function backgroundPass() {
@@ -218,11 +216,12 @@ splitHero();
 // a new language puts the plain text back (i18n.js), so it is cut again
 addEventListener('langchange', splitHero);
 
-firstPass().then(() => {
+load(0).then(() => {
+  loaderText.textContent = '100%';
   resize();
   draw(nearest(0));
   loader.classList.add('done');
   canvas.dataset.loaded = 'first';
   scheduleFrame();
-  backgroundPass();
-});
+  return firstPass();
+}).then(backgroundPass);
