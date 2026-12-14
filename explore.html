@@ -43,36 +43,49 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="t-open" data-i18n="nav.menu">Meni</span><span class="t-close" data-i18n="nav.close">Zatvori</span></button>
   </nav>
 
-  <!-- one screen high on wide screens: title, filters and the map; the footer comes after it -->
-  <div class="explore-app">
-  <header class="explore-head">
-    <p class="eyebrow" data-i18n="explore.eyebrow">Istraži</p>
-    <h1 data-i18n="explore.title">Mjesta na karti</h1>
-  </header>
-
-  <!-- filled by explore.js: category filters, or the route being shown (?route=<id>) -->
-  <div class="explore-bar">
-    <div class="filters" id="filters" role="group" aria-label="Filtrirajte kartu po kategoriji" data-i18n-attr="aria-label:explore.filter"></div>
-    <div class="route-bar" id="route-bar" hidden></div>
-    <!-- search by name (both languages, without diacritics) and the visitor's own position; nothing is sent or stored -->
-    <div class="explore-tools">
-      <input class="search" id="search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="poi-items"
-        placeholder="Traži mjesto" aria-label="Pretražite mjesta po imenu" data-i18n-attr="placeholder:explore.search.placeholder;aria-label:explore.search.label">
-      <button class="locate" id="locate" type="button" aria-pressed="false"><span class="locate-icon" aria-hidden="true"></span><span data-i18n="explore.locate">Moja lokacija</span></button>
-    </div>
-    <p class="locate-msg" id="locate-msg" aria-live="polite" hidden></p>
-  </div>
-
-  <div class="explore-main">
+  <!-- the whole screen is the map; the panel (left on wide screens, a sheet at the bottom on phones) holds the search,
+       the categories, the places as cards and the chosen place. Filled by explore.js -->
+  <div class="ex" id="ex">
     <div id="map" role="region" aria-label="Karta mjesta oko Sanskog Mosta" data-i18n-attr="aria-label:explore.map"></div>
-    <aside class="poi-list" aria-labelledby="poi-list-title">
-      <h2 id="poi-list-title"><span data-i18n="explore.list">Na karti</span> <span class="poi-count" id="poi-count"></span></h2>
-      <p class="route-missing" id="route-missing" hidden></p>
-      <p class="list-note" id="dist-note" data-i18n="explore.dist.note" hidden>Udaljenost od vas, zračnom linijom.</p>
-      <p class="list-note" id="search-none" hidden></p>
-      <ol class="poi-items" id="poi-items"></ol>
-    </aside>
-  </div>
+
+    <section class="ex-panel peek" id="panel" aria-labelledby="ex-title">
+      <button class="ex-grip" id="grip" type="button" aria-expanded="false" aria-controls="ex-views">
+        <span class="ex-grip-bar" aria-hidden="true"></span>
+        <span class="ex-grip-t" id="grip-t" data-i18n="explore.list.show">Prikaži listu</span>
+      </button>
+
+      <header class="ex-head">
+        <h1 id="ex-title" data-i18n="explore.title">Mjesta na karti</h1>
+        <p class="ex-sub" id="ex-sub"></p>
+      </header>
+
+      <div class="ex-route" id="route-bar" hidden></div>
+
+      <!-- search by name (both languages, without diacritics) and the visitor's own position; nothing is sent or stored -->
+      <div class="ex-tools">
+        <label class="ex-search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+          <input class="search" id="search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="poi-items"
+            placeholder="Traži mjesto" aria-label="Pretražite mjesta po imenu" data-i18n-attr="placeholder:explore.search.placeholder;aria-label:explore.search.label">
+        </label>
+        <button class="locate" id="locate" type="button" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"/><circle cx="10" cy="10" r="6.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5"/></svg>
+          <span class="locate-t" data-i18n="explore.locate">Moja lokacija</span>
+        </button>
+      </div>
+      <p class="ex-msg" id="locate-msg" aria-live="polite" hidden></p>
+
+      <div class="ex-chips" id="filters" role="group" aria-label="Filtrirajte kartu po kategoriji" data-i18n-attr="aria-label:explore.filter"></div>
+
+      <div class="ex-views" id="ex-views">
+        <p class="ex-msg" id="route-missing" hidden></p>
+        <p class="ex-msg" id="dist-note" data-i18n="explore.dist.note" hidden>Udaljenost od vas, zračnom linijom.</p>
+        <p class="ex-msg" id="search-none" hidden></p>
+        <h2 class="sr-only" id="poi-list-title"><span data-i18n="explore.list">Na karti</span> <span id="poi-count"></span></h2>
+        <ol class="ex-list" id="poi-items" aria-labelledby="poi-list-title"></ol>
+        <article class="ex-detail" id="detail" hidden aria-live="polite"></article>
+      </div>
+    </section>
   </div>
 
   <footer class="site-foot on-deep">
