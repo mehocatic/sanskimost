@@ -258,5 +258,95 @@
     } else b.scrollIntoView({ block: 'nearest', behavior: smooth && !reduce ? 'smooth' : 'auto' });
   }
 
+  /* ---------- choosing a place ---------- */
+  function mark(p) {
+    markers.forEach((m, id) => { const el = m.getElement(); if (el) el.classList.toggle('on', !!p && id === p.id); });
+    list.querySelectorAll('.pc').forEach(b => b.classList.toggle('on', !!p && b.dataset.id === p.id));
+  }
+  // keep the chosen point in the part of the map that the panel does not cover
+  function reveal(p, zoomIn) {
+    const m = markers.get(p.id);
+    const pad = phone.matches ? { paddingTopLeft: [24, 90], paddingBottomRight: [24, panel.offsetHeight + 40] } : { paddingTopLeft: [440, 90], paddingBottomRight: [60, 40] };
+    const go = () => {
+      if (zoomIn && map.getZoom() < 14) {
+        // centre it in the free part of the map
+        const z = 14, size = map.getSize();
+        const cx = (pad.paddingTopLeft[0] + size.x - pad.paddingBottomRight[0]) / 2, cy = (pad.paddingTopLeft[1] + size.y - pad.paddingBottomRight[1]) / 2;
+        const pt = map.project(p.coords, z).subtract([cx - size.x / 2, cy - size.y / 2]);
+        map.setView(map.unproject(pt, z), z, { animate: !reduce });
+      } else map.panInside(p.coords, { ...pad, animate: !reduce });
+      setTimeout(() => mark(sel), reduce ? 0 : 380);
+    };
+    if (cluster.getVisibleParent(m) !== m) cluster.zoomToShowLayer(m, go); else go();
+  }
+  function choose(p, o = {}) {
+    sel = p;
+    mark(p);
+    reveal(p, o.fly || o.from === 'pin' && map.getZoom() < 12);
+    const q = new URLSearchParams(location.search);
+    q.set('place', p.slug || p.id); if (!p.slug) q.set('place', p.id);
+    history.replaceState(null, '', `${location.pathname}?${q}${location.hash}`);
+    if (o.from === 'pin') {
+      if (phone.matches && mode === 'peek') centreCard(p, true);
+      else openDetail(p);
+    } else if (o.open) openDetail(p);
+  }
+  function unchoose() {
+    sel = null;
+    mark(null);
+    const q = new URLSearchParams(location.search); q.delete('place');
+    history.replaceState(null, '', `${location.pathname}${q.toString() ? `?${q}` : ''}${location.hash}`);
+  }
+
+  const BACK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>';
+  const ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
+  const NAV = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 17 3l-6.5 14-1.7-5.8z"/></svg>';
+  const PLUS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>';
+  const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>';
+  function detailHTML(p) {
+    const ph = photoOf(p), slug = page(p) ? p.slug : null, planned = slug && inPlan(slug);
+    const facts = [[t('explore.k.centre'), inTown(p) ? t('vis.centre') : fmtKm(km(CENTRE, p.coords))]];
+    if (!inTown(p)) facts.push([t('vis.k.dir'), t('vis.dirs').split(',')[bearing(CENTRE, p.coords)]]);
+    if (me) facts.push([t('explore.k.you'), fmtKm(km(me, p.coords)), 'you']);
+    const nav = `https://www.google.com/maps/dir/?api=1&destination=${p.coords[0]},${p.coords[1]}`;
+    return `<button class="dt-back" type="button" data-back>${BACK}<span>${esc(t(route ? 'explore.back.route' : 'explore.back'))}</span></button>
+      <div class="dt-photo" style="--c:${colorOf(p.cat)}">${ph ? `<img src="${esc(ph.src)}" alt="${esc(nameOf(p))}" decoding="async"${ph.pos ? ` style="object-position:${esc(ph.pos)}"` : ''}>` : icon(p.cat)}<span class="dt-cat">${esc(catName(p.cat))}</span></div>
+      <h2 class="dt-name" tabindex="-1">${esc(nameOf(p))}</h2>
+      ${shortOf(p) ? `<p class="dt-short">${esc(shortOf(p))}</p>` : ''}
+      <dl class="dt-facts">${facts.map(([k, v, c]) => `<div${c ? ` class="${c}"` : ''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <div class="dt-act">
+        ${slug ? `<a class="btn main" href="place?slug=${encodeURIComponent(slug)}">${esc(t('vis.more'))} ${ARROW}</a>` : ''}
+        ${slug ? `<button class="btn" type="button" data-plan aria-pressed="${planned}">${planned ? CHECK : PLUS}<span>${esc(t(planned ? 'vis.added' : 'vis.add'))}</span></button>` : ''}
+        <a class="btn" href="${nav}" target="_blank" rel="noopener">${NAV}<span>${esc(t('explore.nav'))}</span></a>
+      </div>
+      <p class="dt-note">${esc(t('explore.nav.note'))}</p>`;
+  }
+  function openDetail(p) {
+    if (phone.matches) detailFrom = mode === 'detail' ? detailFrom : mode;
+    detail.innerHTML = detailHTML(p);
+    detail.hidden = false;
+    detail.classList.remove('in'); void detail.offsetWidth; detail.classList.add('in');
+    if (phone.matches) setMode('detail'); else panel.classList.add('detail');
+    $('ex-views').scrollTop = 0;
+    detail.querySelector('.dt-name').focus({ preventScroll: true });
+  }
+  function closeDetail(focus) {
+    const was = sel;
+    detail.hidden = true;
+    panel.classList.remove('detail');
+    if (phone.matches) setMode(detailFrom === 'detail' ? 'open' : detailFrom);
+    if (was) {
+      centreCard(was, false);
+      const b = list.querySelector(`.pc[data-id="${CSS.escape(was.id)}"]`);
+      if (focus && b) b.focus({ preventScroll: true });
+    }
+  }
+  detail.addEventListener('click', e => {
+    if (e.target.closest('[data-back]')) { closeDetail(true); return; }
+    const pl = e.target.closest('[data-plan]');
+    if (pl && sel) { togglePlan(sel.slug); const on = inPlan(sel.slug); pl.setAttribute('aria-pressed', String(on)); pl.innerHTML = `${on ? CHECK : PLUS}<span>${esc(t(on ? 'vis.added' : 'vis.add'))}</span>`; }
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !detail.hidden && !document.querySelector('.site-nav.open')) closeDetail(true); });
+
 
 })();
