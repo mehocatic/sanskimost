@@ -14,9 +14,10 @@ const loaderText = document.getElementById('loader-text');
 // hundreds of full HD frames in memory are enough to crash a phone browser.
 const MOBILE = window.matchMedia('(pointer: coarse), (max-width: 768px)').matches;
 const FRAME_COUNT = parseInt(MOBILE ? canvas.dataset.framesM : canvas.dataset.frames, 10);
-const PATH = MOBILE ? canvas.dataset.pathM : canvas.dataset.path;
+// AVIF set first; a browser that cannot show AVIF (older Safari) gets the WebP set, same frames (see the start below)
+let PATH = MOBILE ? canvas.dataset.pathM : canvas.dataset.path;
+let EXT = canvas.dataset.ext;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const EXT = canvas.dataset.ext;
 canvas.dataset.set = MOBILE ? 'mobile' : 'desktop';
 
 const frames = new Array(FRAME_COUNT);    // Image per frame, filled as they arrive
@@ -26,8 +27,8 @@ function load(i) {
   return new Promise(resolve => {
     const img = new Image();
     img.decoding = 'async';
-    img.onload = () => { ready[i] = 1; resolve(); };
-    img.onerror = resolve; // a missing frame should not block the page; its neighbours are drawn instead
+    img.onload = () => { ready[i] = 1; resolve(true); };
+    img.onerror = () => resolve(false); // a missing frame should not block the page; its neighbours are drawn instead
     img.src = `${PATH}${String(i + 1).padStart(4, '0')}.${EXT}`;
     frames[i] = img;
   });
@@ -216,7 +217,14 @@ splitHero();
 // a new language puts the plain text back (i18n.js), so it is cut again
 addEventListener('langchange', splitHero);
 
-load(0).then(() => {
+// the first frame tells whether AVIF works here; if not, the WebP set is used from then on
+load(0).then(ok => {
+  if (ok) return;
+  PATH = MOBILE ? canvas.dataset.fallbackPathM : canvas.dataset.fallbackPath;
+  EXT = canvas.dataset.fallbackExt;
+  canvas.dataset.format = EXT;
+  return load(0);
+}).then(() => {
   loaderText.textContent = '100%';
   resize();
   draw(nearest(0));
