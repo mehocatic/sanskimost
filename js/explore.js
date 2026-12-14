@@ -71,5 +71,68 @@
     try { localStorage.setItem(PLAN, JSON.stringify(plan)); } catch (e) { /* not remembered */ }
   }
 
+  /* ---------- the map ---------- */
+  const map = L.map('map', { zoomControl: false, scrollWheelZoom: true, attributionControl: true }).setView(CENTRE, 11);
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+
+  // rivers: the Sana wider than the rest; each name once, on its longest piece, from zoom 11
+  const CYR = { 'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'ђ': 'đ', 'е': 'e', 'ж': 'ž', 'з': 'z', 'и': 'i', 'ј': 'j', 'к': 'k', 'л': 'l', 'љ': 'lj', 'м': 'm', 'н': 'n', 'њ': 'nj', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'ћ': 'ć', 'у': 'u', 'ф': 'f', 'х': 'h', 'ц': 'c', 'ч': 'č', 'џ': 'dž', 'ш': 'š' };
+  const latin = s => s.replace(/[а-џ]/gi, ch => { const l = CYR[ch.toLowerCase()] || ch; return ch === ch.toLowerCase() ? l : l[0].toUpperCase() + l.slice(1); });
+  if (window.ZLJ_RIVERS) {
+    const rivers = L.layerGroup().addTo(map), longest = {};
+    ZLJ_RIVERS.forEach(r => {
+      const sana = r.n === 'Sana';
+      L.polyline(r.p, { color: '#1795a0', weight: sana ? 4.5 : 2.4, opacity: sana ? .85 : .7, interactive: false, lineCap: 'round' }).addTo(rivers);
+      const n = latin(r.n || '');
+      if (n && (!longest[n] || longest[n].p.length < r.p.length)) longest[n] = r;
+    });
+    const labels = L.layerGroup();
+    Object.entries(longest).forEach(([n, r]) => {
+      L.tooltip({ permanent: true, direction: 'center', className: 'river-name', interactive: false })
+        .setLatLng(r.p[Math.floor(r.p.length / 2)]).setContent(esc(n)).addTo(labels);
+    });
+    const showLabels = () => { if (map.getZoom() >= 11) labels.addTo(map); else labels.remove(); };
+    map.on('zoomend', showLabels);
+    map.whenReady(showLabels);
+  }
+
+  // rings around the centre: how far is it, as the crow flies
+  [5, 10, 20, 30].forEach(r => {
+    L.circle(CENTRE, { radius: r * 1000, color: '#151a18', weight: 1, opacity: .28, dashArray: '3 6', fill: false, interactive: false }).addTo(map);
+    const north = [CENTRE[0] + r / 111.2, CENTRE[1]];
+    L.tooltip({ permanent: true, direction: 'center', className: 'ring-km', interactive: false }).setLatLng(north).setContent(`${r} km`).addTo(map);
+  });
+
+  const cluster = L.markerClusterGroup({
+    showCoverageOnHover: false, maxClusterRadius: 44, disableClusteringAtZoom: 15, spiderfyOnMaxZoom: true, animate: !reduce,
+    iconCreateFunction: c => L.divIcon({ className: 'cluster', html: `<span>${c.getChildCount()}</span>`, iconSize: [40, 40] })
+  });
+  map.addLayer(cluster);
+
+  const stops = route ? route.stops.map(s => ({ s, p: points.find(p => p.slug === s.slug) })) : [];
+  const numberOf = p => route ? stops.filter(x => x.p).findIndex(x => x.p === p) + 1 : 0;
+
+  const pinIcon = p => L.divIcon({
+    className: 'pin',
+    html: `<span class="pin-b" style="--c:${colorOf(p.cat)}">${route ? `<span class="pin-num">${numberOf(p)}</span>` : icon(p.cat)}</span><span class="pin-n">${esc(nameOf(p))}</span>`,
+    iconSize: [40, 48], iconAnchor: [20, 46]
+  });
+  const markers = new Map();
+  points.forEach(p => {
+    const m = L.marker(p.coords, { icon: pinIcon(p), title: nameOf(p), alt: nameOf(p), keyboard: true, riseOnHover: true });
+    m.on('click', () => choose(p, { from: 'pin' }));
+    markers.set(p.id, m);
+  });
+  const pinEl = p => { const m = markers.get(p.id); return m && m.getElement(); };
+
+  if (route) {
+    const path = stops.filter(x => x.p).map(x => x.p.coords);
+    if (path.length > 1) L.polyline(path, { color: '#151a18', weight: 3, opacity: .8, dashArray: '1 9', lineCap: 'round', interactive: false }).addTo(map);
+  }
+
 
 })();
