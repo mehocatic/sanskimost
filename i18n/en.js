@@ -1044,8 +1044,8 @@ I18N.en = {
   'pv.weather': 'Weather: Open-Meteo.',
   // Visit page (plan.js): the postcards, the plan and the ready plans
   'vis.title': 'What to visit in Sanski Most',
-  'vis.lead': 'Each place is a postcard. Turn it over for the distance and notes, and put the places you want to see into your plan.',
-  'vis.go': 'See the postcards',
+  'vis.lead': 'Places in town and around it, with the distance and direction from the centre. Pick the ones you want to see and put together your plan.',
+  'vis.go': 'Choose places',
   'vis.deck.title': 'Postcards',
   'vis.deck.hint.touch': 'Swipe for the next postcard, tap to turn it over.',
   'vis.deck.hint.mouse': 'Click a postcard to turn it over.',

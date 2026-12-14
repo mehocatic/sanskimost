@@ -1046,8 +1046,8 @@ I18N.bs = {
   'pv.weather': 'Vrijeme: Open-Meteo.',
   // Visit page (plan.js): the postcards, the plan and the ready plans
   'vis.title': 'Šta posjetiti u Sanskom Mostu',
-  'vis.lead': 'Svako mjesto je jedna razglednica. Okrenite je za udaljenost i napomene, a mjesta koja želite vidjeti stavite u svoj plan.',
-  'vis.go': 'Pogledajte razglednice',
+  'vis.lead': 'Mjesta u gradu i okolini, s udaljenošću i smjerom od centra. Odaberite ona koja želite vidjeti i složite svoj plan.',
+  'vis.go': 'Odaberite mjesta',
   'vis.deck.title': 'Razglednice',
   'vis.deck.hint.touch': 'Prevucite za sljedeću razglednicu, dodirnite da je okrenete.',
   'vis.deck.hint.mouse': 'Kliknite razglednicu da je okrenete.',
