@@ -952,6 +952,8 @@ I18N.bs = {
   'explore.k.you': 'Od vas',
   'explore.back': 'Sva mjesta',
   'explore.back.route': 'Sve stanice',
+  'explore.nav': 'Upute za put',
+  'explore.nav.note': 'Udaljenosti su zračnom linijom. Upute za put otvaraju Google Maps.',
   'cat.nature': 'Priroda',
   'cat.water': 'Voda',
   'cat.history': 'Historija',

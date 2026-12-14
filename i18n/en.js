@@ -950,6 +950,8 @@ I18N.en = {
   'explore.k.you': 'From you',
   'explore.back': 'All places',
   'explore.back.route': 'All stops',
+  'explore.nav': 'Directions',
+  'explore.nav.note': 'Distances are as the crow flies. Directions open Google Maps.',
   'cat.nature': 'Nature',
   'cat.water': 'Water',
   'cat.history': 'History',
