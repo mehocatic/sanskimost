@@ -119,5 +119,17 @@
   const CHEV = SVG('<path d="m6 8 4 4 4-4"/>');
   const PIN = SVG('<path d="M10 18s5.5-5.3 5.5-9.5a5.5 5.5 0 0 0-11 0C4.5 12.7 10 18 10 18z"/><circle cx="10" cy="8.5" r="2"/>');
 
+  /* ---------- the signpost ---------- */
+  const SIGNS = ['kamengrad', 'hrustovacka', 'blihe', 'grmec-forest', 'bobijasko-oko', 'mulez', 'korcanica'];
+  function signsHTML() {
+    const list = SIGNS.map(id => card[id]).filter(c => geo(c)).sort((a, b) => kmOf(a) - kmOf(b));
+    return list.map((c, i) => {
+      const g = geo(c), left = g.deg > 180;
+      const km = c.km || num(g.km);
+      return `<button class="sign ${left ? 'to-l' : 'to-r'}" type="button" data-id="${c.id}" style="--i:${i}">
+        <span class="sign-n">${esc(nameOf(c))}</span><span class="sign-k">${esc(km)} km</span></button>`;
+    }).join('');
+  }
+
 
 })();
