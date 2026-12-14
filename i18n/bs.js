@@ -944,6 +944,7 @@ I18N.bs = {
   'explore.locate.rough': 'Preglednik ne zna vašu tačnu lokaciju. Na telefonu s uključenom lokacijom radi bolje.',
   'explore.locate.you': 'Vi ste ovdje',
   'explore.dist.note': 'Udaljenost od vas, zračnom linijom.',
+  'explore.sub': '{n} mjesta. Plave linije su rijeke, krugovi pokazuju udaljenost od centra grada.',
   'cat.nature': 'Priroda',
   'cat.water': 'Voda',
   'cat.history': 'Historija',

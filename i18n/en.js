@@ -942,6 +942,7 @@ I18N.en = {
   'explore.locate.rough': 'Your browser does not know your exact location. It works better on a phone with location turned on.',
   'explore.locate.you': 'You are here',
   'explore.dist.note': 'Distance from you, in a straight line.',
+  'explore.sub': '{n} places. Blue lines are rivers, rings show the distance from the town centre.',
   'cat.nature': 'Nature',
   'cat.water': 'Water',
   'cat.history': 'History',
