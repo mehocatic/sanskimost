@@ -87,3 +87,54 @@ main { display: block; }
 @keyframes swing { from { transform: rotate(-9deg) scaleX(.6); opacity: 0; } 60% { transform: rotate(2deg); opacity: 1; } to { transform: none; } }
 @keyframes swing-l { from { transform: rotate(9deg) scaleX(.6); opacity: 0; } 60% { transform: rotate(-2deg); opacity: 1; } to { transform: none; } }
 
+/* ---------- the places: compass and list ---------- */
+.v-pick { padding: 56px var(--gutter) 64px; border-top: 1px solid var(--rule); scroll-margin-top: 40px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(var(--gutter) * -1) 22px; padding: 0 var(--gutter) 4px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 15px; border-radius: 12px;
+  background: var(--card); color: var(--fg-soft); border: 1px solid var(--rule); cursor: pointer; font: inherit; font-size: .9rem;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.chip b { font-weight: 400; font-size: .78rem; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+.chip:hover { border-color: var(--fg-muted); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip[aria-pressed="true"] b { color: rgba(246, 244, 238, .7); }
+
+.pick { display: grid; gap: 28px; }
+.pick-c { margin: 0; }
+.pick-c figcaption { margin-top: 12px; font-size: .82rem; line-height: 1.5; color: var(--fg-muted); text-align: center; }
+
+/* the compass: the drawing underneath, the places as round photos over it */
+.compass { position: relative; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 1; }
+.cp-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cp-disc { fill: #fbfaf6; stroke: var(--rule); stroke-width: 1.5; }
+.cp-ring { fill: none; stroke: rgba(21, 26, 24, .3); stroke-width: 1.4; stroke-dasharray: 3 7; }
+.cp-axis { stroke: rgba(21, 26, 24, .1); stroke-width: 1.2; }
+.cp-km { font-family: var(--sans); font-size: 21px; fill: rgba(21, 26, 24, .55); text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: #fbfaf6; stroke-width: 7px; }
+.cp-dir { font-family: var(--serif); font-size: 40px; fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
+.cp-c { fill: var(--ink); }
+.cp-rivers path { fill: none; stroke: var(--river); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: .42; }
+.cp-rivers path.sana { stroke-width: 6; opacity: .6; }
+
+.dot {
+  position: absolute; width: clamp(34px, 9.5%, 52px); aspect-ratio: 1; transform: translate(-50%, -50%); padding: 0;
+  border-radius: 50%; border: 3px solid #fff; background: var(--mist); cursor: pointer; box-shadow: 0 2px 8px rgba(21, 26, 24, .3);
+  transition: transform .25s var(--ease), opacity .25s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.dot img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.dot-n {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translate(-50%, 4px); white-space: nowrap; pointer-events: none;
+  padding: 3px 9px; border-radius: 8px; background: var(--ink); color: var(--paper); font-size: .78rem; line-height: 1.3;
+  opacity: 0; transition: opacity .2s ease, transform .2s ease;
+}
+.dot:hover, .dot.hot { transform: translate(-50%, -50%) scale(1.18); z-index: 3; }
+.dot:hover .dot-n, .dot.hot .dot-n, .dot.on .dot-n, .dot:focus-visible .dot-n { opacity: 1; transform: translate(-50%, 0); }
+.dot.on { z-index: 4; border-color: var(--sand-dark); transform: translate(-50%, -50%) scale(1.25); box-shadow: 0 0 0 4px rgba(15, 122, 133, .25), 0 4px 12px rgba(21, 26, 24, .35); }
+.dot.in-plan::after { /* a small teal tick: it is in the plan */
+  content: ""; position: absolute; right: -5px; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: var(--sand-dark) center / 10px no-repeat;
+  border: 2px solid #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 10.5 4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.dot.off { opacity: .18; pointer-events: none; transform: translate(-50%, -50%) scale(.8); }
+.dot:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
+
