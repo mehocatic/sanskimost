@@ -348,5 +348,112 @@
   });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !detail.hidden && !document.querySelector('.site-nav.open')) closeDetail(true); });
 
+  /* ---------- the visible points ---------- */
+  function fitTo(l) {
+    const pad = phone.matches ? { paddingTopLeft: [30, 90], paddingBottomRight: [30, panel.offsetHeight + 30] } : { paddingTopLeft: [440, 100], paddingBottomRight: [60, 50] };
+    if (!l.length) map.setView(CENTRE, 11);
+    else if (l.length === 1) map.setView(l[0].coords, 14);
+    else map.fitBounds(l.map(p => p.coords), { ...pad, maxZoom: 14 });
+  }
+  function show(fit) {
+    const l = visible();
+    cluster.clearLayers();
+    cluster.addLayers(l.map(p => markers.get(p.id)));
+    renderBar();
+    renderList(l);
+    if (fit && (l.length || !query)) fitTo(l);
+    setTimeout(() => mark(sel), 0);
+  }
+  map.on('zoomend moveend', () => mark(sel)); // pins come and go with the clusters
 
+  /* ---------- search ---------- */
+  let typing = 0;
+  searchEl.addEventListener('input', () => {
+    clearTimeout(typing);
+    typing = setTimeout(() => {
+      const q = fold(searchEl.value.trim());
+      if (q === query) return;
+      query = q;
+      if (sel && !visible().includes(sel)) unchoose();
+      show(true);
+    }, 220);
+  });
+  searchEl.addEventListener('keydown', e => { if (e.key === 'Escape' && searchEl.value) { e.stopPropagation(); searchEl.value = ''; searchEl.dispatchEvent(new Event('input')); } });
+  searchEl.addEventListener('focus', () => { if (phone.matches && mode === 'peek') setMode('open'); });
+
+  /* ---------- my location ---------- */
+  const locateBtn = $('locate'), msgEl = $('locate-msg');
+  function setMsg(key, params) {
+    msg = key ? { key, params } : null;
+    msgEl.hidden = !msg;
+    msgEl.textContent = msg ? t(msg.key, typeof msg.params === 'function' ? msg.params() : msg.params) : '';
+  }
+  function locateOff() {
+    if (meLayer) map.removeLayer(meLayer);
+    me = meLayer = null;
+    locateBtn.setAttribute('aria-pressed', 'false');
+    setMsg(null);
+    show(false);
+    if (sel && !detail.hidden) openDetail(sel);
+  }
+  locateBtn.addEventListener('click', () => {
+    if (me) return locateOff();
+    if (!('geolocation' in navigator)) return setMsg('explore.locate.error');
+    locateBtn.disabled = true;
+    setMsg('explore.locate.wait');
+    navigator.geolocation.getCurrentPosition(pos => {
+      locateBtn.disabled = false;
+      // a computer without GPS often guesses from the connection (tens of km off): then nothing is drawn, only a short note
+      const acc = pos.coords.accuracy || 0;
+      if (acc > 2000) return setMsg('explore.locate.rough');
+      me = [pos.coords.latitude, pos.coords.longitude];
+      const dot = L.marker(me, { icon: L.divIcon({ className: 'me-pin', html: '<span></span>', iconSize: [20, 20], iconAnchor: [10, 10] }), title: t('explore.locate.you'), alt: t('explore.locate.you'), keyboard: false, zIndexOffset: 1000 });
+      const ring = acc ? L.circle(me, { radius: acc, color: '#2a6fdb', weight: 1, opacity: .5, fillOpacity: .08, interactive: false }) : null;
+      meLayer = L.layerGroup(ring ? [ring, dot] : [dot]).addTo(map);
+      locateBtn.setAttribute('aria-pressed', 'true');
+      const far = km(me, CENTRE) > 60;
+      setMsg(far ? 'explore.locate.far' : null, () => ({ km: fmtKm(km(me, CENTRE)) }));
+      const fit = pts => map.fitBounds(pts, { padding: [50, 50], maxZoom: 14, animate: !reduce });
+      if (far) fit([me, CENTRE]);
+      else if (route) fit([me, ...visible().map(p => p.coords)]);
+      else map.setView(me, 13, { animate: !reduce });
+      show(false);
+      if (phone.matches && mode === 'peek') list.scrollLeft = 0;
+      if (sel && !detail.hidden) openDetail(sel);
+    }, err => {
+      locateBtn.disabled = false;
+      setMsg(err.code === 1 ? 'explore.locate.denied' : 'explore.locate.error');
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  });
+
+  /* ---------- language ---------- */
+  addEventListener('langchange', () => {
+    markers.forEach((m, id) => {
+      const p = byId(id);
+      m.options.title = m.options.alt = nameOf(p);
+      m.setIcon(pinIcon(p));
+      const el = m.getElement(); if (el) el.title = nameOf(p);
+    });
+    renderBar();
+    renderList(visible());
+    if (!detail.hidden && sel) detail.innerHTML = detailHTML(sel);
+    if (msg) setMsg(msg.key, msg.params);
+    setMode(mode);
+    mark(sel);
+  });
+  addEventListener('hashchange', () => { if (!route) setFilter(fromHash(), false); });
+  phone.addEventListener('change', () => { setMode(!detail.hidden ? 'detail' : 'peek'); if (detail.hidden) panel.classList.remove('detail'); });
+
+  if (!route) active = fromHash();
+  setMode('peek');
+  show(true);
+
+  // ?place=<slug or id> (the "Show on map" link of a place page, or a shared link): that place, opened
+  const wanted = qs.get('place');
+  const target = wanted && points.find(p => p.slug === wanted || p.id === wanted);
+  if (target && (route ? visible().includes(target) : true)) {
+    if (!visible().includes(target)) { active = 'all'; show(false); }
+    if (phone.matches) { centreCard(target, false); choose(target, { from: 'card', fly: true }); }
+    else choose(target, { from: 'card', open: true, fly: true });
+  }
 })();
