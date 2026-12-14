@@ -126,3 +126,25 @@ body { color: var(--fg); }
 .chip[aria-pressed="true"] b { color: rgba(246, 244, 238, .7); }
 .chip[aria-pressed="true"] .chip-i { box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px rgba(246, 244, 238, .5); }
 
+/* ---------- the places ---------- */
+.ex-views { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ex-list { list-style: none; counter-reset: stop; }
+.pc {
+  position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 14px; align-items: center; width: 100%;
+  padding: 10px; border-radius: 16px; border: 1px solid transparent; background: none; color: var(--ink); text-align: left; cursor: pointer; font: inherit;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.pc:hover, .pc.hot { background: var(--card); border-color: var(--rule); }
+.pc.on { background: var(--card); border-color: var(--c); box-shadow: inset 4px 0 0 var(--c); }
+.pc-img { position: relative; width: 76px; height: 76px; border-radius: 12px; overflow: hidden; background: var(--c); display: grid; place-items: center; }
+.pc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pc-img svg { width: 30px; height: 30px; stroke: rgba(255, 255, 255, .92); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pc-no { position: absolute; left: 6px; top: 6px; display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 8px; background: var(--ink); color: var(--paper); font-size: .75rem; font-weight: 500; }
+.pc-t { min-width: 0; }
+.pc-name { display: block; font-family: var(--serif); font-size: 1.22rem; line-height: 1.15; overflow-wrap: anywhere; }
+.pc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 5px; font-size: .8rem; line-height: 1.35; color: var(--fg-muted); }
+.pc-cat { display: inline-flex; align-items: center; gap: 6px; }
+.pc-cat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.pc-km { font-variant-numeric: tabular-nums; }
+.pc-you { color: #2a6fdb; font-variant-numeric: tabular-nums; }
+
