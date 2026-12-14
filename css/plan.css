@@ -181,3 +181,21 @@ main { display: block; }
 .pl-lines dd { margin-top: 2px; font-size: .92rem; line-height: 1.35; }
 .pl-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
+/* ---------- the ready plans: a line with its stops ---------- */
+.v-routes { padding: 64px var(--gutter); background: var(--mist); border-top: 1px solid var(--rule); scroll-margin-top: 40px; }
+.rts { list-style: none; display: grid; gap: 14px; }
+.rt { padding: 22px 20px 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--rule); display: flex; flex-direction: column; }
+.rt h3 { font-family: var(--serif); font-weight: 400; font-size: 1.9rem; line-height: 1.05; }
+.rt-t { margin-top: 8px; font-size: .95rem; line-height: 1.55; color: var(--fg-soft); }
+.rt-line { list-style: none; position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 22px 0 6px; }
+.rt-line::before { /* the road between the stops */
+  content: ""; position: absolute; left: 12%; right: 12%; top: 27px; height: 0; border-top: 3px dotted var(--sand-dark);
+}
+.rt-line li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.rt-stop { position: relative; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--sand-dark), 0 3px 8px rgba(21, 26, 24, .2); background: var(--mist); }
+.rt-stop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rt-name { margin-top: 8px; font-family: var(--serif); font-size: 1.05rem; line-height: 1.15; overflow-wrap: break-word; hyphens: auto; }
+.rt-km { margin-top: 2px; font-size: .76rem; color: var(--fg-muted); }
+.rt-extra { margin-top: 12px; font-size: .86rem; line-height: 1.5; color: var(--fg-muted); }
+.rt-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 18px; }
+
