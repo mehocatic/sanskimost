@@ -203,5 +203,60 @@
     show(true);
   }
 
+  /* ---------- cards ---------- */
+  function cardHTML(p) {
+    const ph = photoOf(p), no = numberOf(p);
+    return `<li><button class="pc${sel === p ? ' on' : ''}" type="button" data-id="${esc(p.id)}" style="--c:${colorOf(p.cat)}">
+      <span class="pc-img">${ph ? `<img src="${esc(ph.small)}" alt="" loading="lazy" decoding="async"${ph.pos ? ` style="object-position:${esc(ph.pos)}"` : ''}>` : icon(p.cat)}${no ? `<span class="pc-no">${no}</span>` : ''}</span>
+      <span class="pc-t"><span class="pc-name">${esc(nameOf(p))}</span>
+        <span class="pc-meta"><span class="pc-cat">${esc(catName(p.cat))}</span><span class="pc-km">${esc(fromCentre(p))}</span>${me ? `<span class="pc-you">${esc(t('explore.you.km', { km: fmtKm(km(me, p.coords)) }))}</span>` : ''}</span>
+      </span></button></li>`;
+  }
+  const byId = id => points.find(p => p.id === id);
+  function renderList(l) {
+    $('poi-count').textContent = `(${l.length})`;
+    list.innerHTML = l.map(cardHTML).join('');
+    const missing = stops.filter(x => !x.p).map(x => places[x.s.slug] ? I18n.place(places[x.s.slug], 'name') : x.s.slug);
+    $('route-missing').hidden = !missing.length;
+    $('route-missing').textContent = missing.length ? t('explore.missing', { names: missing.join(', ') }) : '';
+    $('dist-note').hidden = !me || !l.length;
+    $('search-none').hidden = !(query && !l.length);
+    $('search-none').textContent = query && !l.length ? t('explore.search.none', { q: searchEl.value.trim() }) : '';
+  }
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.pc');
+    if (!b) return;
+    const p = byId(b.dataset.id);
+    // phones, closed sheet: the first tap chooses the card in the middle, a tap on the chosen card opens it
+    if (phone.matches && mode === 'peek' && sel !== p) { choose(p, { from: 'card' }); centreCard(p, true); return; }
+    choose(p, { from: 'card', open: true, fly: true });
+  });
+  list.addEventListener('pointerover', e => { const b = e.target.closest('.pc'); if (b && !phone.matches) hot(byId(b.dataset.id), true); });
+  list.addEventListener('pointerout', e => { const b = e.target.closest('.pc'); if (b && !b.contains(e.relatedTarget)) hot(byId(b.dataset.id), false); });
+  list.addEventListener('focusin', e => { const b = e.target.closest('.pc'); if (b && !phone.matches) hot(byId(b.dataset.id), true); });
+  list.addEventListener('focusout', e => { const b = e.target.closest('.pc'); if (b) hot(byId(b.dataset.id), false); });
+  function hot(p, on) { const el = p && pinEl(p); if (el) el.classList.toggle('hot', on); }
+
+  // phones: the card that stops in the middle of the row is the chosen point
+  let swipeT = 0;
+  list.addEventListener('scroll', () => {
+    if (!phone.matches || mode !== 'peek') return;
+    clearTimeout(swipeT);
+    swipeT = setTimeout(() => {
+      const mid = list.scrollLeft + list.clientWidth / 2;
+      let best = null, bd = Infinity;
+      list.querySelectorAll('.pc').forEach(b => { const li = b.parentElement, d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = b; } });
+      if (best && byId(best.dataset.id) !== sel) choose(byId(best.dataset.id), { from: 'swipe' });
+    }, 140);
+  }, { passive: true });
+  function centreCard(p, smooth) {
+    const b = list.querySelector(`.pc[data-id="${CSS.escape(p.id)}"]`);
+    if (!b) return;
+    if (phone.matches && mode === 'peek') {
+      const li = b.parentElement;
+      list.scrollTo({ left: li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    } else b.scrollIntoView({ block: 'nearest', behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+
 
 })();
