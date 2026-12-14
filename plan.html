@@ -46,14 +46,11 @@
   <!-- js/plan.js builds the page in the language chosen: the postcards, the plan, the ready plans and the practical part -->
   <main id="main"></main>
 
-  <!-- the plan: an envelope at the bottom of the screen opens the list of the places put into it -->
-  <button class="env empty" id="env" type="button" hidden>
-    <span class="env-back" aria-hidden="true"></span>
-    <span class="env-cards" id="env-cards" aria-hidden="true"></span>
-    <span class="env-front" aria-hidden="true"></span>
-    <span class="env-flap" aria-hidden="true"></span>
-    <span class="env-n" id="env-n" aria-hidden="true"></span>
-    <span class="env-t" id="env-t"></span>
+  <!-- the plan: a bar at the bottom of the screen opens the list of the places put into it -->
+  <button class="dock" id="dock" type="button" hidden>
+    <span class="dock-thumbs" id="dock-thumbs" aria-hidden="true"></span>
+    <span class="dock-t"><b id="dock-title"></b><span id="dock-n"></span></span>
+    <svg class="dock-arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 12.5 10 8.5l4 4"/></svg>
   </button>
   <dialog class="sheet" id="sheet" aria-labelledby="sheet-t">
     <div class="sheet-in" id="sheet-in"></div>
