@@ -123,10 +123,11 @@
   const SIGNS = ['kamengrad', 'hrustovacka', 'blihe', 'grmec-forest', 'bobijasko-oko', 'mulez', 'korcanica'];
   function signsHTML() {
     const list = SIGNS.map(id => card[id]).filter(c => geo(c)).sort((a, b) => kmOf(a) - kmOf(b));
+    const tilt = [-.7, .5, -.3, .8, -.5, .4, -.8, .3];
     return list.map((c, i) => {
       const g = geo(c), left = g.deg > 180;
       const km = c.km || num(g.km);
-      return `<button class="sign ${left ? 'to-l' : 'to-r'}" type="button" data-id="${c.id}" style="--i:${i}">
+      return `<button class="sign ${left ? 'to-l' : 'to-r'}" type="button" data-id="${c.id}" style="--i:${i};--r:${tilt[i % tilt.length]}deg">
         <span class="sign-n">${esc(nameOf(c))}</span><span class="sign-k">${esc(km)} km</span></button>`;
     }).join('');
   }

@@ -39,38 +39,68 @@ main { display: block; }
 .v-now[hidden] { display: none; }
 .v-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.6rem; }
 
-.post { position: relative; justify-self: center; width: min(100%, 420px); padding: 54px 0 70px; }
+.post { position: relative; justify-self: center; width: min(100%, 420px); padding: 58px 0 86px; }
+/* a galvanised round pole: light down the middle, a rounded cap, set in a small concrete footing */
 .post-pole {
-  position: absolute; left: 50%; top: 0; bottom: 0; width: 12px; margin-left: -6px; border-radius: 6px 6px 0 0;
-  background: linear-gradient(90deg, #8b918d, #d9dcd8 40%, #9aa09c 70%, #6f7571);
+  position: absolute; left: 50%; top: 8px; bottom: 30px; width: 14px; margin-left: -7px;
+  background: linear-gradient(90deg, #6c736f 0%, #a9afab 22%, #e9ebe8 40%, #c3c8c4 55%, #8d9490 78%, #5d6460 100%);
 }
-.post-pole::after { content: ""; position: absolute; left: -16px; right: -16px; bottom: 0; height: 10px; border-radius: 50%; background: rgba(21, 26, 24, .12); filter: blur(4px); }
+.post-pole::before { /* the cap */
+  content: ""; position: absolute; left: -2px; right: -2px; top: -7px; height: 10px; border-radius: 9px 9px 2px 2px;
+  background: linear-gradient(90deg, #5d6460, #b8bdb9 38%, #e4e6e3 48%, #7d8480);
+}
+.post-pole::after { /* the footing, a little lighter where the light falls */
+  content: ""; position: absolute; left: -17px; right: -17px; bottom: -16px; height: 18px; border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, #d4cfc4, #b7b1a4); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35);
+}
+.post::after { /* the ground shadow */
+  content: ""; position: absolute; left: 50%; bottom: 8px; width: 190px; height: 18px; margin-left: -95px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(21, 26, 24, .2), transparent); pointer-events: none;
+}
 .post-top {
-  position: absolute; left: 50%; top: 10px; transform: translateX(-50%); white-space: nowrap;
-  padding: 6px 14px; border-radius: 4px; background: #fff; color: var(--ink); border: 2px solid var(--ink);
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%); white-space: nowrap;
+  padding: 6px 16px; border-radius: 3px; background: #fbfaf6; color: var(--ink); border: 2px solid var(--ink);
   font-family: var(--sans); font-size: .82rem; font-weight: 600; letter-spacing: .04em;
+  box-shadow: 0 2px 3px rgba(21, 26, 24, .18), inset 0 -2px 0 rgba(21, 26, 24, .06);
 }
-.post-signs { position: relative; display: grid; gap: 10px; }
-/* one sign: brown, white letters and a thin white border, cut into an arrow on the side it points to */
+.post-top::before, .post-top::after { /* the two bolts that hold it on the pole */
+  content: ""; position: absolute; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #9aa09c 70%); box-shadow: 0 0 0 1px rgba(21, 26, 24, .25);
+}
+.post-top::before { top: 2px; }
+.post-top::after { bottom: 2px; }
+.post-signs { position: relative; display: grid; gap: 12px; }
+/* one sign: a brown aluminium plate with white letters and a thin white border, cut into an arrow on the side it
+   points to. Its flat end is bolted on the front of the pole (--pole is how far it reaches over it), and every
+   plate hangs a little out of true, as real ones do */
 .sign {
-  --tip: 22px;
+  --tip: 22px; --pole: 18px; --bx: calc(var(--pole) - 5px);
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 74%; min-height: 50px;
-  padding: 0 calc(var(--tip) + 12px) 0 16px; border: 0; background: var(--brown); color: #fff; cursor: pointer; text-align: left;
+  padding: 0 calc(var(--tip) + 12px) 0 calc(var(--pole) + 14px); border: 0; background: var(--brown); color: #fff; cursor: pointer; text-align: left;
   font: inherit; clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
-  filter: drop-shadow(0 3px 4px rgba(21, 26, 24, .22));
-  transform-origin: 0 50%;
+  filter: drop-shadow(0 3px 3px rgba(21, 26, 24, .26)) drop-shadow(0 1px 0 rgba(21, 26, 24, .2));
+  rotate: var(--r, 0deg); transform-origin: var(--pole) 50%;
   transition: background .2s ease, transform .3s var(--ease);
 }
 .sign::before, .sign::after { /* the white line inside the edge: a white arrow, and a brown one over it */
   content: ""; position: absolute; pointer-events: none; clip-path: inherit; --tip: 19px;
 }
-.sign::before { inset: 3px; background: #fff; }
-.sign::after { inset: 5px; background: inherit; background: var(--brown); --tip: 18px; transition: background .2s ease; }
-.sign:hover::after { background: var(--brown-dark); }
+.sign::before { inset: 3px; background: #f7f5ef; }
+.sign::after { /* the brown face: two bolts over the pole and a faint sheen of the metal */
+  inset: 5px; --tip: 18px; transition: background-color .2s ease;
+  background-color: var(--brown);
+  background-image:
+    radial-gradient(circle at var(--bx) 24%, #e6e3dc 0 1.6px, #8d8a83 2.4px, rgba(0, 0, 0, .35) 3px, transparent 3.6px),
+    radial-gradient(circle at var(--bx) 76%, #e6e3dc 0 1.6px, #8d8a83 2.4px, rgba(0, 0, 0, .35) 3px, transparent 3.6px),
+    linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, .1));
+}
+.sign:hover::after { background-color: var(--brown-dark); }
 .sign > span { position: relative; z-index: 1; }
-.sign.to-r { margin-left: calc(50% - 6px); }
+.sign.to-r { margin-left: calc(50% - var(--pole)); }
 .sign.to-l {
-  margin-left: calc(50% + 6px - 74%); padding: 0 16px 0 calc(var(--tip) + 12px); flex-direction: row-reverse; transform-origin: 100% 50%;
+  --bx: calc(100% - var(--pole) + 5px);
+  margin-left: calc(50% + var(--pole) - 74%); padding: 0 calc(var(--pole) + 14px) 0 calc(var(--tip) + 12px); flex-direction: row-reverse;
+  transform-origin: calc(100% - var(--pole)) 50%;
   clip-path: polygon(var(--tip) 0, 100% 0, 100% 100%, var(--tip) 100%, 0 50%);
 }
 .sign-n { font-size: .98rem; font-weight: 500; line-height: 1.15; }
@@ -318,14 +348,15 @@ main { display: block; }
 .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .rv.in { opacity: 1; transform: none; }
 
-/* phones: each sign reaches from just past the pole to the edge of the screen, so nothing is cut off */
+/* phones: each sign reaches from the pole to the edge of the screen, and the distance goes under the name */
 @media (max-width: 959px) {
   .post { width: 100%; max-width: 440px; }
-  .sign { --tip: 18px; width: calc(50% + 26px); min-height: 52px; gap: 8px; padding: 6px calc(var(--tip) + 8px) 6px 12px; }
-  .sign.to-r { margin-left: calc(50% - 26px); }
-  .sign.to-l { margin-left: 0; padding: 6px 12px 6px calc(var(--tip) + 8px); }
-  .sign-n { font-size: .86rem; }
-  .sign-k { font-size: .8rem; }
+  .sign { --tip: 16px; --pole: 13px; width: calc(50% + var(--pole)); min-height: 52px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 7px calc(var(--tip) + 6px) 7px calc(var(--pole) + 10px); }
+  .sign.to-r { margin-left: calc(50% - var(--pole)); }
+  .sign.to-l { margin-left: 0; flex-direction: column; align-items: flex-end; text-align: right; padding: 7px calc(var(--pole) + 10px) 7px calc(var(--tip) + 6px); }
+  .sign-n { font-size: .84rem; }
+  .sign-k { font-size: .76rem; opacity: .85; }
+}
 }
 
 /* ---------- wider screens ---------- */
