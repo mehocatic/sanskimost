@@ -30,8 +30,11 @@ Kratak izvještaj:
 - prijedlog commita
 
 ## Hero frejmovi
-- Scroll video su frejmovi u `frames-v2/` (desktop, 220) i `frames-m-v2/` (mobitel, 110); brojevi su u `data-frames` i `data-frames-m` na canvasu u `index.html`.
-- Novi set: `tools/extract-frames.sh <video> [start_s] [length_s]`, pa upisati nove brojeve u `index.html`.
+- Scroll video su AVIF frejmovi u `frames-v3/` (desktop, 220) i `frames-m-v3/` (mobitel, 110); brojevi su u `data-frames` i `data-frames-m` na canvasu u `index.html`.
+- `frames-v2/` i `frames-m-v2/` (WebP, isti frejmovi) ostaju kao rezerva za preglednike bez AVIF-a.
+- Stranica kreće čim stigne prvi frejm (preload u `<head>`), ostali se učitavaju u pozadini.
+- Izvorni video: `C:\Users\Administrator\Videos\clips\public\video1.mp4`, dio od 0:41 do 1:03.
+- Novi set: `tools/extract-frames.sh <video> [start_s] [length_s] [verzija]`, pa upisati nove brojeve i putanje u `index.html` i `_headers`.
 - Izvorni klip je prvu sekundu mutan, zato se počinje od 41. sekunde.
 - `script.js` miješa dva susjedna frejma, pa nije potrebno više frejmova da bi kretanje bilo glatko.
 
@@ -40,6 +43,6 @@ Kratak izvještaj:
 - `css/`: stilovi (`base.css` je zajednički, ostali su po stranici).
 - `js/`: skripte po stranici i zajedničke (`lib`, `i18n`, `nav`, `fx`, `sound`, `vt`). `vt.js` se učitava u `<head>` bez `defer` na svakoj stranici (prelazi između stranica).
 - `js/data/`: podaci (`places`, `poi`, `routes`, `arhiv-data`, `licnosti-data`, `pogodi-data`). `quiz-config.js` se generira pri objavi i nije u gitu.
-- `i18n/`, `vendor/`, `photos/`, `frames-v2/`, `frames-m-v2/`: kao i prije.
+- `i18n/`, `vendor/`, `photos/`, `frames-v3/`, `frames-m-v3/` (i rezervni `frames-v2/`, `frames-m-v2/`): kao i prije.
 - `docs/`: radni dokumenti i nacrti. `tools/`: skripte za frejmove, kviz-config i provjeru kviza (`node tools/provjeri-pogodi.js`).
 - Dinamički uvozi iz `js/` ka `vendor/` pišu se kao `../vendor/...`.
