@@ -948,6 +948,8 @@ I18N.en = {
   'explore.you.km': '{km} from you',
   'explore.k.centre': 'From the centre, as the crow flies',
   'explore.k.you': 'From you',
+  'explore.back': 'All places',
+  'explore.back.route': 'All stops',
   'cat.nature': 'Nature',
   'cat.water': 'Water',
   'cat.history': 'History',

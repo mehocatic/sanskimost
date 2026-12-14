@@ -950,6 +950,8 @@ I18N.bs = {
   'explore.you.km': '{km} od vas',
   'explore.k.centre': 'Od centra, zračnom linijom',
   'explore.k.you': 'Od vas',
+  'explore.back': 'Sva mjesta',
+  'explore.back.route': 'Sve stanice',
   'cat.nature': 'Priroda',
   'cat.water': 'Voda',
   'cat.history': 'Historija',
