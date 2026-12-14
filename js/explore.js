@@ -44,5 +44,32 @@
   };
   const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id] || '<circle cx="12" cy="12" r="5"/>'}</svg>`;
 
+  /* ---------- distances ---------- */
+  const rad = d => d * Math.PI / 180;
+  const km = (a, b) => {
+    const dLat = rad(b[0] - a[0]), dLon = rad(b[1] - a[1]);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  };
+  const bearing = (a, b) => {
+    const y = Math.sin(rad(b[1] - a[1])) * Math.cos(rad(b[0]));
+    const x = Math.cos(rad(a[0])) * Math.sin(rad(b[0])) - Math.sin(rad(a[0])) * Math.cos(rad(b[0])) * Math.cos(rad(b[1] - a[1]));
+    return Math.round(((Math.atan2(y, x) * 180 / Math.PI + 360) % 360) / 45) % 8;
+  };
+  // one decimal under 10 km; a decimal comma in Bosnian
+  const fmtKm = d => { const s = String(d < 10 ? Math.round(d * 10) / 10 : Math.round(d)); return (I18n.lang === 'bs' ? s.replace('.', ',') : s) + ' km'; };
+  const inTown = p => km(CENTRE, p.coords) < .8;
+  const fromCentre = p => inTown(p) ? t('vis.centre') : `${fmtKm(km(CENTRE, p.coords))} · ${t('vis.dirs').split(',')[bearing(CENTRE, p.coords)]}`;
+
+  /* ---------- the plan of the Visit page ---------- */
+  const PLAN = 'visit-plan';
+  const readPlan = () => { try { return JSON.parse(localStorage.getItem(PLAN) || '[]'); } catch (e) { return []; } };
+  const inPlan = slug => readPlan().includes(slug);
+  function togglePlan(slug) {
+    let plan = readPlan();
+    plan = plan.includes(slug) ? plan.filter(x => x !== slug) : [...plan, slug];
+    try { localStorage.setItem(PLAN, JSON.stringify(plan)); } catch (e) { /* not remembered */ }
+  }
+
 
 })();
