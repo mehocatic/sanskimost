@@ -187,5 +187,98 @@
     </div>`;
   }
 
+  /* ---------- the list of places ---------- */
+  function itemHTML(c) {
+    const name = nameOf(c), on = plan.includes(c.id);
+    const msg = c.msg ? c.msg() : P(c.id, 'short');
+    const ps = c.ps ? c.ps() : '';
+    const dir = dirWord(c);
+    const lines = [[t('vis.k.dist'), distLong(c)]];
+    if (dir) lines.push([t('vis.k.dir'), cap(t('vis.dir.from', { dir }))]);
+    if (c.when) lines.push([t('vis.k.when'), c.when()]);
+    if (c.entry) lines.push([t('vis.k.entry'), c.entry()]);
+    const page = bySlug[c.id] ? `<a class="btn" href="place?slug=${encodeURIComponent(c.id)}">${esc(t('vis.more'))} ${ARROW}</a>` : '';
+    const map = c.map ? `<a class="btn" href="${c.map}">${PIN}${esc(t('vis.map'))}</a>` : coordsOf(c) ? `<a class="btn" href="explore?place=${encodeURIComponent(c.id)}">${PIN}${esc(t('vis.map'))}</a>` : '';
+    return `<li class="pl${on ? ' in-plan' : ''}" data-id="${c.id}" data-tags="${c.tags.join(' ')}">
+      <div class="pl-row">
+        <button class="pl-open" type="button" aria-expanded="false" aria-controls="pl-${c.id}">
+          <span class="pl-img"><img src="${thumb(c)}" alt="" loading="lazy" decoding="async"></span>
+          <span class="pl-t"><span class="pl-name">${esc(name)}</span>
+            <span class="pl-meta">${esc(distShort(c) || t('vis.noloc'))}</span>
+            <span class="pl-tags">${c.tags.map(k => `<span>${esc(tagName(k))}</span>`).join('')}</span></span>
+          <span class="pl-chev">${CHEV}</span>
+        </button>
+        <button class="pl-add" type="button" aria-pressed="${on}" aria-label="${esc(t(on ? 'vis.remove.aria' : 'vis.add.aria', { name }))}">${on ? CHECK : PLUS}</button>
+      </div>
+      <div class="pl-more" id="pl-${c.id}" hidden>
+        <div class="pl-photo"><img src="${c.img[0]}"${c.img[1] ? ` srcset="${c.img[1]}" sizes="(max-width: 960px) 92vw, 560px"` : ''} alt="${esc(name)}" loading="lazy" decoding="async"></div>
+        ${msg ? `<p class="pl-msg">${esc(msg)}</p>` : ''}
+        ${ps ? `<p class="pl-ps">${esc(ps)}</p>` : ''}
+        <dl class="pl-lines">${lines.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <div class="pl-act">
+          <button class="btn main add2" type="button" aria-pressed="${on}">${on ? CHECK : PLUS}<span>${esc(t(on ? 'vis.remove' : 'vis.add'))}</span></button>
+          ${page}${map}
+        </div>
+      </div>
+    </li>`;
+  }
+
+  /* ---------- the ready plans: a line with its stops ---------- */
+  function routesHTML() {
+    return ROUTES.map(r => {
+      const st = r.stops.filter(s => card[s.slug]);
+      return `<li class="rt rv">
+        <h3>${esc(t(`route.${r.id}.name`))}</h3>
+        <p class="rt-t">${esc(t(`route.${r.id}.text`))}</p>
+        <ol class="rt-line">${st.map(s => { const c = card[s.slug], km = s.km || c.km; return `<li>
+          <span class="rt-stop"><img src="${thumb(c)}" alt="" loading="lazy" decoding="async"></span>
+          <span class="rt-name">${esc(nameOf(c))}</span>${km ? `<span class="rt-km">${km} km</span>` : ''}</li>`; }).join('')}</ol>
+        ${r.extra ? `<p class="rt-extra">${esc(t(r.extra))}</p>` : ''}
+        <div class="rt-act">
+          <button class="btn main take" type="button" data-route="${r.id}">${PLUS}<span>${esc(t('vis.ready.take'))}</span></button>
+          <a class="btn" href="explore?route=${encodeURIComponent(r.id)}">${PIN}${esc(t('vis.map'))}</a>
+        </div>
+      </li>`;
+    }).join('');
+  }
+
+  /* ---------- the year: the next twelve months from the first of this month ---------- */
+  const SEASONS = [
+    { k: 'plan.y.spring', from: [2, 1], to: [4, 31], img: 'photos/bobijasko-oko.webp' },
+    { k: 'plan.y.summer', from: [5, 1], to: [7, 31], img: 'photos/dabarska7.webp' }
+  ];
+  const DAYS = () => [
+    { k: 'plan.y.musalla', at: firstFriJuly(), img: 'photos/musalla2.webp' },
+    { k: 'plan.y.sana', at: next(7, 20), img: 'photos/grad/skokovi-masinski.webp' },
+    { k: 'plan.y.oct', at: next(10, 10), img: 'photos/grad/grad-u-sumrak.webp' }
+  ];
+  function yearHTML() {
+    const S = new Date(today.getFullYear(), today.getMonth(), 1), E = new Date(today.getFullYear() + 1, today.getMonth(), 1);
+    const pos = d => Math.max(0, Math.min(100, (d - S) / (E - S) * 100));
+    const seasons = SEASONS.map(x => {
+      const y = today.getFullYear();
+      let a = new Date(y, ...x.from), b = new Date(y, ...x.to);
+      if (b < today) { a = new Date(y + 1, ...x.from); b = new Date(y + 1, ...x.to); }
+      const now = a <= today;
+      return { ...x, band: true, a: pos(a), b: pos(b), soon: now ? 0 : daysTo(a), when: now ? t('vis.year.now') : inDays(daysTo(a)) };
+    });
+    const days = DAYS().map(x => ({ ...x, p: pos(x.at), soon: daysTo(x.at), when: inDays(daysTo(x.at)) }));
+    const names = t('vis.months').split(',');
+    const months = Array.from({ length: 12 }, (_, i) => new Date(S.getFullYear(), S.getMonth() + i, 1));
+    const all = [...seasons, ...days].sort((a, b) => a.soon - b.soon);
+    return `<div class="cal" aria-hidden="true">
+        <div class="cal-m">${months.map((m, i) => `<span class="${i === 0 ? 'cur' : ''}">${esc(names[m.getMonth()])}${m.getMonth() === 0 ? ` <small>${m.getFullYear()}</small>` : ''}</span>`).join('')}</div>
+        <div class="cal-track">
+          ${seasons.map(x => `<span class="cal-band" style="left:${x.a}%;width:${x.b - x.a}%"><em>${esc(t(x.k + '.when'))}</em></span>`).join('')}
+          ${days.map(x => `<span class="cal-day" style="left:${x.p}%"></span>`).join('')}
+          <span class="cal-now" style="left:${pos(today)}%"><em>${esc(t('vis.today'))}</em></span>
+        </div>
+      </div>
+      <ol class="cal-list">${all.map(x => `<li class="${x.band ? 'band' : 'day'} rv">
+        <img src="${x.img}" alt="" loading="lazy" decoding="async">
+        <div><b>${esc(t(x.k + '.when'))}</b><span>${esc(t(x.k))}</span><em>${esc(x.when)}</em></div></li>`).join('')}</ol>`;
+  }
+  const ROADS = [['1 h 45', 'Bihać', 'plan.get.bihac'], ['2 h 45', 'Zagreb', 'plan.get.zagreb'], ['4 h', 'Sarajevo', 'plan.get.sarajevo']];
+
 
 })();
