@@ -1050,6 +1050,7 @@ I18N.en = {
   'vis.deck.hint.touch': 'Tap a place on the compass or in the list for more.',
   'vis.deck.hint.mouse': 'Click a place on the compass or in the list for more.',
   'vis.f.label': 'Show places',
+  'vis.sign.label': 'Signpost to the places outside town',
   'vis.f.all': 'All',
   'vis.f.cave': 'Caves',
   'vis.f.town': 'In town',

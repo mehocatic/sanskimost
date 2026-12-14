@@ -1052,6 +1052,7 @@ I18N.bs = {
   'vis.deck.hint.touch': 'Dodirnite mjesto na kompasu ili u listi za više podataka.',
   'vis.deck.hint.mouse': 'Kliknite mjesto na kompasu ili u listi za više podataka.',
   'vis.f.label': 'Prikaži mjesta',
+  'vis.sign.label': 'Putokaz do mjesta izvan grada',
   'vis.f.all': 'Sve',
   'vis.f.cave': 'Pećine',
   'vis.f.town': 'U gradu',
