@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Sanski Most: izvještaj o projektu</title>
+<style>
+@page { size: A4; margin: 18mm 17mm; }
+* { box-sizing: border-box; }
+body { font-family: Calibri, Arial, sans-serif; color: #10212a; font-size: 11pt; line-height: 1.45; margin: 0; }
+h1 { font-size: 30pt; margin: 0 0 4px; color: #0e2430; letter-spacing: .5px; }
+h2 { font-size: 15pt; color: #0e2430; border-bottom: 2px solid #2f7f9e; padding-bottom: 3px; margin: 26px 0 10px; break-after: avoid; }
+h3 { font-size: 11.5pt; color: #2f7f9e; margin: 14px 0 4px; break-after: avoid; }
+p { margin: 5px 0; }
+.cover { background: #0e2430; color: #f4f1ea; padding: 38px 34px; border-radius: 6px; margin-bottom: 18px; }
+.cover h1 { color: #f4f1ea; }
+.cover .sub { color: #b89b72; font-size: 13pt; }
+.cover .meta { margin-top: 18px; font-size: 10pt; color: #dfe9ec; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+.card { background: #dfe9ec; border-radius: 5px; padding: 10px 10px 8px; break-inside: avoid; }
+.card b { display: block; font-size: 21pt; color: #0e2430; line-height: 1.05; }
+.card span { font-size: 9pt; color: #26414d; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 10pt; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #c9d6da; vertical-align: top; }
+th { background: #0e2430; color: #f4f1ea; font-weight: 600; }
+td.n { text-align: right; white-space: nowrap; }
+ul { margin: 4px 0 6px 18px; padding: 0; }
+li { margin: 2px 0; }
+.note { background: #f4f1ea; border-left: 4px solid #b89b72; padding: 7px 11px; margin: 10px 0; font-size: 10pt; break-inside: avoid; }
+.bars div { display: flex; align-items: center; margin: 3px 0; font-size: 10pt; }
+.bars .l { width: 120px; }
+.bars .b { height: 12px; background: #2f7f9e; border-radius: 2px; }
+.bars .v { margin-left: 8px; color: #26414d; }
+.foot { margin-top: 24px; font-size: 9pt; color: #5b707a; border-top: 1px solid #c9d6da; padding-top: 6px; }
+.pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="sub">Promo sajt općine</div>
+  <h1>SANSKI MOST</h1>
+  <div class="sub">Izvještaj o projektu: rad, građa, izvori i kviz</div>
+  <div class="meta">Stanje na 9. 12. 2026. · Meho Ćatić · Statički sajt (HTML, CSS, JS), bosanski i engleski</div>
+</div>
+
+<h2>1. Šta je projekat</h2>
+<p>Promotivni sajt o Sanskom Mostu: scroll video vodopada Blihe na početnoj stranici, mjesta i karta, historija, arhiv starih fotografija, galerija ličnosti, snimci iz 1992. do 1995. i kviz „Pogodi“. Bosanski je zadani jezik, engleski je prekidač. Sajt je statički, bez build koraka, i objavljen je na Cloudflare Pages.</p>
+<p>Pravila rada koja su vrijedila kroz cijeli projekat: činjenice samo iz provjerenih izvora ili od Mehe, sve neprovjereno označeno kao <i>TODO(verify)</i>, trezven ton bez superlativa, ratni i drugi osjetljivi tekstovi samo uz odobrenje, mobilni prikaz kao prioritet.</p>
+
+<h2>2. Trajanje rada</h2>
+<div class="grid">
+  <div class="card"><b>2.115</b><span>commitova u repozitoriju</span></div>
+  <div class="card"><b>24. 10.</b><span>prvi commit i prva bilješka FACTS.md</span></div>
+  <div class="card"><b>26. 11.</b><span>zadnji commit do sada</span></div>
+  <div class="card"><b>34 dana</b><span>raspon commit historije</span></div>
+</div>
+<p>Meho procjenjuje da se na projektu radi oko tri mjeseca. Git historija u ovom repozitoriju pokriva razdoblje od 24. oktobra do 26. novembra 2026. (oko mjesec dana, 2.115 commitova). Ranija priprema (ideja, snimanje videa, prikupljanje fotografija) nije u historiji, pa taj dio ovdje nije mjerljiv.</p>
+<h3>Commitovi po fazama</h3>
+<div class="bars">
+  <div><span class="l">24. do 29. 10.</span><span class="b" style="width:6px"></span><span class="v">14 (početak, FACTS.md, karta, rute)</span></div>
+  <div><span class="l">7. do 17. 11.</span><span class="b" style="width:60px"></span><span class="v">138 (istraživanje i provjera, 15. 11. = 81)</span></div>
+  <div><span class="l">18. do 21. 11.</span><span class="b" style="width:150px"></span><span class="v">532 (arhiv, kviz, ličnosti)</span></div>
+  <div><span class="l">22. do 26. 11.</span><span class="b" style="width:430px"></span><span class="v">1.431 (kviz, hodnik, karte, posjeta, snimci)</span></div>
+</div>
+<p>Najintenzivniji dan: 22. novembar 2026., 415 commitova.</p>
+
+<h2>3. Sadržaj u brojkama</h2>
+<div class="grid">
+  <div class="card"><b>277</b><span>pitanja u kvizu</span></div>
+  <div class="card"><b>97</b><span>izvora za kviz</span></div>
+  <div class="card"><b>575</b><span>fajlova u photos/</span></div>
+  <div class="card"><b>237</b><span>originala u originals/</span></div>
+  <div class="card"><b>64</b><span>tačke na karti (POI)</span></div>
+  <div class="card"><b>14</b><span>stranica mjesta, 69 fotografija</span></div>
+  <div class="card"><b>177</b><span>fotografija u arhivu (18 mjesta)</span></div>
+  <div class="card"><b>48</b><span>ličnosti (6 kategorija)</span></div>
+  <div class="card"><b>17</b><span>snimaka (veze na YouTube)</span></div>
+  <div class="card"><b>4</b><span>rute</span></div>
+  <div class="card"><b>330</b><span>frejmova za scroll video</span></div>
+  <div class="card"><b>2</b><span>jezika (bs, en)</span></div>
+</div>
+
+<h3>Fotografije</h3>
+<table>
+  <tr><th>Folder</th><th>Fajlova</th><th>Napomena</th></tr>
+  <tr><td>photos/arhiv</td><td class="n">356</td><td>stare fotografije grada; broji i umanjene verzije. U podacima arhiva je 177 fotografija</td></tr>
+  <tr><td>photos/licnosti</td><td class="n">92</td><td>portreti ličnosti (46 u podacima) i umanjene verzije</td></tr>
+  <tr><td>photos/snimci</td><td class="n">23</td><td>omoti snimaka</td></tr>
+  <tr><td>photos/grad</td><td class="n">18</td><td>gradski prizori</td></tr>
+  <tr><td>photos/okvir, maske, teren</td><td class="n">17</td><td>okviri za galeriju, maske, teren</td></tr>
+  <tr><td>photos/ (korijen)</td><td class="n">69</td><td>fotografije mjesta: Bliha, Kamengrad, Mulež, Hrustovačka pećina i druga</td></tr>
+  <tr><td><b>Ukupno photos/</b></td><td class="n"><b>575</b></td><td>551 WebP, 18 JPG, 5 PNG, 1 JSON; 37 MB</td></tr>
+  <tr><td>originals/</td><td class="n">237</td><td>neobrađeni originali, 60 MB, samo na računaru (nisu u gitu)</td></tr>
+  <tr><td>frames-v2 / frames-m-v2</td><td class="n">220 / 110</td><td>frejmovi videa za desktop (55 MB) i mobitel (15 MB)</td></tr>
+</table>
+<p>Fotografije se ne povećavaju iznad prirodne veličine. Za fotografije s tuđom oznakom ili autorom vodi se poseban spisak (dozvola, zamjena ili kredit). Fotografije iz knjige J. Zukanovića „Sanski Most nekad i sad“ koriste se uz dozvolu autora.</p>
+
+<h3>Informacije i podaci</h3>
+<ul>
+  <li><b>Karta:</b> 64 tačke: 23 kultura, 12 voda, 11 memorijali, 7 priroda, 6 mjesta zatočenja, 5 historija. Svaka tačka ima OpenStreetMap oznaku ili koordinate koje je dao Meho.</li>
+  <li><b>Mjesta:</b> 14 stranica (Bliha, Kamengrad, Hamzibegova džamija, Fatihova musalla, Mulež, Grmeč, Hrustovačka i Dabarska pećina, Bobijaško oko, Korčanica, Šušnjar, Stari Majdan i druga).</li>
+  <li><b>Historija:</b> vremenska crta od željeznog doba (6. do 3. st. p. n. e.) do danas.</li>
+  <li><b>Tekstovi:</b> i18n/bs.js 1.183 redaka i i18n/en.js 1.182 retka; isti broj ključeva u oba jezika.</li>
+  <li><b>Kod:</b> 11 HTML stranica, oko 10.800 redaka HTML, CSS i JS (bez biblioteka iz vendor/).</li>
+  <li><b>Baza za kviz:</b> Supabase, 10 migracija (20. do 23. 11. 2026.).</li>
+</ul>
+
+<h2 class="pb">4. Odakle smo istraživali</h2>
+<p>Svaka činjenica na sajtu vodi do izvora koji je otvoren i pročitan, a ne samo do sažetka. Sve što nije potvrđeno ostaje označeno <i>TODO(verify)</i> (21 oznaka u kodu) ili se izostavlja.</p>
+<h3>Vrste izvora</h3>
+<table>
+  <tr><th>Vrsta</th><th>Primjeri</th></tr>
+  <tr><td>Službeni i institucionalni</td><td>Općina Sanski Most (historija, značajni datumi, nacionalni spomenici), Parlamentarna skupština BiH, Zemaljski muzej BiH, Zavod za zaštitu spomenika USK, Republički zavod, Institut za istoriju (Prilozi 35), Federalno ministarstvo kulture i sporta</td></tr>
+  <tr><td>Sudski dokumenti</td><td>Presude MKSJ (Krajišnik, Karadžić, Mladić) za ratne događaje; brojevi žrtava se u kvizu namjerno ne koriste</td></tr>
+  <tr><td>Enciklopedije i baze</td><td>Wikipedia (16 stranica u kvizu), Olympedia, Spomenik Database, Flags of the World, Wikimedia Commons (licence fotografija)</td></tr>
+  <tr><td>Lokalni i regionalni mediji</td><td>Inmedia, RTV Sana, RTV USK, Nezavisne, Avaz, Klix, Faktor, Mondo, Oslobođenje, Al Jazeera Balkans, USN Krajina</td></tr>
+  <tr><td>Stručni i planinarski</td><td>Kreševljaković, „Kamengrad“ (Naše starine VI), planinarenje.ba, dinarskogorje.com, PD Klekovača, Furaj.ba, rad o metalurgiji oko Majdana (HMS Journal)</td></tr>
+  <tr><td>Karta i koordinate</td><td>OpenStreetMap (Overpass API, relacija općine 2528261, pretraga 24. 10. i 27. 10. 2026.) i Nominatim</td></tr>
+  <tr><td>Mehin materijal</td><td>Fotografije i EXIF datumi originala, koordinate mjesta zatočenja i memorijala, sportska građa, izvještaj „Provjera činjenica za Sanski Most“ (23. 11. 2026.), potvrde Medžlisa</td></tr>
+</table>
+<p>U bazi izvora kviza je 97 stavki s 57 različitih sajtova. Najviše: Wikipedia (16), Inmedia (5), Nezavisne (4).</p>
+
+<h3>Kako je tekla provjera</h3>
+<ul>
+  <li><b>24. 10.:</b> FACTS.md kao jedini izvor istine. Prvi pregled činjenica s weba, a što nije potvrđeno označeno VERIFY.</li>
+  <li><b>15. 11.:</b> istraživački izvještaj. Kamengrad prvi put 3. 5. 1374., ZAVNOBiH 30. 6. do 2. 7. 1944., Dan oslobođenja 10. 10. 1995.</li>
+  <li><b>19. 11.:</b> provjera ličnosti, mjesta i godina, svaka stavka s vezom na izvor.</li>
+  <li><b>20. 11.:</b> Meho ispravlja položaje na karti (kino, Muhići, most kod Jelena), koordinate kontrolisane preko OpenStreetMapa.</li>
+  <li><b>23. 11.:</b> Mehin izvještaj o provjeri činjenica. Svaki izvor je otvoren i provjeren prije upisa; jedna greška izvještaja (pogrešna osoba, Tabaković) je uočena i ispravljena. Dužina sistema Mračaj ispravljena sa 1.100 m na 1.350 m, Mulež 1.013 m, početak obnove ZAVNOBiH zgrade 27. 10. 2026.</li>
+  <li><b>Kad se izvori razilaze,</b> sajt to kaže ili izostavlja podatak (npr. datum osmanskog osvajanja, datum rušenja Hamzibegove džamije, broj žrtava na mostu u Vrhpolju).</li>
+</ul>
+
+<h2>5. Kviz „Pogodi“</h2>
+<div class="grid">
+  <div class="card"><b>277</b><span>pitanja u repozitoriju</span></div>
+  <div class="card"><b>97</b><span>izvora (svako pitanje ima izvor)</span></div>
+  <div class="card"><b>7</b><span>kategorija</span></div>
+  <div class="card"><b>3</b><span>vrste pitanja</span></div>
+</div>
+<table>
+  <tr><th>Kategorija</th><th>Pitanja</th><th>Vrsta pitanja</th><th>Pitanja</th></tr>
+  <tr><td>Ljudi</td><td class="n">93</td><td>Izbor od 4 odgovora</td><td class="n">245</td></tr>
+  <tr><td>Historija</td><td class="n">67</td><td>Godina (klizač)</td><td class="n">30</td></tr>
+  <tr><td>Priroda</td><td class="n">46</td><td>Broj (klizač s jedinicom)</td><td class="n">2</td></tr>
+  <tr><td>Znamenitosti</td><td class="n">33</td><td></td><td></td></tr>
+  <tr><td>Događaji</td><td class="n">16</td><td></td><td></td></tr>
+  <tr><td>Prahistorija</td><td class="n">14</td><td></td><td></td></tr>
+  <tr><td>Brojke</td><td class="n">8</td><td></td><td></td></tr>
+</table>
+<p>Svako pitanje postoji na bosanskom i engleskom. Baza na Supabaseu je 22. 11. 2026. imala 289 aktivnih pitanja (zapis u docs/tehnicke-sitnice.md); broj u repozitoriju je 277, pa ta dva broja treba uskladiti prije objave.</p>
+
+<h3>Kako smo tražili pitanja</h3>
+<ol>
+  <li><b>Građa prvo, pitanje poslije.</b> Pitanja su pisana iz već provjerenih stranica sajta (mjesta, historija, ličnosti, arhiv) i iz članaka s popisa izvora. Svako pitanje ima kratko objašnjenje i vezu na izvor koja se prikazuje ispod odgovora.</li>
+  <li><b>Nacrt na pregled.</b> Nova pitanja (102 u nacrtu od 22. 11.) nisu išla odmah u kviz. Svako je u dokumentu imalo tačan odgovor, izvor i prostor za Mehinu odluku: <i>ok</i>, <i>ispravi</i> ili <i>briši</i>.</li>
+  <li><b>Namjerna izostavljanja.</b> Ratni zločini, brojevi žrtava, datum osmanskog osvajanja, Sokolski dom kao zgrada zasjedanja ZAVNOBiH-a (tada nepotvrđeno) i sve s neusaglašenim podacima.</li>
+  <li><b>Automatska provjera.</b> Skripta <i>tools/provjeri-pogodi.js</i> za svako pitanje provjerava: oba jezika, izvor postoji, tačno 4 različita odgovora, ispravan broj tačnog odgovora, rješenje unutar ljestvice, jedinica kod brojeva, bez crtica en i em. Neiskorišten izvor također je greška. Zadnje pokretanje: <i>u redu</i>.</li>
+  <li><b>Baza i načini igre.</b> Pitanja se vode u Supabase bazi kroz 10 migracija (20. do 23. 11. 2026.), uključujući ljestvice za pitanja s godinom i brojem, načine igre, rang-listu i dnevni skup pitanja.</li>
+</ol>
+
+<h2>6. Struktura sajta</h2>
+<table>
+  <tr><th>Stranica</th><th>Sadržaj</th></tr>
+  <tr><td>index</td><td>Scroll video Blihe (frejmovi), uvod „Devet rijeka. Jedan grad.“</td></tr>
+  <tr><td>explore, place, plan</td><td>Karta s kategorijama, stranice mjesta, planiranje posjete s rutama</td></tr>
+  <tr><td>historija</td><td>Vremenska crta</td></tr>
+  <tr><td>arhiv</td><td>Stare fotografije grada (177) i usporedbe nekad i sad</td></tr>
+  <tr><td>licnosti, hodnik</td><td>Galerija ličnosti (48) kao hodnik s okvirima</td></tr>
+  <tr><td>snimci</td><td>17 snimaka 1992. do 1995., samo veze na originalne izvore</td></tr>
+  <tr><td>pogodi</td><td>Kviz</td></tr>
+</table>
+
+<h2>7. Šta još čeka</h2>
+<ul>
+  <li>Provjera na pravom telefonu: dnevni izazov, arhiv, dijeljenje rezultata (Viber, WhatsApp).</li>
+  <li>Dozvole ili zamjena za fotografije s tuđim autorom (npr. „Foto: Grgić“).</li>
+  <li>Sigurnosna kopija originala: <i>originals/</i> postoji samo na ovom računaru.</li>
+  <li>Stavke označene <i>TODO(verify)</i>: opisi iz komentara čitalaca, godine iz naziva fajlova, tačan položaj mosta kod Jelena.</li>
+  <li>Google Search Console, sitemap i canonical oznake.</li>
+  <li>Usklađivanje broja pitanja: baza (289) i repozitorij (277).</li>
+</ul>
+
+<div class="note">Brojke su očitane iz repozitorija 9. 12. 2026. (git historija, podaci u js/data, folderi s fotografijama, skripta za provjeru kviza). Procjena trajanja od tri mjeseca je Mehina i ne može se potvrditi iz git historije.</div>
+
+<div class="foot">Sanski Most · izvještaj o projektu · napravljeno iz repozitorija vodopad</div>
+</body>
+</html>
