@@ -144,13 +144,10 @@ test('Baza kviza: provjeri-pogodi.js prolazi', async () => {
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
 
-test('Frejmovi: broj u data-frames odgovara fajlovima', () => {
-  const h = read('index.html');
-  const d = h.match(/data-frames="(\d+)"/), m = h.match(/data-frames-m="(\d+)"/);
-  assert.ok(d && m, 'atributi postoje');
-  const n = dir => fs.readdirSync(path.join(ROOT, dir)).length;
-  assert.equal(n('frames-v2'), +d[1], 'desktop');
-  assert.equal(n('frames-m-v2'), +m[1], 'mobitel');
+test('Vodopad: sve cetiri verzije videa postoje', () => {
+  const sources = [...read('index.html').matchAll(/data-[\w-]+="(photos\/bliha-[\w-]+\.mp4)"/g)];
+  assert.equal(sources.length, 4);
+  for (const [, file] of sources) assert.ok(exists(file), file);
 });
 
 test('Fotografije: nijedna nije veca od 700 KB (performanse na mobitelu)', () => {

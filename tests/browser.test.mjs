@@ -187,16 +187,42 @@ test('Funkcija: 404 stranica i nepostojeca mjesta', async () => {
   try { assert.deepEqual(r.log.errors, [], 'place bez slug-a'); } finally { await r.ctx.close(); }
 });
 
-test('Funkcija: pocetna ucitava frejmove za mobitel (110) i desktop (220) iz ispravnog foldera', async () => {
-  for (const [vp, dir] of [['mobile', 'frames-m-v2'], ['desktop', 'frames-v2']]) {
-    const ctx = await browser.newContext(VIEWPORTS[vp]); const page = await ctx.newPage();
-    const urls = []; page.on('request', r => { if (/frames/.test(r.url())) urls.push(r.url()); });
-    await page.goto(base + '/', { waitUntil: 'load' }); await page.waitForTimeout(2500);
-    try {
-      assert.ok(urls.length > 0, `${vp}: nijedan frejm`);
-      const wrong = urls.filter(u => !u.includes('/' + dir + '/'));
-      assert.deepEqual(wrong.slice(0, 3), [], `${vp}: ucitava frejmove iz pogresnog foldera`);
-    } finally { await ctx.close(); }
+test('Vodopad: skrolanje pomjera video naprijed i nazad', async () => {
+  for (const vp of ['mobile', 'desktop']) {
+    for (const lang of LANGS) {
+      const lite = lang === 'en';
+      const ctx = await browser.newContext(VIEWPORTS[vp]);
+      try {
+        await ctx.addInitScript(({ lang, lite }) => {
+          localStorage.setItem('lang', lang);
+          Object.defineProperty(navigator, 'connection', { value: { downlink: lite ? 1 : 10 } });
+        }, { lang, lite });
+        const page = await ctx.newPage();
+        const errors = [];
+        const frames = [];
+        page.on('pageerror', error => errors.push(error.message));
+        page.on('request', request => {
+          if (request.url().includes('/frames-')) frames.push(request.url());
+        });
+        await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+        await page.waitForSelector('#waterfall.ready');
+        const version = lite ? (vp === 'mobile' ? 'lite' : 'wide-lite') : vp;
+        assert.ok((await page.locator('#waterfall').getAttribute('src')).includes('bliha-' + version + '-'));
+        for (const progress of [0.65, 0.2, 1, 0]) {
+          await page.evaluate(value => {
+            const distance = document.querySelector('#scene').offsetHeight - document.querySelector('#stage').offsetHeight;
+            window.scrollTo(0, distance * value);
+          }, progress);
+          await page.waitForFunction(value => {
+            const video = document.querySelector('#waterfall');
+            return video.paused && !video.seeking && video.readyState >= 2 &&
+              Math.abs(video.currentTime / video.duration - value) < 0.015;
+          }, progress, { timeout: 8000 });
+        }
+        assert.equal(frames.length, 1);
+        assert.deepEqual(errors, []);
+      } finally { await ctx.close(); }
+    }
   }
 });
 

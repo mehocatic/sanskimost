@@ -11,7 +11,7 @@ body.home-page { background: var(--paper); }
 /* Height of this section decides how long the scroll takes to play the whole video */
 #scene { position: relative; height: 600vh; height: 600svh; background: var(--deep); }
 
-/* sticky keeps the canvas on screen while the page scrolls through #scene */
+/* sticky keeps the waterfall on screen while the page scrolls through #scene */
 #stage {
   position: sticky;
   top: 0;
@@ -21,7 +21,12 @@ body.home-page { background: var(--paper); }
   overflow: hidden;
 }
 
-#canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hero-poster, #waterfall {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; object-fit: cover; pointer-events: none;
+}
+#waterfall { opacity: 0; }
+#waterfall.ready { opacity: 1; }
 
 /* subtle vignette so the white text stays readable on bright water */
 .shade {

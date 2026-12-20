@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
+import { serveVideo } from '../tools/preview.mjs';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
@@ -34,7 +35,7 @@ export function flatKeys(obj, prefix = '') {
 // Preglednik trazi samo ono sto stvarno postoji na Cloudflare Pages: cleanUrls, _redirects (404 za /docs itd.)
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2',
-  '.mp4': 'video/mp4', '.xml': 'application/xml', '.txt': 'text/plain', '.mp3': 'audio/mpeg' };
+  '.avif': 'image/avif', '.mp4': 'video/mp4', '.xml': 'application/xml', '.txt': 'text/plain', '.mp3': 'audio/mpeg' };
 const BLOCKED = /^\/(supabase|docs|tools|tests|originals|\.git|node_modules)(\/|$)|^\/(CLAUDE\.md|FACTS\.md|netlify\.toml|serve\.json|poi-todo\.md|camps-diff\.txt)$/;
 
 export function startServer(port = 0) {
@@ -46,6 +47,7 @@ export function startServer(port = 0) {
     let file = path.join(ROOT, p);
     if (!path.extname(file) && fs.existsSync(file + '.html')) file += '.html';
     if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) return send404();
+    if (file.endsWith('.mp4')) return serveVideo(req, res, file, fs.statSync(file).size);
     res.setHeader('content-type', MIME[path.extname(file)] || 'application/octet-stream');
     fs.createReadStream(file).pipe(res);
   });

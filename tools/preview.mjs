@@ -12,11 +12,11 @@ const tileRoots = process.env.MAPA_PLOCICE
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.json': 'application/json', '.dzi': 'application/xml',
-  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
+  '.avif': 'image/avif', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
   '.woff2': 'font/woff2', '.woff': 'font/woff', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg',
   '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8',
 };
-const publicPaths = /^\/(?:index\.html|404\.html|arhiv\.html|explore\.html|historija\.html|hodnik\.html|licnosti\.html|place\.html|plan\.html|pogodi\.html|snimci\.html|favicon\.svg|robots\.txt|sitemap\.xml|(?:3d-mapa|css|js|i18n|vendor|photos|frames-v2|frames-m-v2)\/.*)$/;
+const publicPaths = /^\/(?:index\.html|404\.html|arhiv\.html|explore\.html|historija\.html|hodnik\.html|licnosti\.html|place\.html|plan\.html|pogodi\.html|snimci\.html|favicon\.svg|robots\.txt|sitemap\.xml|(?:3d-mapa|css|js|i18n|vendor|photos|frames-v[23]|frames-m-v[23])\/.*)$/;
 
 export async function findPublicFile(pathname) {
   try {
@@ -47,6 +47,29 @@ export async function findPublicFile(pathname) {
   return null;
 }
 
+// Browsers request byte ranges when seeking through the waterfall.
+export function serveVideo(request, response, path, size) {
+  const headers = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes' };
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range || '');
+  let start = 0;
+  let end = size - 1;
+  if (range) {
+    start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    if (range[1] && range[2]) end = Math.min(end, Number(range[2]));
+    if (start > end) {
+      response.writeHead(416, { 'Content-Range': 'bytes */' + size }).end();
+      return;
+    }
+    headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+  }
+  headers['Content-Length'] = end - start + 1;
+  response.writeHead(range ? 206 : 200, headers);
+  if (request.method === 'HEAD') return response.end();
+  const stream = createReadStream(path, { start, end });
+  response.on('close', () => stream.destroy());
+  stream.on('error', () => response.destroy()).pipe(response);
+}
+
 if (resolve(process.argv[1] || '') === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.SANA_PORT || 4173);
   const server = createServer(async (request, response) => {
@@ -62,6 +85,7 @@ if (resolve(process.argv[1] || '') === fileURLToPath(import.meta.url)) {
       return;
     }
     const file = await findPublicFile(url.pathname);
+    if (file?.type === 'video/mp4') return serveVideo(request, response, file.path, file.size);
     const served = file || await findPublicFile('/404.html');
     if (!served) { response.writeHead(404).end(); return; }
     response.writeHead(file ? 200 : 404, { 'Content-Type': served.type, 'Content-Length': served.size });

@@ -18,14 +18,14 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://sanskimost.pages.dev/photos/og.jpg">
+  <link rel="preload" href="frames-m-v3/f_0001.avif" as="image" type="image/avif" media="(pointer: coarse), (max-width: 768px)" fetchpriority="high">
+  <link rel="preload" href="frames-v3/f_0001.avif" as="image" type="image/avif" media="(pointer: fine) and (min-width: 769px), (pointer: none) and (min-width: 769px)" fetchpriority="high">
   <link rel="preload" href="vendor/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="vendor/fonts/eb-garamond-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="vendor/fonts/inter-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- the first hero frame, the same set script.js picks (mobile: coarse pointer or up to 768 px); a browser without AVIF skips it -->
-  <link rel="preload" href="frames-m-v3/f_0001.avif" as="image" type="image/avif" media="(pointer: coarse), (max-width: 768px)" fetchpriority="high">
-  <link rel="preload" href="frames-v3/f_0001.avif" as="image" type="image/avif" media="(pointer: fine) and (min-width: 769px), (pointer: none) and (min-width: 769px)" fetchpriority="high">
   <link rel="stylesheet" href="vendor/fonts/fonts.css">
   <script src="js/vt.js"></script>
+  <script defer src="js/script.js" fetchpriority="high"></script>
   <script defer src="js/lib.js"></script>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/style.css">
@@ -53,7 +53,15 @@
   <!-- Tall section = the scroll "track" the video plays along -->
   <section id="scene">
     <div id="stage">
-      <canvas id="canvas" data-frames="220" data-path="frames-v3/f_" data-frames-m="110" data-path-m="frames-m-v3/f_" data-ext="avif" data-fallback-path="frames-v2/f_" data-fallback-path-m="frames-m-v2/f_" data-fallback-ext="webp"></canvas>
+      <picture aria-hidden="true">
+        <source media="(pointer: coarse), (max-width: 768px)" srcset="frames-m-v3/f_0001.avif" type="image/avif">
+        <source media="(pointer: coarse), (max-width: 768px)" srcset="frames-m-v2/f_0001.webp">
+        <source srcset="frames-v3/f_0001.avif" type="image/avif">
+        <img id="hero-poster" src="frames-v2/f_0001.webp" fetchpriority="high" alt="">
+      </picture>
+      <video id="waterfall" muted playsinline preload="auto" aria-hidden="true" disablepictureinpicture
+        data-desktop="photos/bliha-desktop-v1.mp4" data-mobile="photos/bliha-mobile-v1.mp4"
+        data-wide-lite="photos/bliha-wide-lite-v1.mp4" data-lite="photos/bliha-lite-v1.mp4"></video>
       <div class="shade"></div>
       <p id="hero-caption" data-i18n="hero.caption">Vodopad Blihe</p>
       <div id="fade"></div>
@@ -239,7 +247,6 @@
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script defer src="vendor/SplitText.min.js"></script>
   <script defer src="vendor/lenis.min.js"></script>
-  <script defer src="js/script.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="js/fx.js"></script>
   <script defer src="js/sound.js"></script>
