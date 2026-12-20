@@ -206,6 +206,7 @@ test('Vodopad: skrolanje pomjera video naprijed i nazad', async () => {
         });
         await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('#waterfall.ready');
+        assert.equal(await page.locator('#waterfall').evaluate(video => video.duration), 21);
         const version = lite ? (vp === 'mobile' ? 'lite' : 'wide-lite') : vp;
         assert.ok((await page.locator('#waterfall').getAttribute('src')).includes('bliha-' + version + '-'));
         for (const progress of [0.65, 0.2, 1, 0]) {
