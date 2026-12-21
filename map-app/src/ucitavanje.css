@@ -1,17 +1,17 @@
 /* Ekran učitavanja: oblaci prekriju kartu, a kad se prve pločice učitaju, razmaknu se u stranu. */
 .kt-ucitavanje {
-  --nebo-gore: #dce8ec; --nebo-dolje: #f1f3ee;
-  --oblak: #ffffff; --oblak-sjena: #c9d6de;
-  --oblak-daleko: #e9f0f3; --sjena-daleko: #c2d0d8;
+  --nebo-gore: #c9dbe6; --nebo-dolje: #e4ecef;
   --kartica: #f4ebd8f0; --kartica-tinta: #30291f; --kartica-rub: #bba484;
   position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none;
   color: var(--kartica-tinta);
 }
-.kt-u-zima .kt-ucitavanje { --nebo-gore: #dfe6ef; --nebo-dolje: #eef2f7; --oblak: #fbfdff; --oblak-sjena: #c8d2e0; --oblak-daleko: #eaeff6; --sjena-daleko: #c3cddc; }
+.kt-u-zima .kt-ucitavanje { --nebo-gore: #d3dce8; --nebo-dolje: #eaeef4; }
 .kt-u-noc .kt-ucitavanje {
-  --nebo-gore: #121a30; --nebo-dolje: #1f2a45; --oblak: #56627f; --oblak-sjena: #27304a; --oblak-daleko: #424d69; --sjena-daleko: #222a42;
+  --nebo-gore: #0e1528; --nebo-dolje: #1a2440;
   --kartica: #312b22f0; --kartica-tinta: #faf0df; --kartica-rub: #8c785e;
 }
+/* noću su isti oblaci tamni i plavkasti */
+.kt-u-noc .kt-oblaci-sloj { filter: brightness(.5) sepia(.6) hue-rotate(180deg) saturate(1.4); }
 .kt-u-ugradjeno .kt-ucitavanje { display: none; }
 
 /* nebo ispod oblaka: ono prvo izblijedi i otkrije kartu kroz procjepe */
@@ -21,16 +21,18 @@
   transition: opacity .7s ease .1s;
 }
 .kt-oblaci-sloj { position: absolute; inset: 0; }
-.kt-oblaci { position: absolute; top: 0; bottom: 0; width: 66%; transition: transform 1.5s cubic-bezier(.55, 0, .3, 1); will-change: transform; }
-.kt-oblaci-lijevo { left: -6%; }
-.kt-oblaci-desno { right: -6%; }
+.kt-oblaci { position: absolute; top: 0; bottom: 0; width: 72%; transition: transform 1.5s cubic-bezier(.55, 0, .3, 1); will-change: transform; }
+.kt-oblaci-lijevo { left: -12%; }
+.kt-oblaci-desno { right: -12%; }
 .kt-oblaci > div { position: absolute; inset: 0; animation: kt-plovi 9s ease-in-out infinite alternate; }
 .kt-oblaci-desno > div { transform: scaleX(-1); animation-name: kt-plovi-desno; }
-.kt-oblaci svg {
-  position: absolute; left: var(--x); top: var(--y); overflow: visible;
-  width: calc(var(--v) * 1.4vmin); height: auto;
+.kt-oblaci img {
+  position: absolute; left: var(--x); top: var(--y);
+  width: calc(var(--v) * 1.4vmin); height: auto; max-width: none;
+  user-select: none; -webkit-user-drag: none;
 }
-.kt-oblaci svg.kt-d { --oblak: var(--oblak-daleko); --oblak-sjena: var(--sjena-daleko); }
+.kt-oblaci img.kt-z { transform: scaleX(-1); }
+.kt-oblaci img.kt-d { filter: brightness(.97); }
 @keyframes kt-plovi { to { transform: translateX(3%); } }
 @keyframes kt-plovi-desno { to { transform: scaleX(-1) translateX(3%); } }
 
