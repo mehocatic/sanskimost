@@ -65,16 +65,6 @@ body.home-page { background: var(--paper); }
   pointer-events: none;
 }
 
-#scroll-hint {
-  position: absolute; bottom: 5svh; left: 50%; transform: translateX(-50%);
-  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: .5rem; min-height: 44px; padding: 0 1rem;
-  color: var(--paper); font-size: .72rem; letter-spacing: .16em;
-  text-transform: uppercase; text-decoration: none;
-  filter: drop-shadow(0 1px 3px rgba(0,0,0,.85));
-}
-.hero-arrow { width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); }
-
 /* Closing lines over the video. */
 #hero-end { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(48px, 9svh, 96px); opacity: 0; pointer-events: none; }
 /* letters of the closing lines (script.js); a word holds its letters together so lines break between words */
@@ -84,14 +74,14 @@ body.home-page { background: var(--paper); }
 #intro-text { font-family: var(--serif); font-weight: 500; font-size: clamp(3.2rem, 8.4vw, 7.4rem); line-height: .95; letter-spacing: -.01em; max-width: 8em; }
 #intro-sub { font-family: var(--sans); font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.55; max-width: 36ch; margin-top: clamp(16px, 2.6svh, 28px); color: rgba(246, 244, 238, .9); }
 
-#title, #scroll-hint, #hero-caption, #fade, #hero-end { transition: opacity .65s ease, transform .65s ease; }
+#title, #hero-caption, #fade, #hero-end { transition: opacity .65s ease, transform .65s ease; }
 .intro-complete #title { transform: translateY(-24px) scale(1.025); }
-.intro-complete :is(#title, #scroll-hint, #hero-caption) { opacity: 0; }
+.intro-complete :is(#title, #hero-caption) { opacity: 0; }
 .intro-complete :is(#fade, #hero-end, #hero-end .hc) { opacity: 1; }
 .intro-complete #hero-end .hc { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  #title, #scroll-hint, #hero-caption, #fade, #hero-end, #hero-end .hc, #waterfall { transition: none; }
+  #title, #hero-caption, #fade, #hero-end, #hero-end .hc, #waterfall { transition: none; }
   .intro-complete #title { transform: none; }
 }
 
@@ -392,7 +382,6 @@ html.lenis, html.lenis body { height: auto; }
 /* The lines near its bottom are lifted by the difference, so the bar does not cover them while it is shown. */
 @supports (height: 100lvh) {
   #stage { height: 100lvh; }
-  #scroll-hint { bottom: calc(100lvh - 100svh + 5svh + 2rem); }
   #hero-caption { bottom: calc(100lvh - 100svh + 5svh); }
   #hero-end { bottom: calc(100lvh - 100svh + clamp(48px, 9svh, 96px)); }
 }
