@@ -20,7 +20,6 @@
   const meta = document.querySelector('meta[name="description"]');
   const ogTitle = document.querySelector('meta[property="og:title"]');
   const ogDesc = document.querySelector('meta[property="og:description"]');
-  const ogUrl = document.querySelector('meta[property="og:url"]');
   // title, description and Open Graph copies of them, in the current language
   const setHead = (title, desc) => {
     document.title = `${title} · Sanski Most`;
@@ -28,8 +27,7 @@
     if (ogTitle) ogTitle.content = document.title;
     if (ogDesc) ogDesc.content = desc;
   };
-  // og:url in place.html gets the real path of this place
-  if (ogUrl && slug && index >= 0) ogUrl.content = ogUrl.content.replace(/\/place.*$/, `/place?slug=${encodeURIComponent(slug)}`);
+  // canonical, hreflang and og:url with this place's ?slug= are set by js/i18n.js
 
   if (index < 0) {
     const notFound = () => {
@@ -267,10 +265,35 @@
   $('pager-prev').href = `place?slug=${encodeURIComponent(prev.slug)}`;
   $('pager-next').href = `place?slug=${encodeURIComponent(next.slug)}`;
 
+  /* ---------- structured data (schema.org) for search engines, in the current language ---------- */
+  function setJsonLd(nm, desc) {
+    let el = document.getElementById('place-jsonld');
+    if (!el) {
+      el = document.createElement('script');
+      el.type = 'application/ld+json';
+      el.id = 'place-jsonld';
+      document.head.appendChild(el);
+    }
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const data = {
+      '@context': 'https://schema.org',
+      '@type': 'TouristAttraction',
+      name: nm,
+      description: desc,
+      url: canonical ? canonical.href : location.href,
+      inLanguage: I18n.lang,
+      containedInPlace: { '@type': 'City', name: 'Sanski Most' }
+    };
+    if (lead) data.image = new URL(lead.src, 'https://hellosanskimost.com/').href;
+    if (p.coords) data.geo = { '@type': 'GeoCoordinates', latitude: p.coords[0], longitude: p.coords[1] };
+    el.textContent = JSON.stringify(data);
+  }
+
   /* ---------- texts, again whenever the language changes ---------- */
   function render() {
     const nm = name();
     setHead(nm, I18n.place(p, 'short'));
+    setJsonLd(nm, I18n.place(p, 'short'));
     $('place-title').textContent = nm;
     track.setAttribute('aria-label', nm);
     // paragraphs are separated by a blank line in the language files

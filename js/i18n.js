@@ -11,6 +11,16 @@ window.I18n = (() => {
   const KEY = 'lang';
   let lang = 'bs';
   try { const saved = localStorage.getItem(KEY); if (LANGS.includes(saved)) lang = saved; } catch (e) { /* no storage */ }
+  // ?lang=en (or ?lang=bs) in the address wins over the saved choice and becomes the saved choice;
+  // this is the English address that search engines get from hreflang and the sitemap
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  if (LANGS.includes(fromUrl)) {
+    lang = fromUrl;
+    try { localStorage.setItem(KEY, lang); } catch (e) { /* no storage */ }
+  }
+
+  // Public address of the site; canonical and hreflang always point here, also on sanskimost.pages.dev
+  const SITE = 'https://hellosanskimost.com';
 
   const dict = l => (window.I18N && window.I18N[l]) || {};
 
@@ -39,6 +49,44 @@ window.I18n = (() => {
     return (texts('en', p).see || []).map((en, i) => ({ slug: (p.see && p.see[i]) || undefined, text: own[i] || en }));
   }
 
+  // The address bar shows the language: ?lang=en for English; an existing lang parameter is kept and updated
+  function syncAddress() {
+    const q = new URLSearchParams(location.search);
+    if (q.get('lang') === lang || (!q.has('lang') && lang === 'bs')) return;
+    q.set('lang', lang);
+    try { history.replaceState(history.state, '', `${location.pathname}?${q}${location.hash}`); } catch (e) { /* the address just is not updated */ }
+  }
+
+  // canonical, hreflang (bs, en, x-default) and og:url for this page; only ?slug= (place pages) is part of a page's address
+  function syncHead() {
+    if (document.querySelector('meta[name="robots"][content*="noindex"]')) return;
+    const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+    const slug = new URLSearchParams(location.search).get('slug');
+    const url = l => {
+      const q = new URLSearchParams();
+      if (slug) q.set('slug', slug);
+      if (l === 'en') q.set('lang', 'en');
+      return SITE + path + (q.toString() ? `?${q}` : '');
+    };
+    const link = (rel, hreflang) => {
+      const sel = hreflang ? `link[rel="${rel}"][hreflang="${hreflang}"]` : `link[rel="${rel}"]`;
+      let el = document.head.querySelector(sel);
+      if (!el) {
+        el = document.createElement('link');
+        el.rel = rel;
+        if (hreflang) el.hreflang = hreflang;
+        document.head.appendChild(el);
+      }
+      return el;
+    };
+    link('canonical').href = url(lang);
+    link('alternate', 'bs').href = url('bs');
+    link('alternate', 'en').href = url('en');
+    link('alternate', 'x-default').href = url('bs');
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = url(lang);
+  }
+
   function apply(root) {
     root = root || document;
     document.documentElement.lang = lang;
@@ -63,6 +111,8 @@ window.I18n = (() => {
     if (ogLoc) ogLoc.content = loc[lang];
     if (ogAlt) ogAlt.content = loc[lang === 'bs' ? 'en' : 'bs'];
     document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    syncAddress();
+    syncHead();
   }
 
   function set(l) {

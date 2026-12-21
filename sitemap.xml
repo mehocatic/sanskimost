@@ -1,26 +1,293 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Place addresses come from js/data/places.js; 404 is left out on purpose. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sanskimost.pages.dev/</loc></url>
-  <url><loc>https://sanskimost.pages.dev/explore</loc></url>
-  <url><loc>https://sanskimost.pages.dev/historija</loc></url>
-  <url><loc>https://sanskimost.pages.dev/licnosti</loc></url>
-  <url><loc>https://sanskimost.pages.dev/arhiv</loc></url>
-  <url><loc>https://sanskimost.pages.dev/snimci</loc></url>
-  <url><loc>https://sanskimost.pages.dev/pogodi</loc></url>
-  <url><loc>https://sanskimost.pages.dev/plan</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=blihe</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=kamengrad</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=musalla</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=hamzibegova</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=korcanica</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=hrustovacka</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=dabarska</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=bobijasko-oko</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=mulez</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=grmec-forest</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=turbe-alagic</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=zavnobih</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=susnjar</loc></url>
-  <url><loc>https://sanskimost.pages.dev/place?slug=stari-majdan-most</loc></url>
+<!-- Place addresses come from js/data/places.js; 404 is left out on purpose.
+     Every page has a Bosnian address (the default) and an English one with ?lang=en (js/i18n.js). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://hellosanskimost.com/</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/3d-mapa/</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/3d-mapa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/3d-mapa/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/3d-mapa/"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/3d-mapa/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/3d-mapa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/3d-mapa/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/3d-mapa/"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/explore</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/explore"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/explore?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/explore"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/explore?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/explore"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/explore?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/explore"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/historija</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/historija"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/historija?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/historija"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/historija?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/historija"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/historija?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/historija"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/licnosti</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/licnosti"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/licnosti?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/licnosti"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/licnosti?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/licnosti"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/licnosti?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/licnosti"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/arhiv</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/arhiv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/arhiv?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/arhiv"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/arhiv?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/arhiv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/arhiv?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/arhiv"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/snimci</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/snimci"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/snimci?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/snimci"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/snimci?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/snimci"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/snimci?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/snimci"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/hodnik</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/hodnik"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/hodnik?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/hodnik"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/hodnik?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/hodnik"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/hodnik?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/hodnik"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/pogodi</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/pogodi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/pogodi?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/pogodi"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/pogodi?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/pogodi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/pogodi?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/pogodi"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/plan</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/plan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/plan?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/plan"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/plan?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/plan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/plan?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/plan"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=blihe</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=blihe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=blihe&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=blihe"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=blihe&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=blihe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=blihe&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=blihe"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=kamengrad</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=kamengrad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=kamengrad&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=kamengrad"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=kamengrad&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=kamengrad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=kamengrad&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=kamengrad"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=musalla</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=musalla"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=musalla&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=musalla"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=musalla&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=musalla"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=musalla&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=musalla"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=hamzibegova</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=hamzibegova"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=hamzibegova&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=hamzibegova"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=hamzibegova&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=hamzibegova"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=hamzibegova&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=hamzibegova"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=korcanica</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=korcanica"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=korcanica&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=korcanica"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=korcanica&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=korcanica"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=korcanica&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=korcanica"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=hrustovacka</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=hrustovacka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=hrustovacka&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=hrustovacka"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=hrustovacka&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=hrustovacka"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=hrustovacka&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=hrustovacka"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=dabarska</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=dabarska"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=dabarska&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=dabarska"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=dabarska&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=dabarska"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=dabarska&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=dabarska"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=bobijasko-oko</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=bobijasko-oko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=bobijasko-oko&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=bobijasko-oko"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=bobijasko-oko&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=bobijasko-oko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=bobijasko-oko&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=bobijasko-oko"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=mulez</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=mulez"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=mulez&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=mulez"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=mulez&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=mulez"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=mulez&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=mulez"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=grmec-forest</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=grmec-forest"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=grmec-forest&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=grmec-forest"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=grmec-forest&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=grmec-forest"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=grmec-forest&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=grmec-forest"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=turbe-alagic</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=turbe-alagic"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=turbe-alagic&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=turbe-alagic"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=turbe-alagic&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=turbe-alagic"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=turbe-alagic&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=turbe-alagic"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=zavnobih</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=zavnobih"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=zavnobih&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=zavnobih"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=zavnobih&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=zavnobih"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=zavnobih&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=zavnobih"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=susnjar</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=susnjar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=susnjar&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=susnjar"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=susnjar&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=susnjar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=susnjar&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=susnjar"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=stari-majdan-most</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=stari-majdan-most"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=stari-majdan-most&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=stari-majdan-most"/>
+  </url>
+  <url>
+    <loc>https://hellosanskimost.com/place?slug=stari-majdan-most&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://hellosanskimost.com/place?slug=stari-majdan-most"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hellosanskimost.com/place?slug=stari-majdan-most&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hellosanskimost.com/place?slug=stari-majdan-most"/>
+  </url>
 </urlset>

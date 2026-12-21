@@ -536,6 +536,8 @@ I18N.en = {
 
   // home: head and hero
   'home.meta': 'Sanski Most, Bosnia and Herzegovina: a town on nine rivers, with a medieval fortress, caves, the four-minaret Hamzibeg Mosque and Bliha Waterfall.',
+  'home.doctitle': 'Sanski Most, Bosnia and Herzegovina',
+  'meta.ogimage': 'Bliha Waterfall near Sanski Most',
   'hero.caption': 'Bliha Waterfall',
   'hero.scroll': 'Scroll',
   'hero.outro': 'Sanski Most · Bosnia and Herzegovina',
