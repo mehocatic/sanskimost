@@ -20,7 +20,6 @@
   const meta = document.querySelector('meta[name="description"]');
   const ogTitle = document.querySelector('meta[property="og:title"]');
   const ogDesc = document.querySelector('meta[property="og:description"]');
-  const ogUrl = document.querySelector('meta[property="og:url"]');
   // title, description and Open Graph copies of them, in the current language
   const setHead = (title, desc) => {
     document.title = `${title} · Sanski Most`;
@@ -28,8 +27,7 @@
     if (ogTitle) ogTitle.content = document.title;
     if (ogDesc) ogDesc.content = desc;
   };
-  // og:url in place.html gets the real path of this place
-  if (ogUrl && slug && index >= 0) ogUrl.content = ogUrl.content.replace(/\/place.*$/, `/place?slug=${encodeURIComponent(slug)}`);
+  // canonical, hreflang and og:url with this place's ?slug= are set by js/i18n.js
 
   if (index < 0) {
     const notFound = () => {
