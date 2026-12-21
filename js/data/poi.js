@@ -158,14 +158,6 @@ const POI = [
     short: { en: "Mosque.", bs: "Džamija." }
   },
   {
-    // OSM way 686387624 (amenity=place_of_worship), way centre
-    id: "mesdzid-sanski-most",
-    cat: "culture",
-    coords: [44.7580483, 16.7100305],
-    name: { en: "Mesdžid Sanski Most", bs: "Mesdžid Sanski Most" },
-    short: { en: "Mosque.", bs: "Džamija." }
-  },
-  {
     // OSM way 291591158 (amenity=place_of_worship, denomination=sunni), way centre
     id: "dzamija-dosci",
     cat: "culture",
