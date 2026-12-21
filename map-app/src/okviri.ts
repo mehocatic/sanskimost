@@ -141,6 +141,19 @@ export const dodatniOkviri: Objekat[] = [
     ],
   },
   {
+    id: "hrustovo-sport",
+    naziv: "Sportski centar Hrustovo",
+    vrsta: "Sport",
+    opis: "Ograđeni kompleks s terenom s umjetnom travom i betonskim terenom za rukomet i košarku.",
+    dijelovi: [{
+      p: [
+        [4031.5, -10437.7, 96], [4042.8, -10443, 96], [4053.2, -10421.2, 96],
+        [4083.8, -10435.8, 96], [4062.5, -10480.5, 96.7], [4020.6, -10460.5, 96],
+      ],
+      z: 96, v: 96,
+    }],
+  },
+  {
     id: "deponija",
     naziv: "Deponija Sanska brda",
     vrsta: "Deponija",

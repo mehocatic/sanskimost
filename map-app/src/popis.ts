@@ -44,6 +44,9 @@ const M: Record<string, Cilj> = {
   podgrmec: { n: 'Stadion Podgrmeč', kartica: 'stadion', p: [350, -440, 1], m: 0.45 },
   radnicki: { n: 'Stadion Radničkog u Zdeni', kartica: 'stadion-radnicki-zdena', p: [-2480, -399, 10.7], m: 0.4 },
   rudar: { n: 'Stadion General Mehmed Alagić', kartica: 'stadion-rudara', p: [-5650, 2008, 35.6], m: 0.4 },
+  mahala: { n: 'Sportski centar OŠ „Mahala“', kartica: 'src-mahala', p: [180, -1220, 3.1], m: 0.5 },
+  dvorana: { n: 'Gradska sportska dvorana', kartica: 'dvorana', p: [-700, 251, 6], m: 0.35 },
+  hrustovoSport: { n: 'Sportski centar Hrustovo', kartica: 'hrustovo-sport', p: [4052.3, -10449.8, 96], ugao: 135, m: 0.23 },
 };
 
 const GLAVNA = ['centar', 'most', 'hamzibegova', 'stanica', 'korzo', 'venecija', 'susnjar', 'kamengrad',
@@ -52,7 +55,7 @@ const TEME: [string, string[]][] = [
   ['Priroda', ['blihe', 'sanica', 'oko', 'dabarska', 'hrustovacka', 'kerkezova', 'dvogrla', 'celic', 'japra', 'kljevac', 'mulez', 'korcanica']],
   ['Baština', ['kamengrad', 'rimski', 'hamzibegova', 'pravoslavna', 'katolicka', 'sasina', 'musala', 'stanica']],
   ['Sjećanje', ['susnjar', 'spomenikKamengrad', 'zvecarka', 'glavica', 'hrustovo', 'vrhpolje', 'vrhpoljeMost', 'mezarje']],
-  ['Sport', ['podgrmec', 'radnicki', 'rudar']],
+  ['Sport', ['podgrmec', 'radnicki', 'rudar', 'mahala', 'dvorana', 'hrustovoSport']],
 ];
 
 // imaOpcine: bez pločica općine nude se samo mjesta u gradu
