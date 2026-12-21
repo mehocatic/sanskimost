@@ -81,6 +81,7 @@
   /* ---------- the map ---------- */
   const map = L.map('map', { zoomControl: false, scrollWheelZoom: true, attributionControl: true }).setView(CENTRE, 11);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
+  map.attributionControl.setPrefix(false);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

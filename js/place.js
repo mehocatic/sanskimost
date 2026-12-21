@@ -218,6 +218,7 @@
     const L = window.L;
     // on touch screens dragging is off so that a swipe over the map still scrolls the page; the wheel never zooms it
     miniMap = L.map('place-map', { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomControl: true });
+    miniMap.attributionControl.setPrefix(false);
     L.tileLayer(TILES, { maxZoom: 18, attribution: ATTR }).addTo(miniMap);
     const icon = L.divIcon({ className: 'pin', html: '<span></span>', iconSize: [24, 24], iconAnchor: [12, 12] });
     miniMarker = L.marker(p.coords, { icon, title: name(), alt: name(), keyboard: false }).addTo(miniMap);
