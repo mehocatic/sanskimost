@@ -258,21 +258,32 @@
 
   // nine thin lines that run into one, drawn to the size of the tile so the strokes are not stretched
   const nineSvg = document.querySelector('.nine-lines');
+  // the ten paths are made once and only their shapes change with the size, so the tween below keeps its targets
+  const ninePaths = [];
+  for (let i = 0; i < 10; i++) ninePaths.push(svgEl('path', { pathLength: 1, 'stroke-dasharray': 1 }, nineSvg));
+  ninePaths[9].setAttribute('class', 'trunk');   // the last one is the trunk below the meeting point
   function drawNine() {
     const w = nineSvg.clientWidth, h = nineSvg.clientHeight;
     if (!w || !h) return;
     nineSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    nineSvg.replaceChildren();
     const x1 = w * .84, y1 = h * .6;   // where they meet, on the right so the text on the left stays clear
     for (let i = 0; i < 9; i++) {
       const x0 = w * (.35 + i * .075);
-      svgEl('path', { d: `M${x0} 0 C${x0} ${h * .32} ${x1} ${h * .3} ${x1} ${y1}`, pathLength: 1, 'stroke-dasharray': 1 }, nineSvg);
+      ninePaths[i].setAttribute('d', `M${x0} 0 C${x0} ${h * .32} ${x1} ${h * .3} ${x1} ${y1}`);
     }
-    svgEl('path', { class: 'trunk', d: `M${x1} ${y1} L${x1} ${h}`, pathLength: 1, 'stroke-dasharray': 1 }, nineSvg);
+    ninePaths[9].setAttribute('d', `M${x1} ${y1} L${x1} ${h}`);
   }
-  drawNine();
-  let nineW = nineSvg.clientWidth;
-  window.addEventListener('resize', () => { if (nineSvg.clientWidth !== nineW) { nineW = nineSvg.clientWidth; drawNine(); } });
+  // drawn again whenever the tile changes size (also when style.css arrives after this script, as it can in Safari)
+  let nineSize = '';
+  function fitNine() {
+    const size = nineSvg.clientWidth + 'x' + nineSvg.clientHeight;
+    if (size === nineSize) return;
+    nineSize = size;
+    drawNine();
+  }
+  fitNine();
+  if ('ResizeObserver' in window) new ResizeObserver(fitNine).observe(nineSvg);
+  else window.addEventListener('resize', fitNine);
 
   if (animate) {
     const once = el => ({ trigger: el, start: 'top 85%', once: true });
@@ -360,7 +371,6 @@
     });
   }
 
-  buildRiver();
   let riverST = null;
   if (animate) {
     riverST = ScrollTrigger.create({
@@ -368,18 +378,21 @@
       onUpdate: self => drawRiver(self.progress),
       onRefresh: self => drawRiver(self.progress)
     });
-    drawRiver(riverST.progress);
-  } else {
-    drawRiver(1);
   }
-  // the drawing is made to the pixel size of its box: build it again when the width changes
-  let riverW = riverMap.clientWidth;
-  window.addEventListener('resize', () => {
-    if (riverMap.clientWidth === riverW) return;
-    riverW = riverMap.clientWidth;
+  // The drawing is made to the pixel size of its box, so it is built again whenever that size changes.
+  // Safari can run this script before style.css is applied: the box then has no height yet and nothing
+  // can be drawn, so the drawing waits for the box to get its size instead of being tried only once.
+  let riverSize = '';
+  function fitRiver() {
+    const size = riverMap.clientWidth + 'x' + riverMap.clientHeight;
+    if (size === riverSize) return;
+    riverSize = size;
     buildRiver();
     drawRiver(riverST ? riverST.progress : 1);
-  });
+  }
+  fitRiver();
+  if ('ResizeObserver' in window) new ResizeObserver(fitRiver).observe(riverMap);
+  else window.addEventListener('resize', fitRiver);
 
   /* ---------- language switch: undo the splits before i18n.js swaps the texts, then build them again ---------- */
   window.addEventListener('beforelangchange', () => {

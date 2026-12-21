@@ -222,7 +222,9 @@ body.home-page { background: var(--paper); }
 .yr.s { font-size: clamp(1.6rem, 2.3vw, 2.2rem); }
 .timeline p { color: var(--fg-soft); max-width: 46ch; margin-top: .6rem; }
 /* photos of the entries: under the entry on phones; on wide screens the one of the entry that is reached sits in the frame beside the list */
-.timeline p a { text-decoration: underline; text-underline-offset: .2em; }
+/* source under an entry: the same colour as the text, only underlined, so it does not read as a blue web link */
+.timeline p a { color: inherit; text-decoration: underline; text-decoration-color: rgba(0, 0, 0, .3); text-underline-offset: .2em; transition: text-decoration-color .2s ease; }
+.timeline p a:hover { text-decoration-color: currentColor; }
 .tl-photo { margin-top: 1rem; max-width: 560px; }
 .tl-photo img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; display: block; border-radius: 14px; background: var(--mist); filter: saturate(.84) contrast(1.03); }
 .tl-photo figcaption, .h-frame figcaption { margin-top: .55rem; font-size: .78rem; line-height: 1.4; color: var(--fg-muted); }
