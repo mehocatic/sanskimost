@@ -240,11 +240,42 @@ test('Vodopad: rezervni kadrovi prate skrolanje kad video nije dostupan', async 
           window.scrollTo(0, distance * value);
         }, progress);
         await page.waitForFunction(index => {
-          const image = document.querySelector('#waterfall-frame');
+          const image = document.querySelector('.waterfall-frame:last-of-type');
           return image?.naturalWidth > 0 && image.src.endsWith(`/f_${String(index).padStart(4, '0')}.avif`);
         }, frame, { timeout: 5000 });
       }
     } finally { await ctx.close(); }
+  }
+});
+
+test('Vodopad: kadrovi preuzimaju animaciju dok mobilni video kasni', async () => {
+  const ctx = await browser.newContext(VIEWPORTS.mobile);
+  const media = Promise.withResolvers();
+  try {
+    const page = await ctx.newPage();
+    await page.route('**/photos/bliha-*.mp4', async route => {
+      await media.promise;
+      await route.continue();
+    });
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => {
+      const distance = document.querySelector('#scene').offsetHeight - document.querySelector('#stage').offsetHeight;
+      window.scrollTo(0, distance * 0.75);
+    });
+    await page.waitForFunction(() => {
+      const image = document.querySelector('.waterfall-frame:last-of-type');
+      return image?.naturalWidth > 0 && image.src.endsWith('/f_0079.avif');
+    }, null, { timeout: 5000 });
+
+    media.resolve();
+    await page.waitForFunction(() => {
+      const video = document.querySelector('#waterfall');
+      return video.classList.contains('ready') && !video.seeking &&
+        Math.abs(video.currentTime / video.duration - 0.75) < 0.015 && !document.querySelector('.waterfall-frame');
+    }, null, { timeout: 8000 });
+  } finally {
+    media.resolve();
+    await ctx.close();
   }
 });
 
