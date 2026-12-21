@@ -258,21 +258,32 @@
 
   // nine thin lines that run into one, drawn to the size of the tile so the strokes are not stretched
   const nineSvg = document.querySelector('.nine-lines');
+  // the ten paths are made once and only their shapes change with the size, so the tween below keeps its targets
+  const ninePaths = [];
+  for (let i = 0; i < 10; i++) ninePaths.push(svgEl('path', { pathLength: 1, 'stroke-dasharray': 1 }, nineSvg));
+  ninePaths[9].setAttribute('class', 'trunk');   // the last one is the trunk below the meeting point
   function drawNine() {
     const w = nineSvg.clientWidth, h = nineSvg.clientHeight;
     if (!w || !h) return;
     nineSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    nineSvg.replaceChildren();
     const x1 = w * .84, y1 = h * .6;   // where they meet, on the right so the text on the left stays clear
     for (let i = 0; i < 9; i++) {
       const x0 = w * (.35 + i * .075);
-      svgEl('path', { d: `M${x0} 0 C${x0} ${h * .32} ${x1} ${h * .3} ${x1} ${y1}`, pathLength: 1, 'stroke-dasharray': 1 }, nineSvg);
+      ninePaths[i].setAttribute('d', `M${x0} 0 C${x0} ${h * .32} ${x1} ${h * .3} ${x1} ${y1}`);
     }
-    svgEl('path', { class: 'trunk', d: `M${x1} ${y1} L${x1} ${h}`, pathLength: 1, 'stroke-dasharray': 1 }, nineSvg);
+    ninePaths[9].setAttribute('d', `M${x1} ${y1} L${x1} ${h}`);
   }
-  drawNine();
-  let nineW = nineSvg.clientWidth;
-  window.addEventListener('resize', () => { if (nineSvg.clientWidth !== nineW) { nineW = nineSvg.clientWidth; drawNine(); } });
+  // drawn again whenever the tile changes size (also when style.css arrives after this script, as it can in Safari)
+  let nineSize = '';
+  function fitNine() {
+    const size = nineSvg.clientWidth + 'x' + nineSvg.clientHeight;
+    if (size === nineSize) return;
+    nineSize = size;
+    drawNine();
+  }
+  fitNine();
+  if ('ResizeObserver' in window) new ResizeObserver(fitNine).observe(nineSvg);
+  else window.addEventListener('resize', fitNine);
 
   if (animate) {
     const once = el => ({ trigger: el, start: 'top 85%', once: true });
