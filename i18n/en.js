@@ -747,7 +747,7 @@ I18N.en = {
   'map3d.error': "The map did not load: ",
   'map3d.theme.Priroda': "Nature",
   'map3d.theme.Baština': "Heritage",
-  'map3d.theme.Sjećanje': "Remembrance",
+  'map3d.theme.Sjećanje': "Memorials",
   'map3d.theme.Sport': "Sport",
   'hist.atlas.sana': "Sana County",
   'hist.atlas.mren': "Mren County",
