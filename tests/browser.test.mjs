@@ -227,6 +227,22 @@ test('Vodopad: skrolanje pomjera video naprijed i nazad', async () => {
   }
 });
 
+test('Arhiv: direktni linkovi mijenjaju otvorenu fotografiju i prikazuju puni dokument', async () => {
+  const ctx = await browser.newContext(VIEWPORTS.mobile);
+  try {
+    const page = await ctx.newPage();
+    for (const id of ['blihe-1960-ih', 'bosnjak-1995-10-24', 'lovac-1974']) {
+      await page.goto(base + '/arhiv#foto=' + id, { waitUntil: 'domcontentloaded' });
+      const src = 'photos/arhiv/' + id + '.webp';
+      await page.waitForSelector(`#lb[open] #lb-img[src="${src}"]`, { timeout: 5000 });
+      await page.locator('#lb-img').evaluate(img => img.decode());
+      const original = page.locator('#lb-original');
+      assert.equal(await original.isVisible(), id === 'bosnjak-1995-10-24');
+      if (await original.isVisible()) assert.equal(await original.getAttribute('href'), src);
+    }
+  } finally { await ctx.close(); }
+});
+
 test('Funkcija: kviz Pogodi, pokretanje vjezbe i odgovor na pitanje', async () => {
   const { ctx, page, log } = await open('mobile', 'bs', '/pogodi');
   try {
