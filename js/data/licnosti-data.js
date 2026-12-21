@@ -29,7 +29,7 @@ window.LICNOSTI = [
     role: { bs: 'Profesor historije', en: 'History teacher' },
     text: {
       bs: 'Predavao je historiju i bio direktor Opće gimnazije u Sanskom Mostu. Na javnim obilježavanjima govorio je o Drugom zasjedanju ZAVNOBiH-a i značaju nekadašnjeg Sokolskog doma.',
-      en: 'He taught history and served as head of the General Gymnasium in Sanski Most. At public commemorations, he spoke about the second session of ZAVNOBiH and the significance of the former Sokol Hall.' },
+      en: 'He taught history and was headteacher of the general grammar school (Opća gimnazija) in Sanski Most. At public commemorations he spoke about the Second Session of ZAVNOBiH and the significance of the former Sokolski dom.' },
     src: { label: 'Anadolu Agency', url: 'https://haberintelifi.aa.com.tr/ba/balkan/sokolski-dom-zgrada-zasjedanja-zavnobih-a-mjesto-na-kojem-je-bih-ponovo-postala-dr%C5%BEava/977335' } },
 
   { id: 'sinanovic', name: 'Samir Sinanović', cat: 'kultura', kind: 'linked', copyKey: 'bio.sinanovic',
@@ -120,7 +120,7 @@ window.LICNOSTI = [
     role: { bs: 'Fudbaler', en: 'Footballer' },
     text: {
       bs: 'Rođen u Hammu u Njemačkoj, otac mu je iz Sanskog Mosta. Nastupio je za Bosnu i Hercegovinu na Svjetskom prvenstvu 2026. U julu iste godine dočekan je na gradskom Trgu u okviru manifestacije Ljeto na Sani.',
-      en: 'Born in Hamm, Germany, his father is from Sanski Most. He played for Bosnia and Herzegovina at the 2026 World Cup and in July that year was welcomed on the town square during Ljeto na Sani.' },
+      en: 'He was born in Hamm, Germany, and his father is from Sanski Most. He played for Bosnia and Herzegovina at the 2026 World Cup and in July that year was welcomed on the town square during Ljeto na Sani.' },
     src: { label: 'RTV USK', url: 'https://www.rtvusk.ba/clanak/ljeto-na-sani-dzenisu-burnicu-prireden-nezaboravan-docek-u-sanskom-mostu/16581' } },
 
   { id: 'alagic', cat: 'rat', kind: 'born', name: 'Mehmed Alagić',
@@ -141,7 +141,7 @@ window.LICNOSTI = [
     role: { bs: 'Pisac i novinar', en: 'Writer and journalist' },
     text: {
       bs: 'Rođen u Sanskom Mostu 1953. Piše poeziju i prozu za djecu i odrasle i bavi se književnom kritikom. Član je Društva pisaca Bosne i Hercegovine, a njegova djela prevođena su na više jezika, među njima slovenski, njemački, švedski, francuski, ruski, engleski i albanski.',
-      en: 'Born in Sanski Most in 1953. He writes poetry and prose for children and adults and works as a literary critic. A member of the Writers\' Society of Bosnia and Herzegovina, his work has been translated into several languages, among them Slovenian, German, Swedish, French, Russian, English and Albanian.' },
+      en: 'Born in Sanski Most in 1953. He writes poetry and prose for children and adults and works as a literary critic. He is a member of the Writers\' Society of Bosnia and Herzegovina, and his work has been translated into several languages, among them Slovenian, German, Swedish, French, Russian, English and Albanian.' },
     src: { label: 'Dnevni avaz', url: 'https://avaz.ba/vijesti/bih/898235/rasim-delic-14-godisnjica-smrti-generala-armije-rbih' } },
 
   { id: 'kljucanin', cat: 'nauka', kind: 'born', name: 'Zilhad Ključanin',
@@ -239,14 +239,14 @@ window.LICNOSTI = [
     role: { bs: 'Novinar i pisac', en: 'Journalist and writer' },
     text: {
       bs: 'Rođen iznad učionice u Hrustovu, gdje mu je otac bio učitelj. Bio je prvi direktor Unsko-sanskih novina Krajina, a poslije je vodio RTV Unsko-sanskog kantona.',
-      en: 'Born above a classroom in Hrustovo, where his father was a teacher. He was the first director of the Una-Sana daily Krajina and later headed RTV of the Una-Sana Canton.' },
+      en: 'Born above a classroom in Hrustovo, where his father was a teacher. He was the first director of the Una-Sana newspaper Krajina and later headed RTV of the Una-Sana Canton.' },
     src: { label: 'Una-sana Krajina', url: 'https://usnkrajina.ba/clanak/senudin-jasarevic-roden-iznad-ucionice-a-cijeli-zivot-proveo-izmedu-vojske-novina-i-knjizevnosti/1050' } },
 
   { id: 'ikurtovic', cat: 'muzika', kind: 'linked', name: 'Ismet Kurtović',
     role: { bs: 'Pjevač i kompozitor', en: 'Singer and composer' },
     text: {
       bs: 'Rođen u Srnetici, a u Sanski Most porodica mu se preselila kad je imao oko pet godina. Tu je počeo školovanje i prva muzička iskustva. Frontmen je grupe Drugi način, a s bratom Fikretom stvorio je pjesmu Sano moja, sanjam te.',
-      en: 'Born in Srnetica, he moved to Sanski Most with his family at about five years old. There he began school and gained his first musical experience. He is the frontman of the band Drugi način and, with his brother Fikret, created the song Sano moja, sanjam te.' },
+      en: 'Born in Srnetica, he moved to Sanski Most with his family when he was about five. There he began school and gained his first musical experience. He is the frontman of the band Drugi način and, with his brother Fikret, created the song Sano moja, sanjam te.' },
     src: { label: 'Telegraf', url: 'https://www.telegraf.rs/pop-i-kultura/muzika/3436999-ismet-kurtovic-drugi-nacin-veliki-intervju' } },
 
   { id: 'fkurtovic', cat: 'muzika', kind: 'linked', name: 'Fikret Kurtović Fifi',

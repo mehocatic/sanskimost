@@ -68,7 +68,7 @@ const POI = [
     slug: "hrustovacka",
     cat: "nature",
     coords: [44.6726663, 16.7006463],
-    name: { en: "Hrustovačka Cave", bs: "Hrustovačka pećina" },
+    name: { en: "Hrustovača Cave", bs: "Hrustovačka pećina" },
     short: { en: "A prehistoric shelter with finds of the Vučedol culture.", bs: "Praistorijsko sklonište s nalazima vučedolske kulture." }
   },
   {
@@ -283,7 +283,7 @@ const POI = [
     id: "gradska-biblioteka",
     cat: "culture",
     coords: [44.7649187, 16.6681266],
-    name: { en: "Gradska biblioteka", bs: "Gradska biblioteka" },
+    name: { en: "Town library", bs: "Gradska biblioteka" },
     short: { en: "Town library.", bs: "Gradska biblioteka." }
   },
   {
