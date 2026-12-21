@@ -12,6 +12,18 @@ type Popis = { sirina: number; visina: number; plocica: number; preklop: number;
 // najbliži zum u metrima po pikselu ekrana: gdje ima detalja i gdje je samo gruba podloga
 export const ZUM_DETALJ = 0.18, ZUM_PREGLED = 2.2;
 
+// Zürich karta ima samo dva ugla: 135° (zadani) i 315°. Uglovi 225° i 45° skrivaju vodopad Blihe, jezero Oka, ulaze pećina i zid Kamengrada.
+export const UGLOVI = [135, 315], ZADANI_UGAO = 135;
+// redoslijed uglova u starim fajlovima (grad.json, svjetla.json): bit pogleda u "vidi" maski svjetala ide po ovom redu
+export const STARI_REDOSLIJED = [225, 315, 45, 135];
+const ZAMJENA: Record<number, number> = { 225: 135, 45: 315 };
+// ugao koji stranica nudi umjesto traženog (stari 225 -> 135, stari 45 -> 315); nepoznat ugao daje undefined
+export const dozvoljeniUgao = (a: number | null | undefined): number | undefined =>
+  a == null || !Number.isFinite(a) ? undefined : UGLOVI.includes(a) ? a : ZAMJENA[a];
+// ostavi samo ponuđene uglove, uvijek istim redom (135, 315), bez obzira na redoslijed u fajlu
+export const samoUglovi = <T extends { azimut: number }>(pogledi: T[]): T[] =>
+  UGLOVI.map((a) => pogledi.find((p) => p.azimut === a)).filter((p): p is T => !!p);
+
 // pločice iste karte u drugoj varijanti ('noc', 'zima', 'zima-noc'): ime dobije dodatak ispred ugla
 export function uVarijanti(ime: string, v: string) {
   if (!v) return ime;

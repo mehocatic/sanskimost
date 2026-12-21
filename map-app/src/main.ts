@@ -2,7 +2,7 @@
 import OpenSeadragon from 'openseadragon';
 import './mapa.css';
 import { crtajSvjetla, pripremiPut, type Svjetla } from './svjetla';
-import { citajSlojeve, citajVarijante, dodajSlojeve, rezolucijaNaTacki, uVarijanti, type Mjesto } from './slojevi';
+import { citajSlojeve, citajVarijante, dodajSlojeve, dozvoljeniUgao, rezolucijaNaTacki, samoUglovi, STARI_REDOSLIJED, uVarijanti, ZADANI_UGAO, type Mjesto } from './slojevi';
 import { IKONE, postaviIkone } from './ikone';
 import { bingoKodDvorane, centarMostaMulez, dopuniMjesto } from './mjesta-dopune';
 import { stambeneZgrade } from './stambene-zgrade';
@@ -42,6 +42,11 @@ async function pokreni() {
   const odgovor = await fetch(uz(`${op ? 'opcina' : OKVIR}.json`));
   if (!odgovor.ok) throw new Error('nema podataka karte');
   const karta: Karta = await odgovor.json();
+  // samo uglovi 135° i 315° (zadani 135°), čak i ako fajlovi s hostinga još imaju sva četiri
+  karta.pogledi = samoUglovi(karta.pogledi);
+  if (op) op.pogledi = samoUglovi(op.pogledi);
+  if (!karta.pogledi.length) throw new Error('nema pogleda 135° ni 315°');
+  const uglaMjesta = (ugao: number | null | undefined) => dozvoljeniUgao(ugao);
   el('kt-atribucija').textContent = op ? op.atribucija : karta.atribucija;
   // pogled podloge i pogled slojeva istog ugla
   const sloj = (n: number) => op!.pogledi.find((q) => q.azimut === karta.pogledi[n].azimut)!;
@@ -50,7 +55,7 @@ async function pokreni() {
   if (izHistorije) {
     if (!op?.mjesta.some((m) => m.id === upit.get('mjesto'))) throw new Error('nema prikaza traženog mjesta');
   }
-  let i = Math.max(0, karta.pogledi.findIndex((q) => q.azimut === Number(upit.get('a')))), ucitava = true;
+  let i = Math.max(0, karta.pogledi.findIndex((q) => q.azimut === (dozvoljeniUgao(upit.has('a') ? Number(upit.get('a')) : undefined) ?? ZADANI_UGAO))), ucitava = true;
   let prvi = true;
   // dan / noć i snijeg: iste kamere, druge pločice; nudi se samo ono što je renderovano i izbor se pamti
   const spremne = await citajVarijante();
@@ -170,7 +175,7 @@ async function pokreni() {
   // mjesto općine, po potrebi u njegovom uglu
   function doMjesta(m: Mjesto, odmah = false) {
     if (!op) return;
-    const novi = m.ugao === null ? i : karta.pogledi.findIndex((q) => q.azimut === m.ugao);
+    const trazen = uglaMjesta(m.ugao), novi = trazen === undefined ? i : Math.max(0, karta.pogledi.findIndex((q) => q.azimut === trazen));
     const jeMulez = m.id === 'mulez';
     const [px, py] = jeMulez ? naSliku(karta.pogledi[novi], centarMostaMulez) : sloj(novi).oznake[m.id];
     const mpp = jeMulez ? Math.max(0.25, 180 / viewer.viewport.getContainerSize().x) : m.id === 'grad' ? 1.0 : 0.4;
@@ -279,7 +284,7 @@ async function pokreni() {
       const b = viewer.viewport.pixelFromPoint(uVidu(p, 1000, 0), true);
       const k = (b.x - a.x) / 1000;
       crtajSvjetla(ctx, {
-        noc, pogled: i, desno: p.desno, gore: p.gore, mjerilo: k / p.m_po_pikselu,
+        noc, pogled: STARI_REDOSLIJED.indexOf(p.azimut), desno: p.desno, gore: p.gore, mjerilo: k / p.m_po_pikselu,
         naEkran: (t) => { const [x, y] = naSliku(p, t); return [a.x + x * k, a.y + y * k]; },
       }, sv, put, sada / 1000, mirno);
     };
@@ -348,7 +353,7 @@ async function pokreni() {
     clearTimeout(pinSat); pinSat = window.setTimeout(() => { if (trazeno === c) trazeno = null; }, 2000);
     pin.querySelector('span')!.textContent = c.n;
     if (c.id) { doMjesta(op!.mjesta.find((m) => m.id === c.id)!); return; }
-    const novi = c.ugao === undefined ? i : karta.pogledi.findIndex((q) => q.azimut === c.ugao);
+    const trazen = uglaMjesta(c.ugao), novi = trazen === undefined ? i : Math.max(0, karta.pogledi.findIndex((q) => q.azimut === trazen));
     const [px, py] = naSliku(karta.pogledi[novi], c.p!);
     if (novi !== i) prikazi(novi, 320, { px, py, mpp }); else namjesti(px, py, mpp);
   }
