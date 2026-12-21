@@ -9,13 +9,16 @@ import { stambeneZgrade } from './stambene-zgrade';
 import { postaviPopis, type Cilj } from './popis';
 import { sDruge, uz } from './izvor';
 import { postaviOdabir, type Objekat } from './odabir';
+import { dodatniOkviri, skriveniOkviri } from './okviri';
 
 type Vektor = [number, number, number];
 type Pogled = { azimut: number; dzi: string; sirina: number; visina: number; m_po_pikselu: number; centar: Vektor; desno: Vektor; gore: Vektor; u0: number; v1: number };
 type Karta = { noc?: boolean; okvir: string; tlo: number; zum_m_po_pikselu: number; atribucija: string; pogledi: Pogled[] };
 
-// Tačka kadra iznad centra, tako da Gradski most ostane malo desno i ispod sredine.
-const CENTAR_POCETNOG_KADRA: Vektor = [-96.3, -168.2, 14.8];
+// Sana u sredini, Gradski most pri dnu i džamija desno.
+const CENTAR_POCETNOG_KADRA: Vektor = [-3, -301, 1.5];
+const NAJBLIZI_ZUM = 0.14;
+const UVECANJE_PLOCICA = 2.5;
 const OKVIR = new URLSearchParams(location.search).get('okvir') || 'grad';
 const izHistorije = window.parent !== window && new URLSearchParams(location.search).get('historija') === '1';
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -55,7 +58,9 @@ async function pokreni() {
   if (izHistorije) {
     if (!op?.mjesta.some((m) => m.id === upit.get('mjesto'))) throw new Error('nema prikaza traženog mjesta');
   }
-  let i = Math.max(0, karta.pogledi.findIndex((q) => q.azimut === (dozvoljeniUgao(upit.has('a') ? Number(upit.get('a')) : undefined) ?? ZADANI_UGAO))), ucitava = true;
+  const pocetniUgao = dozvoljeniUgao(upit.has('a') ? Number(upit.get('a')) : undefined)
+    ?? (OKVIR === 'grad' && !upit.has('x') && !upit.has('mjesto') ? 315 : ZADANI_UGAO);
+  let i = Math.max(0, karta.pogledi.findIndex((q) => q.azimut === pocetniUgao)), ucitava = true;
   let prvi = true;
   // dan / noć i snijeg: iste kamere, druge pločice; nudi se samo ono što je renderovano i izbor se pamti
   const spremne = await citajVarijante();
@@ -79,15 +84,13 @@ async function pokreni() {
   el('kt-doba').hidden = !ima(true, false);
   el('kt-zima').hidden = !ima(false, true);
   oznaciDoba();
-  // najveće uvećanje: jedan piksel ekrana nikad ne pokriva manje od zum_m_po_pikselu metara
-  const najvise = (p: Pogled) => p.m_po_pikselu / Math.max(p.m_po_pikselu, karta.zum_m_po_pikselu);
   const viewer = OpenSeadragon({
     element: el('kt-karta'),
     tileSources: izvorPlocica(karta.pogledi[i]),
     showNavigationControl: false,
     crossOriginPolicy: sDruge ? 'Anonymous' : false,
     drawer: 'canvas',   // za animaciju okretanja treba slika trenutnog pogleda
-    maxZoomPixelRatio: op ? 100 : najvise(karta.pogledi[i]),
+    maxZoomPixelRatio: UVECANJE_PLOCICA,
     visibilityRatio: 0.6,
     constrainDuringPan: true,
     gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: false },
@@ -105,11 +108,14 @@ async function pokreni() {
   const zumZa = (p: Pogled, mpp: number) => (p.sirina * p.m_po_pikselu) / (mpp * viewer.viewport.getContainerSize().x);
   const sredina = (trenutna = true) => { const c = viewer.viewport.getCenter(trenutna); return { x: c.x * karta.pogledi[i].sirina, y: c.y * karta.pogledi[i].sirina }; };
   const mppSada = () => (karta.pogledi[i].sirina * karta.pogledi[i].m_po_pikselu) / (viewer.viewport.getZoom(true) * viewer.viewport.getContainerSize().x);
-  const granicaZuma = (p: Pogled, x: number, y: number) => op
-    ? rezolucijaNaTacki(ucitaniSlojevi, x, y, p.m_po_pikselu)
-    : Math.max(p.m_po_pikselu, karta.zum_m_po_pikselu);
+  const granicaZuma = (p: Pogled, x: number, y: number) => {
+    const rezolucija = op ? rezolucijaNaTacki(ucitaniSlojevi, x, y, p.m_po_pikselu) : p.m_po_pikselu;
+    // Gruba podloga općine ostaje na nativnoj rezoluciji.
+    if (op && rezolucija === p.m_po_pikselu) return rezolucija;
+    return Math.max(NAJBLIZI_ZUM, rezolucija / UVECANJE_PLOCICA);
+  };
   function ogranici() {
-    if (ucitava || !op) return;
+    if (ucitava) return;
     const p = karta.pogledi[i], c = sredina(false);
     const najblize = zumZa(p, granicaZuma(p, c.x, c.y));
     viewer.viewport.maxZoomLevel = najblize;
@@ -132,8 +138,23 @@ async function pokreni() {
     }, true);
   }
   viewer.addHandler('animation', ogranici);
+  viewer.addHandler('resize', ogranici);
   viewer.addHandler('open', async () => {
     ucitaniSlojevi = op ? await dodajSlojeve(viewer, sloj(i), sada()) : [];
+    if (op) {
+      const p = karta.pogledi[i];
+      // Gradski render sadrži stadion Radničkog. Stariji grad-rub ga prekriva.
+      // Preko tog sloja vraćamo izrez oko igrališta s postepenim prelazom na rubu.
+      const [x, y] = naSliku(p, [-2480, -399, 10.7]);
+      const metaraPoPikselu = 0.35;
+      const omjer = metaraPoPikselu / p.m_po_pikselu;
+      const polozaj = uVidu(p, x - 210 * omjer, y - 170 * omjer);
+      await new Promise<void>((gotovo) => viewer.addSimpleImage({
+        url: `/photos/mapa-zdena/radnicki-${sada() || 'dan'}-${p.azimut}.webp`,
+        x: polozaj.x, y: polozaj.y, width: 420 * omjer / p.sirina,
+        success: () => gotovo(), error: () => gotovo(),
+      }));
+    }
     if (!vratiNa) {
       if (prvi) pocetniPogled();
       prvi = false; ucitava = false; kompas(); return;
@@ -153,14 +174,14 @@ async function pokreni() {
       const m = op.mjesta.find((x) => x.id === id);
       if (m && m.id !== 'grad') { doMjesta(m, izHistorije); return; }
       centrirajGrad(true);
-    } else if (!prvi) viewer.viewport.goHome();
+    } else if (OKVIR === 'grad') centrirajGrad(true);
   }
   function centrirajGrad(odmah = false) {
     const pogled = karta.pogledi[i];
     const [px, py] = naSliku(pogled, CENTAR_POCETNOG_KADRA);
     const velicina = viewer.viewport.getContainerSize();
     // Širi kadar na uskim ekranima da cijeli most ostane u pogledu.
-    const mpp = Math.max(297 / velicina.y, 390 / velicina.x);
+    const mpp = Math.max(259 / velicina.y, 460 / velicina.x);
     namjesti(px, py, mpp, odmah);
   }
   // sredina ekrana na piksel podloge, uz zadate metre po pikselu ekrana
@@ -222,7 +243,6 @@ async function pokreni() {
     stara.getContext('2d')!.drawImage(izvor, 0, 0);
     el('kt-karta').appendChild(stara);
     animacija = { stara, zaokret: ((karta.pogledi[i].azimut - p.azimut + 540) % 360) - 180 };
-    if (!op) viewer.viewport.maxZoomPixelRatio = najvise(karta.pogledi[i]);
     viewer.open(izvorPlocica(karta.pogledi[i]));
   }
   // prijelaz: stari i novi pogled se zajedno zaokrenu po ravni tla, a stari pritom izblijedi
@@ -296,7 +316,7 @@ async function pokreni() {
   el('kt-sve').onclick = () => { if (op) viewer.viewport.goHome(); else location.search = ''; };
   el('kt-pocetak').onclick = () => {
     if (ucitava) return;
-    if (!op) { viewer.viewport.goHome(); return; }
+    if (!op && OKVIR !== 'grad') { viewer.viewport.goHome(); return; }
     centrirajGrad();
   };
 
@@ -311,9 +331,9 @@ async function pokreni() {
   const citaj = (ime: string): Promise<Objekat[]> => fetch(uz(ime)).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   const [osnovni, dodatni] = await Promise.all([citaj('objekti.json'), citaj('objekti-dodatni.json')]);
   // dodatni (ostrva općine, sport, trgovine, pumpe, mostovi) zamjenjuju osnovne s istim id-om
-  const objekti = [...osnovni.filter((o) => !dodatni.some((d) => d.id === o.id)), ...dodatni, bingoKodDvorane, ...stambeneZgrade]
-    .filter((o) => o.id !== 'vkb-okrugla' && o.id !== 'korzo-w510101792')
-    .map(dopuniMjesto);
+  const poId = new Map([...osnovni, ...dodatni, bingoKodDvorane, ...stambeneZgrade, ...dodatniOkviri]
+    .map((o) => [o.id, o]));
+  const objekti = [...poId.values()].filter((o) => !skriveniOkviri.has(o.id)).map(dopuniMjesto);
   const prikaz = () => {
     if (ucitava || !viewer.world.getItemAt(0)) return null;
     const p = karta.pogledi[i];

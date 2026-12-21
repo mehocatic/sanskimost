@@ -4,7 +4,7 @@ import { IKONE } from './ikone';
 import { fotografijeMjesta } from './fotografije-mjesta';
 
 type Vektor = [number, number, number];
-type Dio = { p: [number, number][]; z: number; v: number };   // tlocrt, tlo i vrh
+type Dio = { p: [number, number, number?][]; z: number; v: number }; // Tlocrt s neobaveznom visinom terena po tački.
 export type Objekat = { id: string; naziv: string; vrsta: string; opis?: string; pretraga?: string; slika?: string; autor?: string; veza?: string; dijelovi: Dio[] };
 export type Prikaz = {
   naEkran: (t: Vektor) => [number, number];
@@ -20,6 +20,10 @@ type Ploha = [number, number][];
 function plohe(o: Objekat, s: Prikaz): Ploha[] {
   const out: Ploha[] = [];
   for (const d of o.dijelovi) {
+    if (d.z === d.v) {
+      out.push(d.p.map(([x, y, visina = d.z]) => s.naEkran([x, y, visina])));
+      continue;
+    }
     const dolje = d.p.map(([x, y]) => s.naEkran([x, y, d.z])), gore = d.p.map(([x, y]) => s.naEkran([x, y, d.v]));
     out.push(gore, dolje);
     for (let i = 0; i < d.p.length; i++) {
@@ -50,7 +54,8 @@ function pod(objekti: Objekat[], s: Prikaz, x: number, y: number): Objekat | nul
     if (!plohe(o, s).some((p) => unutra(p, x, y))) continue;
     const prvi = o.dijelovi[0], n = prvi.p.length;
     const cx = prvi.p.reduce((a, q) => a + q[0], 0) / n, cy = prvi.p.reduce((a, q) => a + q[1], 0) / n;
-    const ocjena = (prvi.v - prvi.z > 1 ? 1e6 : 0) + cx * kKameri[0] + cy * kKameri[1] + prvi.v * kKameri[2];
+    const ocjena = (prvi.v - prvi.z > 1 ? 1e6 : o.vrsta === 'Jezero' ? 1e5 : 0)
+      + cx * kKameri[0] + cy * kKameri[1] + prvi.v * kKameri[2];
     if (ocjena > najbolje) { naj = o; najbolje = ocjena; }
   }
   return naj;
