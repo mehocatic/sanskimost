@@ -69,12 +69,12 @@ body.home-page { background: var(--paper); }
 #hero-end { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(48px, 9svh, 96px); opacity: 0; pointer-events: none; }
 /* letters of the closing lines (script.js); a word holds its letters together so lines break between words */
 #hero-end .hw { display: inline-block; white-space: nowrap; }
-#hero-end .hc { display: inline-block; opacity: 0; transform: translateY(.3em); transition: opacity .45s ease, transform .45s ease; }
+#hero-end .hc { display: inline-block; opacity: 0; transform: translateY(.3em); transition: opacity .65s ease, transform .65s ease; }
 .hero-end-eyebrow { font-family: var(--sans); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--river-text); margin-bottom: 1rem; }
 #intro-text { font-family: var(--serif); font-weight: 500; font-size: clamp(3.2rem, 8.4vw, 7.4rem); line-height: .95; letter-spacing: -.01em; max-width: 8em; }
 #intro-sub { font-family: var(--sans); font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.55; max-width: 36ch; margin-top: clamp(16px, 2.6svh, 28px); color: rgba(246, 244, 238, .9); }
 
-#title, #hero-caption, #fade, #hero-end { transition: opacity .65s ease, transform .65s ease; }
+#title, #hero-caption, #fade, #hero-end { transition: opacity .95s ease, transform .95s ease; }
 .intro-complete #title { transform: translateY(-24px) scale(1.025); }
 .intro-complete :is(#title, #hero-caption) { opacity: 0; }
 .intro-complete :is(#fade, #hero-end, #hero-end .hc) { opacity: 1; }
