@@ -46,13 +46,13 @@ const PLACES = [
     photos: [
       pic("bliha3.webp", { srcset: "photos/bliha3-721.webp 721w, photos/bliha3.webp 1080w" }), // the cover on the card
       // hero: 2400 px wide WebP (and 1200 px for phones) made from the 5464 x 3640 px original, which is in originals/bliha2.jpg
-      pic("arhiv/bliha-jesen.webp", { srcset: "photos/arhiv/bliha-jesen-675.webp 675w, photos/arhiv/bliha-jesen.webp 960w", author: "Đana Talić", license: "CC0", sourceUrl: "https://commons.wikimedia.org/wiki/File:The_Bliha_Waterfall,_Sanski_Most.jpg" }),
       pic("bliha2.webp", { hero: true, pos: "50% 30%", posM: "54% 45%", srcset: "photos/bliha2-1200.webp 1200w, photos/bliha2.webp 2400w" }),
       pic("bliha.webp"),
       pic("bliha4.webp"),
       pic("bliha5.webp"),
       pic("bliha6.webp"),
       pic("bliha-vodopad-staza.webp", { altKey: "photo.blihe.path" }), // 512 x 768, the original is in originals/blihinVodopad.jpg; no author, free to use (Meho, 2026-11-23)
+      pic("arhiv/blihe-1960-ih.webp", { archive: true, captionKey: "arh.c.blihe-1960-ih" }),
       // an old postcard of the waterfall, 1942 (file name in Meho's folder). The aukcije.hr mark (where it was offered for sale) was removed
       // on 2026-11-23 at Meho's request; originals/arhiv/blihe-1942-sa-oznakom.webp keeps the marked file
       pic("arhiv/blihe-1942.webp", { archive: "1942" })
@@ -238,7 +238,8 @@ const PLACES = [
     photos: [
       pic("turbe.webp"),
       pic("turbe2.webp"), // the gravestone, "General Mehmed Alagić 1947-2003"
-      pic("turbe3.webp", { altKey: "photo.turbe.general" }) // a portrait, no visible caption; the Medžlis confirmed who it shows and that it may be published
+      pic("turbe3.webp", { altKey: "photo.turbe.general" }), // the Medžlis confirmed who it shows and that it may be published
+      pic("arhiv/bosnjak-1995-10-24.webp", { archive: "1995", captionKey: "photo.turbe.bosnjak", source: "Bošnjak, 24. 10. 1995." })
     ]
   },
   {
