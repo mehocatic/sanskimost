@@ -5,7 +5,7 @@
 // Portraits: photos/licnosti/<id>.webp (at most 900 px) and photos/licnosti/t/<id>.webp (at most 320 px), made from Meho's folder
 // (22 Nov 2026, originals in originals/licnosti/). Sizes in LICNOSTI_PHOTOS below. TODO(verify): author and licence of each portrait are not recorded yet.
 // Catic removed on 9 Dec 2026 at Meho's request. Haris Dubica added the same day from Meho's text, no source link yet, TODO(verify).
-// No portrait yet: Hasan-beg Cekic, Arif Hukanovic (the corridor shows their initials).
+// No portrait yet: Hasan-beg Cekic (the corridor shows their initials).
 // Removed on 22 Nov 2026 at Meho's request: Politics (except Hasan-beg Cekic, now under heritage) and Health.
 // Pantelic: born in Kozica on Grmeč, inmedia.ba ("Fudbaleri porijeklom iz Sanskog Mosta", 2023) (checked 2026-11-23). Alagic: Meho's notes, sources in FACTS.md.
 // Added 18 Nov 2026 from Meho's JSON (poznate_osobe_sanski_most.json). Confirmed by Meho's fact-check report (2026-11-23): Muharemovic (mother from
@@ -25,6 +25,13 @@ window.LICNOSTI_CATS = [
 ];
 
 window.LICNOSTI = [
+  { id: 'velid-selman', cat: 'bastina', kind: 'linked', name: 'Velid Selman',
+    role: { bs: 'Profesor historije', en: 'History teacher' },
+    text: {
+      bs: 'Predavao je historiju i bio direktor Opće gimnazije u Sanskom Mostu. Na javnim obilježavanjima govorio je o Drugom zasjedanju ZAVNOBiH-a i značaju nekadašnjeg Sokolskog doma.',
+      en: 'He taught history and served as head of the General Gymnasium in Sanski Most. At public commemorations, he spoke about the second session of ZAVNOBiH and the significance of the former Sokol Hall.' },
+    src: { label: 'Anadolu Agency', url: 'https://haberintelifi.aa.com.tr/ba/balkan/sokolski-dom-zgrada-zasjedanja-zavnobih-a-mjesto-na-kojem-je-bih-ponovo-postala-dr%C5%BEava/977335' } },
+
   { id: 'sinanovic', name: 'Samir Sinanović', cat: 'kultura', kind: 'linked', copyKey: 'bio.sinanovic',
     src: { label: 'SBS Bosanski', url: 'https://www.sbs.com.au/language/bosnian/bs/podcast-episode/samir-sinanovic-o-novoj-knjizi-umjetnicke-fotografije-homo-faber/8imex1vbw' } },
   { id: 'dubica', cat: 'kultura', kind: 'origin', name: 'Haris Dubica',
@@ -305,13 +312,6 @@ window.LICNOSTI = [
       en: 'Born on 30 October 1930 in Sanski Most, died in 2022 in Sarajevo. He survived the Holocaust and as a boy took part in the partisan movement, and after the war became a pilot and director of Sarajevo airport. Knowing Ladino, the language of Sephardic Jews, helped him survive.' },
     src: { label: 'Jerusalem Post', url: 'https://www.jpost.com/diaspora/article-723030' } },
 
-  { id: 'ahukanovic', cat: 'rat', kind: 'linked', name: 'Arif Hukanović',
-    role: { bs: 'Komandant odbrane Vrhpolja', en: 'Commander in the defence of Vrhpolje' },
-    text: {
-      bs: 'Bio je jedan od organizatora odbrane Vrhpolja 1992. Komandovao je jedinicom Teritorijalne odbrane Vrhpolja, a potom je bio zamjenik komandanta Ključko-sanskog bataljona.',
-      en: 'He was one of the organisers of the defence of Vrhpolje in 1992. He commanded the Vrhpolje Territorial Defence unit and later served as deputy commander of the Ključ-Sana battalion.' },
-    src: { label: 'Grad na devet rijeka', url: 'https://gradnadevetrijeka.ba/2025/06/13/sve-sto-moras-znati-o-herojskom-vrhpolju-foto-video/' } },
-
   { id: 'begic', cat: 'rat', kind: 'linked', name: 'Rajif Begić',
     role: { bs: 'Preživjeli i svjedok', en: 'Survivor and witness' },
     text: {
@@ -329,6 +329,7 @@ window.LICNOSTI = [
 
 // Portrait sizes (width, height in pixels of photos/licnosti/<id>.webp).
 window.LICNOSTI_PHOTOS = {
+  "velid-selman": [678, 452],
   kazic: [600, 900],
   hadzija: [900, 469],
   ivanc: [900, 525],
