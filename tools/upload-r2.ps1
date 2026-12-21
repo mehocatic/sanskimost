@@ -1,6 +1,7 @@
 # Nastavlja upload plocica 3D mape na R2 (bucket karta-sanski-most, folder tiles/).
 # Kljucevi se unose u terminalu, ostaju samo u memoriji i ne snimaju se na disk.
 # Vec preneseni fajlovi se preskacu, pa se skripta moze prekinuti i pokrenuti ponovo.
+param([switch]$Probno)
 $ErrorActionPreference = 'Stop'
 
 $rclone = Join-Path $env:TEMP 'sanskimost-rclone-cli\rclone-v1.76.1-windows-amd64\rclone.exe'
@@ -33,30 +34,31 @@ $env:RCLONE_CONFIG_MAPA_ACCESS_KEY_ID = $id
 $env:RCLONE_CONFIG_MAPA_SECRET_ACCESS_KEY = $tajna
 
 $cilj = 'mapa:karta-sanski-most/tiles'
-$opcije = @('--transfers', '64', '--checkers', '32', '--fast-list', '--size-only',
+$opcije = @('--transfers', '64', '--checkers', '32', '--fast-list', '--checksum',
     '--s3-no-check-bucket', '--s3-no-head', '--stats', '30s', '--stats-one-line', '--log-level', 'NOTICE', '--progress')
 
 $opcije += @('--retries', '10', '--retries-sleep', '30s', '--low-level-retries', '30')
+if ($Probno) { $opcije += '--dry-run' }
 try {
-    # Redoslijed je bitan: prvo grad, pa opcina bez prepisivanja istih imena.
-    # Ako nestane interneta, skripta ceka i pokusava ponovo (kljucevi ostaju u memoriji).
-    $izvori = @(
-        @{ Naziv = 'grada'; Putanja = 'C:\Projekti\3D mapa Sanskog Mosta\public\mapa'; Dodatno = @() },
-        @{ Naziv = 'opcine'; Putanja = 'C:\Projekti\mapa-opcina\public\mapa'; Dodatno = @('--ignore-existing') }
-    )
-    foreach ($i in $izvori) {
-        $uspjelo = $false
-        for ($pokusaj = 1; $pokusaj -le 60 -and -not $uspjelo; $pokusaj++) {
-            & $rclone copy $i.Putanja $cilj @($i.Dodatno) @opcije
-            if ($LASTEXITCODE -eq 0) { $uspjelo = $true }
-            else {
-                Write-Host "Upload $($i.Naziv) nije uspio (kod $LASTEXITCODE), pokusaj $pokusaj. Ponovo za 2 minute..." -ForegroundColor Yellow
-                Start-Sleep -Seconds 120
-            }
-        }
-        if (-not $uspjelo) { throw "Upload $($i.Naziv) nije uspio ni nakon 60 pokusaja." }
+    # Pločice svih slojeva dolaze iz jedinstvenog izvora općine.
+    $opcina = 'C:\Projekti\mapa-opcina\public\mapa'
+    $podaci = 'C:\Projekti\3D mapa Sanskog Mosta\public\mapa'
+    $posebni = @('objekti.json', 'objekti-dodatni.json', 'svjetla.json', 'slojevi.json')
+    foreach ($ime in @('opcina.json', 'ostro.json', 'grad.json', 'grad-rub-225.dzi')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $opcina $ime) -PathType Leaf)) { throw "Nedostaje $ime u $opcina" }
     }
-    & $rclone size $cilj --fast-list
+    foreach ($ime in $posebni) {
+        if (-not (Test-Path -LiteralPath (Join-Path $podaci $ime) -PathType Leaf)) { throw "Nedostaje $ime u $podaci" }
+    }
+    $iskljuci = @()
+    foreach ($ime in $posebni) { $iskljuci += @('--exclude', "/$ime") }
+    & $rclone copy $opcina $cilj @iskljuci @opcije
+    if ($LASTEXITCODE -ne 0) { throw "Slanje pločica nije uspjelo (kod $LASTEXITCODE)" }
+    foreach ($ime in $posebni) {
+        & $rclone copyto (Join-Path $podaci $ime) "$cilj/$ime" @opcije
+        if ($LASTEXITCODE -ne 0) { throw "Slanje $ime nije uspjelo (kod $LASTEXITCODE)" }
+    }
+    if (-not $Probno) { & $rclone size $cilj --fast-list }
 }
 finally {
     Remove-Item Env:RCLONE_CONFIG_MAPA_* -ErrorAction SilentlyContinue
