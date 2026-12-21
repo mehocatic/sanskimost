@@ -52,10 +52,10 @@
   <link rel="preload" href="vendor/fonts/inter-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/fonts/fonts.css">
   <script src="js/vt.js"></script>
-  <script defer src="js/script.js" fetchpriority="high"></script>
+  <script defer src="js/script.js?v=autoplay" fetchpriority="high"></script>
   <script defer src="js/lib.js"></script>
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=autoplay">
 </head>
 <body id="top" class="home-page">
 
@@ -75,9 +75,6 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="t-open" data-i18n="nav.menu">Meni</span><span class="t-close" data-i18n="nav.close">Zatvori</span></button>
   </nav>
 
-  <div id="loader"><span id="loader-text">0%</span></div>
-
-  <!-- Tall section = the scroll "track" the video plays along -->
   <section id="scene">
     <div id="stage">
       <picture aria-hidden="true">
@@ -90,12 +87,12 @@
         data-desktop="photos/bliha-desktop-v2.mp4" data-mobile="photos/bliha-mobile-v3.mp4"
         data-wide-lite="photos/bliha-wide-lite-v2.mp4" data-lite="photos/bliha-lite-v3.mp4"></video>
       <div class="shade"></div>
+      <button id="waterfall-toggle" type="button" aria-label="Pauza videa" aria-pressed="false" data-i18n-attr="aria-label:hero.pause" hidden></button>
       <p id="hero-caption" data-i18n="hero.caption">Vodopad Blihe</p>
       <div id="fade"></div>
 
       <h1 id="title">SANSKI<br>MOST</h1>
       <div id="scroll-hint"><span data-i18n="hero.scroll">Skrolaj</span><span class="hero-arrow" aria-hidden="true"></span></div>
-      <!-- shown over the last frames, at the end of the scroll -->
       <div id="hero-end">
         <p class="hero-end-eyebrow" data-i18n="hero.outro">Sanski Most · Bosna i Hercegovina</p>
         <p id="intro-text" data-i18n-html="intro.text.html">Nine rivers.<br>One town.</p>

@@ -187,7 +187,7 @@ test('Funkcija: 404 stranica i nepostojeca mjesta', async () => {
   try { assert.deepEqual(r.log.errors, [], 'place bez slug-a'); } finally { await r.ctx.close(); }
 });
 
-test('Vodopad: skrolanje pomjera video naprijed i nazad', async () => {
+test('Vodopad: video se pokrece sam, a uvodni tekst se pojavljuje bez skrolanja', async () => {
   for (const vp of ['mobile', 'desktop']) {
     for (const lang of LANGS) {
       const lite = lang === 'en';
@@ -205,21 +205,32 @@ test('Vodopad: skrolanje pomjera video naprijed i nazad', async () => {
           if (request.url().includes('/frames-')) frames.push(request.url());
         });
         await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-        await page.waitForSelector('#waterfall.ready');
-        assert.equal(await page.locator('#waterfall').evaluate(video => video.duration), 21);
+        await page.waitForFunction(() => {
+          const video = document.querySelector('#waterfall');
+          return !video.paused && video.currentTime > 0.1 && video.classList.contains('ready');
+        });
+        const video = page.locator('#waterfall');
+        assert.deepEqual(await video.evaluate(el => [el.duration, el.muted, el.playsInline]), [21, true, true]);
+        assert.equal(await page.evaluate(() => scrollY), 0);
         const version = lite ? (vp === 'mobile' ? 'lite' : 'wide-lite') : vp;
-        assert.ok((await page.locator('#waterfall').getAttribute('src')).includes('bliha-' + version + '-'));
-        for (const progress of [0.65, 0.2, 1, 0]) {
-          await page.evaluate(value => {
-            const distance = document.querySelector('#scene').offsetHeight - document.querySelector('#stage').offsetHeight;
-            window.scrollTo(0, distance * value);
-          }, progress);
-          await page.waitForFunction(value => {
-            const video = document.querySelector('#waterfall');
-            return video.paused && !video.seeking && video.readyState >= 2 &&
-              Math.abs(video.currentTime / video.duration - value) < 0.015;
-          }, progress, { timeout: 8000 });
-        }
+        assert.ok((await video.getAttribute('src')).includes('bliha-' + version + '-'));
+        assert.equal(await page.locator('#stage.intro-complete').count(), 0);
+        await page.waitForFunction(() => {
+          const lastLetter = document.querySelector('#intro-sub .hw:last-child .hc:last-child');
+          return lastLetter && getComputedStyle(lastLetter).opacity === '1';
+        }, null, { timeout: 12000 });
+
+        const toggle = page.locator('#waterfall-toggle');
+        await toggle.click();
+        await page.waitForFunction(() => document.querySelector('#waterfall-toggle').getAttribute('aria-pressed') === 'true');
+        assert.equal(await video.evaluate(el => el.paused), true);
+        await toggle.click();
+        await page.waitForFunction(() => document.querySelector('#waterfall-toggle').getAttribute('aria-pressed') === 'false');
+        assert.equal(await video.evaluate(el => el.paused), false);
+
+        const scene = await page.locator('#scene').boundingBox();
+        await page.evaluate(height => window.scrollTo(0, height), scene.height);
+        assert.ok((await page.locator('#stage').boundingBox()).y < -scene.height + 2);
         assert.equal(frames.length, 1);
         assert.deepEqual(errors, []);
       } finally { await ctx.close(); }
@@ -227,55 +238,34 @@ test('Vodopad: skrolanje pomjera video naprijed i nazad', async () => {
   }
 });
 
-test('Vodopad: rezervni kadrovi prate skrolanje kad video nije dostupan', async () => {
-  for (const vp of ['mobile', 'desktop']) {
-    const ctx = await browser.newContext(VIEWPORTS[vp]);
+test('Vodopad: uvodni tekst se prikaze i kad se video ne moze reproducirati', async () => {
+  for (const reducedMotion of ['reduce', 'no-preference']) {
+    const ctx = await browser.newContext({ ...VIEWPORTS.mobile, reducedMotion });
     try {
+      await ctx.addInitScript(() => {
+        const play = HTMLMediaElement.prototype.play;
+        let first = true;
+        HTMLMediaElement.prototype.play = function () {
+          if (!first) return play.call(this);
+          first = false;
+          return Promise.reject(new DOMException('Autoplay denied', 'NotAllowedError'));
+        };
+      });
       const page = await ctx.newPage();
-      await page.route('**/photos/bliha-*.mp4', route => route.fulfill({ status: 404 }));
       await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-      for (const [progress, frame] of [[0.75, vp === 'mobile' ? 79 : 158], [0.25, vp === 'mobile' ? 27 : 53]]) {
-        await page.evaluate(value => {
-          const distance = document.querySelector('#scene').offsetHeight - document.querySelector('#stage').offsetHeight;
-          window.scrollTo(0, distance * value);
-        }, progress);
-        await page.waitForFunction(index => {
-          const image = document.querySelector('.waterfall-frame:last-of-type');
-          return image?.naturalWidth > 0 && image.src.endsWith(`/f_${String(index).padStart(4, '0')}.avif`);
-        }, frame, { timeout: 5000 });
+      await page.waitForSelector('#stage.intro-complete', { timeout: 10000 });
+      assert.ok(await page.locator('#hero-poster').evaluate(img => img.naturalWidth > 0));
+      assert.equal(await page.locator('#waterfall.ready').count(), 0);
+      const toggle = page.locator('#waterfall-toggle');
+      if (reducedMotion === 'reduce') {
+        assert.ok(await toggle.isHidden());
+        assert.equal(await page.locator('#waterfall').getAttribute('src'), null);
+      } else {
+        assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+        await toggle.click();
+        await page.waitForFunction(() => document.querySelector('#waterfall').currentTime > 0.1);
       }
     } finally { await ctx.close(); }
-  }
-});
-
-test('Vodopad: kadrovi preuzimaju animaciju dok mobilni video kasni', async () => {
-  const ctx = await browser.newContext(VIEWPORTS.mobile);
-  const media = Promise.withResolvers();
-  try {
-    const page = await ctx.newPage();
-    await page.route('**/photos/bliha-*.mp4', async route => {
-      await media.promise;
-      await route.continue();
-    });
-    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-    await page.evaluate(() => {
-      const distance = document.querySelector('#scene').offsetHeight - document.querySelector('#stage').offsetHeight;
-      window.scrollTo(0, distance * 0.75);
-    });
-    await page.waitForFunction(() => {
-      const image = document.querySelector('.waterfall-frame:last-of-type');
-      return image?.naturalWidth > 0 && image.src.endsWith('/f_0079.avif');
-    }, null, { timeout: 5000 });
-
-    media.resolve();
-    await page.waitForFunction(() => {
-      const video = document.querySelector('#waterfall');
-      return video.classList.contains('ready') && !video.seeking &&
-        Math.abs(video.currentTime / video.duration - 0.75) < 0.015 && !document.querySelector('.waterfall-frame');
-    }, null, { timeout: 8000 });
-  } finally {
-    media.resolve();
-    await ctx.close();
   }
 });
 

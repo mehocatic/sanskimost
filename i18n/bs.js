@@ -542,6 +542,7 @@ I18N.bs = {
   'meta.ogimage': 'Vodopad Blihe kod Sanskog Mosta',
   'hero.caption': 'Vodopad Blihe',
   'hero.scroll': 'Skrolaj',
+  'hero.pause': 'Pauza videa',
   'hero.outro': 'Sanski Most · Bosna i Hercegovina',
 
   // closing lines of the hero

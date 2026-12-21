@@ -8,25 +8,36 @@ html, body { background: var(--bg); color: var(--paper); }
 /* the home page is light below the hero */
 body.home-page { background: var(--paper); }
 
-/* Height of this section decides how long the scroll takes to play the whole video */
-#scene { position: relative; height: 600vh; height: 600svh; background: var(--deep); }
+#scene { background: var(--deep); }
 
-/* sticky keeps the waterfall on screen while the page scrolls through #scene */
 #stage {
-  position: sticky;
-  top: 0;
+  position: relative;
   height: 100vh;
   height: 100svh;
   width: 100%;
   overflow: hidden;
 }
 
-#hero-poster, #waterfall, .waterfall-frame {
+#hero-poster, #waterfall {
   position: absolute; inset: 0; width: 100%; height: 100%;
   display: block; object-fit: cover; pointer-events: none;
 }
-#waterfall { opacity: 0; }
+#waterfall { opacity: 0; transition: opacity .35s ease; }
 #waterfall.ready { opacity: 1; }
+
+#waterfall-toggle {
+  position: absolute; z-index: 2; top: 76px; right: var(--gutter);
+  width: 44px; height: 44px; border: 1px solid rgba(246, 244, 238, .55); border-radius: 50%;
+  background: rgba(8, 11, 10, .58); color: var(--paper); cursor: pointer;
+}
+#waterfall-toggle::before {
+  content: ''; display: inline-block; vertical-align: middle; width: 10px; height: 12px;
+  border-inline: 3px solid currentColor;
+}
+#waterfall-toggle[aria-pressed="true"]::before {
+  width: 0; height: 0; margin-left: 3px;
+  border: 6px solid transparent; border-left: 9px solid currentColor; border-right: 0;
+}
 
 /* subtle vignette so the white text stays readable on bright water */
 .shade {
@@ -34,7 +45,7 @@ body.home-page { background: var(--paper); }
   background: radial-gradient(ellipse at center, rgba(0,0,0,.05) 0%, rgba(0,0,0,.45) 100%);
 }
 
-/* darkens the lower part of the frame at the end of the scroll, under the closing lines */
+/* Darkens the lower part of the frame under the closing lines. */
 #fade { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: linear-gradient(to top, rgba(8, 11, 10, .88) 0%, rgba(8, 11, 10, .5) 38%, rgba(8, 11, 10, 0) 70%); }
 
 #title {
@@ -51,7 +62,6 @@ body.home-page { background: var(--paper); }
   letter-spacing: .18em;
   padding-left: .18em; /* balances trailing letter-spacing so text is truly centered */
   text-shadow: 0 2px 30px rgba(0,0,0,.35);
-  will-change: opacity, transform;
   pointer-events: none;
 }
 
@@ -65,26 +75,25 @@ body.home-page { background: var(--paper); }
 }
 .hero-arrow { width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); }
 
-/* closing lines of the hero, bottom left, over the last frames */
+/* Closing lines over the video. */
 #hero-end { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(48px, 9svh, 96px); opacity: 0; pointer-events: none; }
 /* letters of the closing lines (script.js); a word holds its letters together so lines break between words */
 #hero-end .hw { display: inline-block; white-space: nowrap; }
-#hero-end .hc { display: inline-block; opacity: 0; will-change: opacity, transform; }
-.hero-end-eyebrow { opacity: 0; }
+#hero-end .hc { display: inline-block; opacity: 0; transform: translateY(.3em); transition: opacity .45s ease, transform .45s ease; }
 .hero-end-eyebrow { font-family: var(--sans); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--river-text); margin-bottom: 1rem; }
 #intro-text { font-family: var(--serif); font-weight: 500; font-size: clamp(3.2rem, 8.4vw, 7.4rem); line-height: .95; letter-spacing: -.01em; max-width: 8em; }
 #intro-sub { font-family: var(--sans); font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.55; max-width: 36ch; margin-top: clamp(16px, 2.6svh, 28px); color: rgba(246, 244, 238, .9); }
 
-#loader {
-  position: fixed; inset: 0; z-index: 10;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--bg);
-  font-family: "EB Garamond", Georgia, serif;
-  font-size: 1.1rem; letter-spacing: .4em;
-  transition: opacity .8s ease;
-}
-#loader.done { opacity: 0; pointer-events: none; }
+#title, #scroll-hint, #hero-caption, #fade, #hero-end { transition: opacity .65s ease, transform .65s ease; }
+.intro-complete #title { transform: translateY(-24px) scale(1.025); }
+.intro-complete :is(#title, #scroll-hint, #hero-caption) { opacity: 0; }
+.intro-complete :is(#fade, #hero-end, #hero-end .hc) { opacity: 1; }
+.intro-complete #hero-end .hc { transform: none; }
 
+@media (prefers-reduced-motion: reduce) {
+  #title, #scroll-hint, #hero-caption, #fade, #hero-end, #hero-end .hc, #waterfall { transition: none; }
+  .intro-complete #title { transform: none; }
+}
 
 /* Rising water between differently coloured sections: a wave of the next colour that climbs on scroll */
 .rise { position: relative; z-index: 3; height: var(--rise-h); margin-top: calc(-1 * var(--rise-h)); pointer-events: none; }

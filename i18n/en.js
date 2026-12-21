@@ -540,6 +540,7 @@ I18N.en = {
   'meta.ogimage': 'Bliha Waterfall near Sanski Most',
   'hero.caption': 'Bliha Waterfall',
   'hero.scroll': 'Scroll',
+  'hero.pause': 'Pause video',
   'hero.outro': 'Sanski Most · Bosnia and Herzegovina',
 
   // closing lines of the hero

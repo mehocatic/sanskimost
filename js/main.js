@@ -1,5 +1,5 @@
 // Home page below the hero: places carousel, history, numbers, rivers.
-// The hero (frame drawing) lives in script.js.
+// The waterfall intro lives in script.js.
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const animate = !reduce && !!(window.gsap && window.ScrollTrigger);
