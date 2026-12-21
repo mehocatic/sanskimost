@@ -58,6 +58,8 @@ const TEME: [string, string[]][] = [
   ['Sport', ['podgrmec', 'radnicki', 'rudar', 'mahala', 'dvorana', 'hrustovoSport']],
 ];
 
+import { naziv as nazivEn, tekst } from './jezik';
+
 // imaOpcine: bez pločica općine nude se samo mjesta u gradu
 export function postaviPopis(imaOpcine: string[], izaberi: (c: Cilj) => void) {
   const el = (id: string) => document.getElementById(id)!;
@@ -74,7 +76,7 @@ export function postaviPopis(imaOpcine: string[], izaberi: (c: Cilj) => void) {
     popis.replaceChildren(...kljucevi.filter((k) => ima(M[k])).map((k) => {
       const c = M[k], li = document.createElement('li'), b = document.createElement('button');
       const naziv = document.createElement('span');
-      naziv.textContent = c.n;
+      naziv.textContent = nazivEn(c.n);
       b.append(naziv);
       b.onclick = () => {
         if (matchMedia('(max-width: 700px)').matches) sazmi(true);
@@ -88,7 +90,7 @@ export function postaviPopis(imaOpcine: string[], izaberi: (c: Cilj) => void) {
   }
   for (const [naziv] of TEME) {
     const b = document.createElement('button');
-    b.textContent = naziv; b.setAttribute('aria-pressed', 'false');
+    b.textContent = tekst('map3d.theme.' + naziv) || naziv; b.setAttribute('aria-pressed', 'false');
     // drugi klik na istu temu vraća glavna mjesta
     b.onclick = () => {
       tema = tema === naziv ? '' : naziv;
@@ -100,4 +102,12 @@ export function postaviPopis(imaOpcine: string[], izaberi: (c: Cilj) => void) {
   el('kt-sazmi').onclick = () => sazmi(!ploca.classList.contains('kt-sazeta'));
   sazmi(matchMedia('(max-width: 700px)').matches);
   crtaj();
+  // promjena jezika: nazivi tema i mjesta se ponovo napišu
+  return () => {
+    teme.querySelectorAll('button').forEach((b, k) => { b.textContent = tekst('map3d.theme.' + TEME[k][0]) || TEME[k][0]; });
+    const trenutno = popis.querySelector('button[aria-current="true"]');
+    const rb = trenutno ? [...popis.querySelectorAll('button')].indexOf(trenutno as HTMLButtonElement) : -1;
+    crtaj();
+    if (rb >= 0) popis.querySelectorAll('button')[rb]?.setAttribute('aria-current', 'true');
+  };
 }
