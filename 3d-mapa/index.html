@@ -28,11 +28,54 @@
 <script defer src="/i18n/en.js" ></script>
 <script defer src="/i18n/bs.js" ></script>
 <script defer src="/js/i18n.js" ></script>
-  <script type="module" crossorigin src="/3d-mapa/assets/index-Cda6wHZo.js"></script>
-  <link rel="stylesheet" crossorigin href="/3d-mapa/assets/index-wU8M3Kgy.css">
+<script>
+// Ekran učitavanja odmah dobije boje noći ili snijega ako ih je posjetilac izabrao; u historiji (iframe) se ne prikazuje.
+(function () {
+  var q = new URLSearchParams(location.search), c = document.documentElement.classList;
+  function izbor(k) { var v = q.get(k); if (v === null) { try { v = localStorage.getItem('kt-' + k); } catch (e) { /* bez spremišta */ } } return v === '1'; }
+  if (izbor('noc')) c.add('kt-u-noc');
+  if (izbor('zima')) c.add('kt-u-zima');
+  if (window.parent !== window && q.get('historija') === '1') c.add('kt-u-ugradjeno');
+})();
+</script>
+  <script type="module" crossorigin src="/3d-mapa/assets/index-DgI8HKuo.js"></script>
+  <link rel="stylesheet" crossorigin href="/3d-mapa/assets/index-I0dHbbYM.css">
 </head>
 <body>
-<main id="kt-karta" aria-label="Izometrijska karta Sanskog Mosta" data-i18n-attr="aria-label:map3d.label"></main>
+<div id="kt-ucitavanje" class="kt-ucitavanje" role="status">
+  <svg width="0" height="0" aria-hidden="true" focusable="false"><defs><g id="kt-oblik-a"><circle cx="125" cy="75" r="45"/><circle cx="80" cy="84" r="35"/><circle cx="170" cy="82" r="36"/><circle cx="100" cy="50" r="30"/><circle cx="150" cy="46" r="28"/><circle cx="52" cy="96" r="22"/><circle cx="196" cy="98" r="24"/><circle cx="120" cy="108" r="30"/><circle cx="160" cy="108" r="24"/></g><g id="kt-oblik-b"><circle cx="110" cy="72" r="46"/><circle cx="160" cy="70" r="38"/><circle cx="70" cy="86" r="30"/><circle cx="140" cy="40" r="26"/><circle cx="192" cy="92" r="26"/><circle cx="100" cy="110" r="26"/><circle cx="150" cy="106" r="28"/><circle cx="44" cy="102" r="18"/><circle cx="82" cy="52" r="22"/></g></defs><symbol id="kt-oblak-a" viewBox="0 0 250 160"><use href="#kt-oblik-a" x="6" y="12" style="fill:var(--oblak-sjena)"/><use href="#kt-oblik-a" style="fill:var(--oblak)"/></symbol><symbol id="kt-oblak-b" viewBox="0 0 250 160"><use href="#kt-oblik-b" x="6" y="12" style="fill:var(--oblak-sjena)"/><use href="#kt-oblik-b" style="fill:var(--oblak)"/></symbol></svg>
+  <div class="kt-oblaci-sloj" aria-hidden="true">
+  <div class="kt-oblaci kt-oblaci-lijevo"><div>
+    <svg viewBox="0 0 250 160" class="kt-d" style="--x:-30%;--y:-10%;--v:60"><use href="#kt-oblak-a"/></svg>
+    <svg viewBox="0 0 250 160" class="kt-d" style="--x:12%;--y:20%;--v:56"><use href="#kt-oblak-b"/></svg>
+    <svg viewBox="0 0 250 160" class="kt-d" style="--x:-26%;--y:48%;--v:62"><use href="#kt-oblak-b"/></svg>
+    <svg viewBox="0 0 250 160" class="kt-d" style="--x:14%;--y:76%;--v:58"><use href="#kt-oblak-a"/></svg>
+    <svg viewBox="0 0 250 160" style="--x:2%;--y:2%;--v:44"><use href="#kt-oblak-b"/></svg>
+    <svg viewBox="0 0 250 160" style="--x:-22%;--y:28%;--v:46"><use href="#kt-oblak-a"/></svg>
+    <svg viewBox="0 0 250 160" style="--x:26%;--y:40%;--v:40"><use href="#kt-oblak-a"/></svg>
+    <svg viewBox="0 0 250 160" style="--x:-6%;--y:62%;--v:48"><use href="#kt-oblak-b"/></svg>
+    <svg viewBox="0 0 250 160" style="--x:22%;--y:88%;--v:42"><use href="#kt-oblak-b"/></svg>
+    <svg viewBox="0 0 250 160" style="--x:-30%;--y:90%;--v:46"><use href="#kt-oblak-a"/></svg>
+  </div></div>
+  <div class="kt-oblaci kt-oblaci-desno"><div>
+    <svg viewBox="0 0 250 160" class="kt-d" style="--x:-26%;--y:-4%;--v:58"><use href="#kt-oblak-b"/></svg>
+    <svg viewBox="0 0 250 160" class="kt-d" style="--x:16%;--y:26%;--v:60"><use href="#kt-oblak-a"/></svg>
+    <svg viewBox="0 0 250 160" class="kt-d" style="--x:-30%;--y:56%;--v:58"><use href="#kt-oblak-a"/></svg>
+    <svg viewBox="0 0 250 160" class="kt-d" style="--x:10%;--y:84%;--v:56"><use href="#kt-oblak-b"/></svg>
+    <svg viewBox="0 0 250 160" style="--x:6%;--y:10%;--v:42"><use href="#kt-oblak-a"/></svg>
+    <svg viewBox="0 0 250 160" style="--x:-18%;--y:36%;--v:48"><use href="#kt-oblak-b"/></svg>
+    <svg viewBox="0 0 250 160" style="--x:28%;--y:52%;--v:40"><use href="#kt-oblak-b"/></svg>
+    <svg viewBox="0 0 250 160" style="--x:-2%;--y:72%;--v:46"><use href="#kt-oblak-a"/></svg>
+    <svg viewBox="0 0 250 160" style="--x:-28%;--y:96%;--v:44"><use href="#kt-oblak-b"/></svg>
+  </div></div>
+  </div>
+  <div class="kt-u-tekst">
+    <p class="kt-u-naslov" aria-hidden="true">Sanski Most</p>
+    <p class="kt-u-red" aria-hidden="true"><span data-i18n="map3d.load.1">Puštanje vode u Sanu…</span></p>
+    <span class="kt-u-skriveno" data-i18n="map3d.loading">Karta se učitava</span>
+  </div>
+</div>
+<main id="kt-karta" aria-busy="true" aria-label="Izometrijska karta Sanskog Mosta" data-i18n-attr="aria-label:map3d.label"></main>
 
 <section id="kt-ploca" class="kt-ploca" aria-labelledby="kt-ploca-naslov">
   <header>
