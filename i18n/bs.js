@@ -538,6 +538,8 @@ I18N.bs = {
 
   // home: head and hero
   'home.meta': 'Sanski Most, Bosna i Hercegovina: grad na devet rijeka, sa srednjovjekovnom tvrđavom, pećinama, Hamzibegovom džamijom s četiri munare i vodopadom Blihe.',
+  'home.doctitle': 'Sanski Most, Bosna i Hercegovina',
+  'meta.ogimage': 'Vodopad Blihe kod Sanskog Mosta',
   'hero.caption': 'Vodopad Blihe',
   'hero.scroll': 'Skrolaj',
   'hero.outro': 'Sanski Most · Bosna i Hercegovina',

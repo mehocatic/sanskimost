@@ -165,6 +165,7 @@ test('SEO: sitemap i robots', () => {
   assert.equal(new Set(locs).size, locs.length, 'duplikati u sitemapu');
   const P = loadPlaces();
   const pageSet = new Set(PAGES.map(pageUrl));
+  if (exists('3d-mapa/index.html')) pageSet.add('/3d-mapa/');
   for (const u of locs) {
     const p = new URL(u).pathname;
     assert.ok(pageSet.has(p === '' ? '/' : p), `sitemap vodi na nepostojecu stranicu ${u}`);
@@ -179,7 +180,17 @@ test('SEO: sitemap i robots', () => {
 test('SEO: og:url i canonical odgovaraju domeni', () => {
   for (const f of PAGES) {
     const og = read(f).match(/property="og:url" content="([^"]+)"/);
-    if (og) assert.match(og[1], /^https:\/\/sanskimost\.pages\.dev\//, f);
+    if (og) assert.match(og[1], /^https:\/\/hellosanskimost\.com\//, f);
+  }
+});
+
+test('SEO: hreflang bs, en i x-default na stranicama s og:url', () => {
+  for (const f of PAGES) {
+    const h = read(f);
+    const og = h.match(/property="og:url" content="([^"]+)"/);
+    if (!og) continue;
+    for (const l of ['bs', 'en', 'x-default']) assert.match(h, new RegExp(`hreflang="${l}" href="https://hellosanskimost\\.com/`), `${f} ${l}`);
+    assert.ok(h.includes(`hreflang="en" href="${og[1]}?lang=en"`), `${f} en adresa`);
   }
 });
 
