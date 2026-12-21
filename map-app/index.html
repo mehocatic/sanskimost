@@ -28,9 +28,51 @@
 <script defer src="/i18n/en.js" vite-ignore></script>
 <script defer src="/i18n/bs.js" vite-ignore></script>
 <script defer src="/js/i18n.js" vite-ignore></script>
+<script>
+// Ekran učitavanja odmah dobije boje noći ili snijega ako ih je posjetilac izabrao; u historiji (iframe) se ne prikazuje.
+(function () {
+  var q = new URLSearchParams(location.search), c = document.documentElement.classList;
+  function izbor(k) { var v = q.get(k); if (v === null) { try { v = localStorage.getItem('kt-' + k); } catch (e) { /* bez spremišta */ } } return v === '1'; }
+  if (izbor('noc')) c.add('kt-u-noc');
+  if (izbor('zima')) c.add('kt-u-zima');
+  if (window.parent !== window && q.get('historija') === '1') c.add('kt-u-ugradjeno');
+})();
+</script>
 </head>
 <body>
-<main id="kt-karta" aria-label="Izometrijska karta Sanskog Mosta" data-i18n-attr="aria-label:map3d.label"></main>
+<div id="kt-ucitavanje" class="kt-ucitavanje" role="status">
+  <div class="kt-oblaci-sloj" aria-hidden="true">
+  <div class="kt-oblaci kt-oblaci-lijevo"><div>
+    <img src="./src/oblaci/oblak-1.webp" alt="" decoding="async" class="kt-d" style="--x:-24%;--y:-14%;--v:78">
+    <img src="./src/oblaci/oblak-3.webp" alt="" decoding="async" class="kt-d kt-z" style="--x:18%;--y:16%;--v:74">
+    <img src="./src/oblaci/oblak-2.webp" alt="" decoding="async" class="kt-d" style="--x:-20%;--y:44%;--v:80">
+    <img src="./src/oblaci/oblak-4.webp" alt="" decoding="async" class="kt-d kt-z" style="--x:20%;--y:72%;--v:76">
+    <img src="./src/oblaci/oblak-2.webp" alt="" decoding="async" class="kt-z" style="--x:4%;--y:-2%;--v:60">
+    <img src="./src/oblaci/oblak-4.webp" alt="" decoding="async" style="--x:-18%;--y:24%;--v:62">
+    <img src="./src/oblaci/oblak-1.webp" alt="" decoding="async" style="--x:32%;--y:36%;--v:56">
+    <img src="./src/oblaci/oblak-3.webp" alt="" decoding="async" style="--x:-2%;--y:58%;--v:64">
+    <img src="./src/oblaci/oblak-2.webp" alt="" decoding="async" class="kt-z" style="--x:28%;--y:86%;--v:58">
+    <img src="./src/oblaci/oblak-1.webp" alt="" decoding="async" class="kt-z" style="--x:-24%;--y:88%;--v:62">
+  </div></div>
+  <div class="kt-oblaci kt-oblaci-desno"><div>
+    <img src="./src/oblaci/oblak-4.webp" alt="" decoding="async" class="kt-d" style="--x:-40%;--y:-8%;--v:76">
+    <img src="./src/oblaci/oblak-2.webp" alt="" decoding="async" class="kt-d kt-z" style="--x:2%;--y:22%;--v:78">
+    <img src="./src/oblaci/oblak-1.webp" alt="" decoding="async" class="kt-d kt-z" style="--x:-44%;--y:52%;--v:76">
+    <img src="./src/oblaci/oblak-3.webp" alt="" decoding="async" class="kt-d" style="--x:-4%;--y:80%;--v:74">
+    <img src="./src/oblaci/oblak-3.webp" alt="" decoding="async" class="kt-z" style="--x:-8%;--y:6%;--v:58">
+    <img src="./src/oblaci/oblak-1.webp" alt="" decoding="async" style="--x:-32%;--y:32%;--v:64">
+    <img src="./src/oblaci/oblak-4.webp" alt="" decoding="async" class="kt-z" style="--x:14%;--y:48%;--v:56">
+    <img src="./src/oblaci/oblak-2.webp" alt="" decoding="async" style="--x:-16%;--y:68%;--v:62">
+    <img src="./src/oblaci/oblak-4.webp" alt="" decoding="async" class="kt-z" style="--x:-40%;--y:94%;--v:60">
+  </div></div>
+  </div>
+  <div class="kt-u-tekst">
+    <p class="kt-u-naslov" aria-hidden="true">Sanski Most</p>
+    <p class="kt-u-red" aria-hidden="true"><span data-i18n="map3d.load.1">Puštanje vode u Sanu…</span></p>
+    <span class="kt-u-skriveno" data-i18n="map3d.loading">Karta se učitava</span>
+  </div>
+</div>
+<main id="kt-karta" aria-busy="true" aria-label="Izometrijska karta Sanskog Mosta" data-i18n-attr="aria-label:map3d.label"></main>
 
 <section id="kt-ploca" class="kt-ploca" aria-labelledby="kt-ploca-naslov">
   <header>

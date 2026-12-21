@@ -11,6 +11,7 @@ import { naziv as nazivEn, tekst } from './jezik';
 import { sDruge, uz } from './izvor';
 import { postaviOdabir, type Objekat } from './odabir';
 import { dodatniOkviri, skriveniOkviri } from './okviri';
+import { postaviUcitavanje } from './ucitavanje';
 
 type Vektor = [number, number, number];
 type Pogled = { azimut: number; dzi: string; sirina: number; visina: number; m_po_pikselu: number; centar: Vektor; desno: Vektor; gore: Vektor; u0: number; v1: number };
@@ -24,6 +25,7 @@ const OKVIR = new URLSearchParams(location.search).get('okvir') || 'grad';
 const izHistorije = window.parent !== window && new URLSearchParams(location.search).get('historija') === '1';
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 if (izHistorije) el('kt-povratak').hidden = true;
+const ucitavanje = postaviUcitavanje();
 const skalar = (a: Vektor, b: Vektor) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 // piksel slike -> tačka na tlu (visina z), i obratno; kamera je ortografska
@@ -79,6 +81,9 @@ async function pokreni() {
   const oznaciDoba = () => {
     document.body.classList.toggle('kt-nocna', noc);
     document.body.classList.toggle('kt-zimska', zima);
+    // oblaci učitavanja prate ono što će se stvarno prikazati
+    document.documentElement.classList.toggle('kt-u-noc', noc);
+    document.documentElement.classList.toggle('kt-u-zima', zima);
     const dugme = el('kt-doba'), opis = tekst(noc ? 'map3d.night.off' : 'map3d.night.on');
     dugme.innerHTML = noc ? IKONE.sunce : IKONE.mjesec; dugme.title = `${opis} (N)`; dugme.setAttribute('aria-label', opis);
     dugme.setAttribute('aria-pressed', String(noc));
@@ -160,7 +165,7 @@ async function pokreni() {
       }));
     }
     if (!vratiNa) {
-      if (prvi) pocetniPogled();
+      if (prvi) { pocetniPogled(); razmakniOblake(); }
       prvi = false; ucitava = false; kompas(); return;
     }
     namjesti(vratiNa.px, vratiNa.py, vratiNa.mpp, true);
@@ -168,6 +173,20 @@ async function pokreni() {
     kompas();
     animiraj();
   });
+  // oblaci se razmaknu kad je prvi kadar učitan: podloga potpuno, a slojevi detalja najviše još 1,2 s poslije nje
+  // (sve najviše 8 s, da spora veza ne drži oblake predugo)
+  function razmakniOblake() {
+    const od = performance.now();
+    let podlogaOd = 0;
+    const provjeri = () => {
+      const sada = performance.now(), slojevi = Array.from({ length: viewer.world.getItemCount() }, (_, n) => viewer.world.getItemAt(n));
+      if (!podlogaOd && slojevi[0]?.getFullyLoaded()) podlogaOd = sada;
+      const sve = slojevi.every((s: any) => s.getFullyLoaded());
+      if ((podlogaOd && (sve || sada - podlogaOd > 1200)) || sada - od > 8000) { ucitavanje.gotovo(); return; }
+      window.setTimeout(provjeri, 100);
+    };
+    provjeri();
+  }
   // centar grada, ili tačka zadana adresom
   function pocetniPogled() {
     const p = karta.pogledi[i];
@@ -471,4 +490,4 @@ async function pokreni() {
   el('kt-plus').onclick = () => uvecaj(1.6);
   el('kt-minus').onclick = () => uvecaj(1 / 1.6);
 }
-pokreni().catch((e) => { el('kt-karta').textContent = (tekst('map3d.error') || 'Karta se nije učitala: ') + e; });
+pokreni().catch((e) => { ucitavanje.gotovo(); el('kt-karta').textContent = (tekst('map3d.error') || 'Karta se nije učitala: ') + e; });
