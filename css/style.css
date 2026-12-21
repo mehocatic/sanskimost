@@ -21,10 +21,11 @@ body.home-page { background: var(--paper); }
   overflow: hidden;
 }
 
-#hero-poster, #waterfall {
+#hero-poster, #waterfall, #waterfall-frame {
   position: absolute; inset: 0; width: 100%; height: 100%;
   display: block; object-fit: cover; pointer-events: none;
 }
+#waterfall-frame[hidden] { display: none; }
 #waterfall { opacity: 0; }
 #waterfall.ready { opacity: 1; }
 

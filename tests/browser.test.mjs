@@ -227,6 +227,27 @@ test('Vodopad: skrolanje pomjera video naprijed i nazad', async () => {
   }
 });
 
+test('Vodopad: rezervni kadrovi prate skrolanje kad video nije dostupan', async () => {
+  for (const vp of ['mobile', 'desktop']) {
+    const ctx = await browser.newContext(VIEWPORTS[vp]);
+    try {
+      const page = await ctx.newPage();
+      await page.route('**/photos/bliha-*.mp4', route => route.fulfill({ status: 404 }));
+      await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+      for (const [progress, frame] of [[0.75, vp === 'mobile' ? 79 : 158], [0.25, vp === 'mobile' ? 27 : 53]]) {
+        await page.evaluate(value => {
+          const distance = document.querySelector('#scene').offsetHeight - document.querySelector('#stage').offsetHeight;
+          window.scrollTo(0, distance * value);
+        }, progress);
+        await page.waitForFunction(index => {
+          const image = document.querySelector('#waterfall-frame');
+          return image?.naturalWidth > 0 && image.src.endsWith(`/f_${String(index).padStart(4, '0')}.avif`);
+        }, frame, { timeout: 5000 });
+      }
+    } finally { await ctx.close(); }
+  }
+});
+
 test('Arhiv: direktni linkovi mijenjaju otvorenu fotografiju i prikazuju puni dokument', async () => {
   const ctx = await browser.newContext(VIEWPORTS.mobile);
   try {

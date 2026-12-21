@@ -13,10 +13,25 @@ const loaderText = document.getElementById('loader-text');
 const MOBILE = window.matchMedia('(pointer: coarse), (max-width: 768px)').matches;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+let useStillFrames = false;
+let stillFrame = null;
+let requestedFrame = 0;
+let loadingFrame = false;
+
+function useWaterfallFrames() {
+  useStillFrames = true;
+  waterfall.classList.remove('ready');
+  scheduleFrame();
+}
+
 function loadWaterfall() {
   loaderText.textContent = '100%';
   loader.classList.add('done');
-  if (REDUCED || !waterfall.canPlayType('video/mp4')) return;
+  if (REDUCED) return;
+  if (!waterfall.canPlayType('video/mp4')) {
+    useWaterfallFrames();
+    return;
+  }
 
   const connection = navigator.connection;
   const imageTiming = performance.getEntriesByName(poster.currentSrc)[0];
@@ -26,12 +41,14 @@ function loadWaterfall() {
   const sources = waterfall.dataset;
   const standard = MOBILE ? sources.mobile : sources.desktop;
   const small = MOBILE ? sources.lite : sources.wideLite;
-  waterfall.addEventListener('loadeddata', () => {
-    waterfall.classList.add('ready');
+  function showVideoFrame() {
+    if (waterfall.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) waterfall.classList.add('ready');
     scheduleFrame();
-  });
-  waterfall.addEventListener('error', () => waterfall.classList.remove('ready'));
-  waterfall.addEventListener('seeked', scheduleFrame);
+  }
+  waterfall.addEventListener('loadedmetadata', scheduleFrame);
+  waterfall.addEventListener('loadeddata', showVideoFrame);
+  waterfall.addEventListener('seeked', showVideoFrame);
+  waterfall.addEventListener('error', useWaterfallFrames);
   waterfall.src = lite ? small : standard;
 }
 
@@ -42,6 +59,37 @@ function seekWaterfall(progress) {
   const lastFrame = Math.round(waterfall.duration * 24) - 1;
   const time = Math.round(progress * lastFrame) / 24;
   if (Math.abs(waterfall.currentTime - time) > 1 / 48) waterfall.currentTime = time;
+}
+
+function showWaterfallStill(progress) {
+  // Match the video's 21 seconds using the existing 10 fps and 5 fps sequences.
+  const count = MOBILE ? 105 : 210;
+  const index = Math.min(count, Math.floor(progress * count) + 1);
+  if (index === 1) {
+    if (stillFrame) stillFrame.hidden = true;
+    if (!loadingFrame) requestedFrame = 1;
+    return;
+  }
+  if (loadingFrame || index === requestedFrame) return;
+
+  const avif = poster.currentSrc.endsWith('.avif');
+  const directory = `frames${MOBILE ? '-m' : ''}-v${avif ? 3 : 2}`;
+  const extension = avif ? 'avif' : 'webp';
+  const image = new Image();
+  image.id = 'waterfall-frame';
+  image.alt = '';
+  loadingFrame = true;
+  requestedFrame = index;
+  image.src = `${directory}/f_${String(index).padStart(4, '0')}.${extension}`;
+  // Keep the previous frame visible while fetching the next one.
+  image.decode().then(() => {
+    if (stillFrame) stillFrame.replaceWith(image);
+    else waterfall.before(image);
+    stillFrame = image;
+  }, () => {}).finally(() => {
+    loadingFrame = false;
+    scheduleFrame();
+  });
 }
 
 function scrollProgress() {
@@ -63,7 +111,8 @@ function tick() {
   current += (target - current) * (REDUCED ? 1 : 0.12);
   if (Math.abs(target - current) < 0.0001) current = target;
 
-  seekWaterfall(current);
+  if (useStillFrames) showWaterfallStill(target);
+  else seekWaterfall(current);
 
   // Title fades and drifts out over the first ~25% of the scroll
   const t = clamp01(current / 0.25);
