@@ -360,7 +360,6 @@
     });
   }
 
-  buildRiver();
   let riverST = null;
   if (animate) {
     riverST = ScrollTrigger.create({
@@ -368,18 +367,21 @@
       onUpdate: self => drawRiver(self.progress),
       onRefresh: self => drawRiver(self.progress)
     });
-    drawRiver(riverST.progress);
-  } else {
-    drawRiver(1);
   }
-  // the drawing is made to the pixel size of its box: build it again when the width changes
-  let riverW = riverMap.clientWidth;
-  window.addEventListener('resize', () => {
-    if (riverMap.clientWidth === riverW) return;
-    riverW = riverMap.clientWidth;
+  // The drawing is made to the pixel size of its box, so it is built again whenever that size changes.
+  // Safari can run this script before style.css is applied: the box then has no height yet and nothing
+  // can be drawn, so the drawing waits for the box to get its size instead of being tried only once.
+  let riverSize = '';
+  function fitRiver() {
+    const size = riverMap.clientWidth + 'x' + riverMap.clientHeight;
+    if (size === riverSize) return;
+    riverSize = size;
     buildRiver();
     drawRiver(riverST ? riverST.progress : 1);
-  });
+  }
+  fitRiver();
+  if ('ResizeObserver' in window) new ResizeObserver(fitRiver).observe(riverMap);
+  else window.addEventListener('resize', fitRiver);
 
   /* ---------- language switch: undo the splits before i18n.js swaps the texts, then build them again ---------- */
   window.addEventListener('beforelangchange', () => {
