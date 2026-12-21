@@ -1,14 +1,26 @@
 // Ekran učitavanja: oblaci i kratke rečenice preko karte dok se ne učitaju prve pločice.
 // Nema umjetnog čekanja: čim je karta spremna, oblaci se razmaknu.
 import './ucitavanje.css';
-import { tekst } from './jezik';
+import { engleski, tekst } from './jezik';
 
 const RECENICA = 11;        // ključevi map3d.load.1 ... map3d.load.11 u i18n/*.js
 const SVAKIH_MS = 1700;
+// Isti tekstovi kao u i18n/*.js, za preglednik koji još drži stariju kopiju tih fajlova (keš do 4 sata).
+const REZERVA = {
+  bs: ['Karta se učitava', 'Puštanje vode u Sanu…', 'Postavljanje kamena na Stari grad Kamengrad…', 'Gradnja 27.537 zgrada…',
+    'Polaganje 1.629 km puteva…', 'Punjenje 51 jezera…', 'Provođenje 185 km rijeka kroz doline…', 'Sađenje oko 18,5 miliona stabala…',
+    'Paljenje 614 uličnih svjetiljki…', 'Podizanje munare Hamza-begove džamije…', 'Puštanje vode niz vodopad Blihe…', 'Razvlačenje 955 km² općine…'],
+  en: ['The map is loading', 'Letting the water into the Sana…', 'Laying the stones of Kamengrad Fortress…', 'Building 27,537 buildings…',
+    'Laying 1,629 km of roads…', 'Filling 51 lakes…', 'Guiding 185 km of rivers through the valleys…', 'Planting about 18.5 million trees…',
+    'Switching on 614 street lights…', 'Raising the minaret of the Hamzibeg Mosque…', 'Starting the Bliha Waterfall…', 'Unrolling 955 km² of the municipality…'],
+};
+// n = 0 je natpis za čitače ekrana, 1 ... RECENICA su rečenice
+const recenica = (n: number) => tekst(n ? `map3d.load.${n}` : 'map3d.loading') || REZERVA[engleski() ? 'en' : 'bs'][n];
 
 export function postaviUcitavanje() {
   const ekran = document.getElementById('kt-ucitavanje');
   const red = ekran?.querySelector<HTMLElement>('.kt-u-red span');
+  const natpis = ekran?.querySelector<HTMLElement>('.kt-u-skriveno');
   if (!ekran || !red || getComputedStyle(ekran).display === 'none') {
     ekran?.remove();
     return { gotovo: () => {} };
@@ -21,7 +33,11 @@ export function postaviUcitavanje() {
     [redoslijed[n], redoslijed[k]] = [redoslijed[k], redoslijed[n]];
   }
   let trenutna = 1, korak = 0;
-  const napisi = () => { red.textContent = tekst(`map3d.load.${trenutna}`) || red.textContent; };
+  const napisi = () => {
+    red.textContent = recenica(trenutna);
+    if (natpis) natpis.textContent = recenica(0);
+  };
+  napisi();
   const sljedeca = () => {
     trenutna = redoslijed[korak++ % redoslijed.length];
     if (mirno || !red.animate) { napisi(); return; }
