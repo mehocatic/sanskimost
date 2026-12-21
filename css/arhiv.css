@@ -314,6 +314,8 @@
 #lb dd { text-align: right; }
 #lb dd a { color: var(--sand); }
 .lb-act { display: flex; flex-wrap: wrap; gap: 10px; }
+#lb-description { margin-top: 1rem; line-height: 1.5; }
+#lb-original { display: inline-flex; justify-content: center; align-items: center; }
 #lb dl[hidden] + .lb-act { margin-top: 24px; }
 .arhiv-page .btn { min-height: 46px; padding: 0 22px; border-radius: 99px; background: var(--sand); color: var(--ink); font-size: .82rem; font-weight: 500; }
 .arhiv-page .btn.ghost { background: none; color: var(--paper); border: 1px solid rgba(246, 244, 238, .3); }

@@ -272,6 +272,10 @@
     y.textContent = yearOf(p);
     y.classList.toggle('s', !p.y || !!p.yl);
     $('lb-cap').textContent = capOf(p);
+    $('lb-description').hidden = !p.description;
+    $('lb-description').textContent = p.description ? t(p.description) : '';
+    $('lb-original').hidden = p.cat !== 'dokumenti';
+    $('lb-original').href = full(p);
     let meta = '';
     if (pl) meta += `<div><dt>${esc(t('arh.place'))}</dt><dd>${esc(placeName(pl))}${pl.slug ? ` · <a href="place?slug=${pl.slug}">${esc(t('hist.see.place'))}</a>` : ''}</dd></div>`;
     if (p.src) meta += `<div><dt>${esc(t('arh.source'))}</dt><dd>${esc(srcOf(p))}</dd></div>`;
@@ -280,7 +284,7 @@
     $('lb-map').hidden = !pl;
     const same = pl ? A.photos.filter(q => q.place === p.place && q !== p) : [];
     $('lb-same').hidden = !same.length;
-    $('lb-same-list').innerHTML = same.map(q => `<button type="button" data-f="${q.f}" aria-label="${esc(capOf(q))}"><img src="${thumb(q)}" alt="" loading="lazy">${q.y ? `<span>${q.y}</span>` : ''}</button>`).join('');
+    $('lb-same-list').innerHTML = same.map(q => `<button type="button" data-f="${q.f}" aria-label="${esc(capOf(q))}"><img src="${thumb(q)}" alt="" loading="lazy">${q.y ? `<span>${esc(yearOf(q))}</span>` : ''}</button>`).join('');
     $('lb-n').textContent = `${at + 1} / ${list.length}`;
     if (!lb.open) lb.showModal();
     lb.scrollTop = 0;
@@ -349,6 +353,7 @@
   function initMap() {
     const edit = new URLSearchParams(location.search).has('edit');
     map = L.map('amap', { zoomControl: true, scrollWheelZoom: true, zoomSnap: .25 });
+    map.attributionControl.setPrefix(false);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
@@ -420,7 +425,7 @@
       `<button type="button" class="pc-im" data-f="${p.f}" aria-label="${esc(capOf(p))}. ${esc(t('arh.open'))}"><img src="${full(p)}" alt=""><b${p.y && !p.yl ? '' : ' class="s"'}>${esc(yearOf(p))}</b></button>` +
       `<h2>${esc(placeName(pl))}</h2><button type="button" class="pc-x" aria-label="${esc(t('arh.close'))}">✕</button>` +
       `<p class="pc-cap">${esc(capOf(p))}</p>${pl.approx ? `<p class="pc-note">${esc(t('arh.approx'))}</p>` : ''}` +
-      (all.length > 1 ? `<div class="pc-rail"><div class="pc-strip">${all.map(q => `<button type="button" data-f="${q.f}" aria-pressed="${q === p}" aria-label="${esc(capOf(q))}"${ps.includes(q) ? '' : ' disabled'}><img src="${thumb(q)}" alt="" loading="lazy">${q.y ? `<span>${q.y}</span>` : ''}</button>`).join('')}</div>` +
+      (all.length > 1 ? `<div class="pc-rail"><div class="pc-strip">${all.map(q => `<button type="button" data-f="${q.f}" aria-pressed="${q === p}" aria-label="${esc(capOf(q))}"${ps.includes(q) ? '' : ' disabled'}><img src="${thumb(q)}" alt="" loading="lazy">${q.y ? `<span>${esc(yearOf(q))}</span>` : ''}</button>`).join('')}</div>` +
         `<button type="button" class="pc-arr prev" aria-label="${esc(t('arh.prev'))}" tabindex="-1"></button><button type="button" class="pc-arr next" aria-label="${esc(t('arh.next'))}" tabindex="-1"></button><i class="pc-bar" aria-hidden="true"><b></b></i></div>` : '') +
       (pl.slug ? `<a class="pc-more" href="place?slug=${pl.slug}">${esc(t('hist.see.place'))}</a>` : '');
     thumbRail(pcard.querySelector('.pc-rail'));
@@ -499,7 +504,15 @@
   scrollTo(0, 0);
   buildChips();
   buildStrip();
-  const h = decodeURIComponent(location.hash);
-  if (h.startsWith('#karta')) setView('map', h.split('=')[1]);
-  else if (h.startsWith('#foto=')) openFile(h.slice(6));
+  function followLink() {
+    const h = location.hash;
+    if (h.startsWith('#foto=')) openFile(h.slice(6));
+    else {
+      if (lb.open) lb.close();
+      if (h.startsWith('#karta')) setView('map', h.split('=')[1]);
+      else if (view === 'map') setView('time');
+    }
+  }
+  addEventListener('hashchange', followLink);
+  followLink();
 })();
