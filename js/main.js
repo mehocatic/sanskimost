@@ -251,7 +251,10 @@
     return n;
   };
   // 176 dots, one for each grave
-  document.getElementById('dots').innerHTML = '<i></i>'.repeat(176);
+  const dots = document.getElementById('dots');
+  for (let i = 0; i < 176; i++) {
+    svgEl('circle', { cx: 5 + (i % 16) * 10, cy: 5 + Math.floor(i / 16) * 10, r: 2.7 }, dots);
+  }
 
   // nine thin lines that run into one, drawn to the size of the tile so the strokes are not stretched
   const nineSvg = document.querySelector('.nine-lines');
@@ -262,7 +265,7 @@
     nineSvg.replaceChildren();
     const x1 = w * .84, y1 = h * .6;   // where they meet, on the right so the text on the left stays clear
     for (let i = 0; i < 9; i++) {
-      const x0 = w * (.3 + i * .08);
+      const x0 = w * (.35 + i * .075);
       svgEl('path', { d: `M${x0} 0 C${x0} ${h * .32} ${x1} ${h * .3} ${x1} ${y1}`, pathLength: 1, 'stroke-dasharray': 1 }, nineSvg);
     }
     svgEl('path', { class: 'trunk', d: `M${x1} ${y1} L${x1} ${h}`, pathLength: 1, 'stroke-dasharray': 1 }, nineSvg);
@@ -276,7 +279,7 @@
     // figures count up (a year starts near itself, not at zero)
     document.querySelectorAll('.tile .n').forEach(el => {
       const o = { v: +(el.dataset.from || 0) };
-      el.textContent = o.v;
+
       gsap.to(o, {
         v: +el.dataset.to, duration: 2, ease: 'power2.out', snap: { v: 1 },
         onUpdate: () => { el.textContent = o.v; },
@@ -293,7 +296,7 @@
     });
     gsap.from('.ruler', { scaleY: 0, duration: 1.6, ease: 'power2.out', scrollTrigger: once('.t-56') });
     gsap.fromTo('.nine-lines path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, stagger: .09, ease: 'power2.inOut', scrollTrigger: once('.t-9') });
-    gsap.fromTo('#dots i', { opacity: .15 }, { opacity: 1, duration: .25, stagger: .008, scrollTrigger: once('.t-176') });
+    gsap.fromTo('#dots circle', { opacity: .15 }, { opacity: 1, duration: .25, stagger: .008, scrollTrigger: once('.t-176') });
   }
 
   /* ---------- 4. nine rivers: the Sana runs down with the scroll, tributaries flow in one by one, each name follows its curve ---------- */

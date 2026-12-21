@@ -36,8 +36,8 @@
     <a class="nav-logo" href="./">Sanski Most</a>
     <div class="nav-links" id="nav-links">
       <a class="nav-home" href="./" aria-current="page" data-i18n="nav.home">Početna</a>
-      <a href="explore" data-i18n="nav.explore">Istraži</a>
       <a href="/3d-mapa/" data-i18n="nav.map3d">3D mapa</a>
+      <a href="explore" data-i18n="nav.explore">Istraži</a>
       <a href="historija" data-i18n="nav.history">Historija</a>
       <a href="licnosti" data-i18n="nav.people">Zlatni ljiljani</a>
       <a href="arhiv" data-i18n="nav.archive">Arhiv</a>
@@ -67,7 +67,7 @@
       <div id="fade"></div>
 
       <h1 id="title">SANSKI<br>MOST</h1>
-      <p id="scroll-hint" data-i18n="hero.scroll">Pomjerite prema dolje</p>
+      <div id="scroll-hint"><span data-i18n="hero.scroll">Skrolaj</span><span class="hero-arrow" aria-hidden="true"></span></div>
       <!-- shown over the last frames, at the end of the scroll -->
       <div id="hero-end">
         <p class="hero-end-eyebrow" data-i18n="hero.outro">Sanski Most · Bosna i Hercegovina</p>
@@ -136,7 +136,7 @@
           <li><span class="yr">1944</span><p data-i18n="tl.6">Ovdje se održava Drugo zasjedanje ZAVNOBiH-a, na kojem je donesena Deklaracija o pravima građana Bosne i Hercegovine.</p><figure class="tl-photo"><img src="photos/zavnobih.webp" alt="" loading="lazy" decoding="async" width="1180" height="787" style="object-position:50% 50%"><figcaption data-i18n="tl.f.zav">Zgrada Sokolskog doma u knjizi</figcaption></figure></li>
           <li><span class="yr">1971</span><p data-i18n="tl.15">Prema popisu, općina ima 62.102 stanovnika i deseta je po broju stanovnika od stotinu općina u Bosni i Hercegovini.</p><figure class="tl-photo"><img src="photos/arhiv/trg-1970.webp" alt="" loading="lazy" decoding="async" width="836" height="529" style="object-position:50% 50%"><figcaption data-i18n="hist.ul.2.c">Trg Maršala Tita, početak 1970-ih</figcaption></figure></li>
           <li><span class="yr">1992</span><p data-i18n="tl.7">Nakon što Vojska Republike Srpske preuzme kontrolu nad općinom, nesrpski civili su ubijani i zatvarani u logore; ubijeni stanovnici kasnije su pronalaženi u oko 30 masovnih grobnica. Na mostu u Vrhpolju 31. maja ubijeni su civili iz sela Begići; u junu je srušena Hamzibegova džamija.</p><figure class="tl-photo"><img src="photos/grad/spomenik-civilima.webp" width="1600" height="1068" loading="lazy" decoding="async" alt="" data-fit="contain"><figcaption data-i18n="grad.spomenik-civilima">Spomenik uz spisak nestalih i ubijenih Bošnjaka i Hrvata s područja općine Sanski Most</figcaption></figure></li>
-          <li><span class="yr">1995</span><p data-i18n="tl.8">Armija RBiH ulazi u grad u operaciji Sana 95, 9. i 10. oktobra. Taj dan, 10. oktobar, Sanski Most obilježava kao Dan oslobođenja i Dan općine.</p><figure class="tl-photo"><img src="photos/grad/oslobodiocima.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="" data-fit="contain"><figcaption data-i18n="grad.oslobodiocima">Spomenik s posvetom „Oslobodiocima Sanskog Mosta“</figcaption></figure></li>
+          <li><span class="yr">1995</span><p data-i18n="tl.8">Armija RBiH ulazi u grad u operaciji Sana 95, 9. i 10. oktobra. Taj dan, 10. oktobar, Sanski Most obilježava kao Dan oslobođenja i Dan općine.</p><p><a href="arhiv#foto=bosnjak-1995-10-24" data-i18n="hist.src.bosnjak">„Bošnjak“, 24. oktobra 1995.</a></p><figure class="tl-photo"><img src="photos/grad/oslobodiocima.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="" data-fit="contain"><figcaption data-i18n="grad.oslobodiocima">Spomenik s posvetom „Oslobodiocima Sanskog Mosta“</figcaption></figure></li>
           <li><span class="yr">2000</span><p data-i18n="tl.9">Hamzibegova džamija ponovo je otvorena nakon obnove.</p><figure class="tl-photo"><img src="photos/hamzibegova5.webp" alt="" loading="lazy" decoding="async" width="1024" height="1472" style="object-position:50% 30%"><figcaption data-i18n="tl.f.hamz">Hamzibegova džamija danas</figcaption></figure></li>
           <li><span class="yr">2014</span><p data-i18n="tl.16">Sana ponovo plavi grad; kroz ulice se prolazi čamcem.</p><figure class="tl-photo"><img src="photos/arhiv/poplava-2014-a.webp" alt="" loading="lazy" decoding="async" width="800" height="600" style="object-position:50% 55%"><figcaption data-i18n="hist.6.g12">Čamcem kroz grad, 2014.</figcaption></figure></li>
           <li><span class="yr">2024</span><p data-i18n="tl.17">U septembru se na Muležu otvara via ferrata, na stijeni visokoj 90 m.</p><figure class="tl-photo"><img src="photos/mulez4.webp" alt="" loading="lazy" decoding="async" width="1200" height="1600" style="object-position:50% 45%"><figcaption data-i18n="tl.f.mulez">Mulež</figcaption></figure></li>
@@ -149,13 +149,15 @@
     <!-- every figure here is also in the texts above or on the place pages; the drawings only illustrate them (main.js) -->
     <section id="numbers" class="on-paper" aria-labelledby="numbers-title">
       <header>
-        <p class="eyebrow">Sanski Most</p>
         <h2 class="h3" id="numbers-title" data-i18n="numbers.title">U brojkama</h2>
       </header>
-      <ul class="bento">
+      <ul class="numbers-story">
         <li class="tile t-photo t-56">
           <img src="photos/bliha2-1200.webp" alt="" loading="lazy" width="1200" height="800">
-          <span class="ruler" aria-hidden="true"><b>56</b><b>28</b><b>0</b></span>
+          <svg class="ruler" viewBox="0 0 32 100" aria-hidden="true">
+            <path d="M31 2V98 M31 2h-10 M31 26h-5 M31 50h-10 M31 74h-5 M31 98h-10"/>
+            <text x="17" y="6">56</text><text x="17" y="52">28</text><text x="17" y="98">0</text>
+          </svg>
           <p class="num"><span class="n" data-to="56">56</span><span class="u"> m</span></p>
           <p class="cap" data-i18n="num.3">Visina vodopada Blihe.</p>
         </li>
@@ -186,7 +188,7 @@
           <p class="num"><span class="n" data-to="176">176</span></p>
           <p class="cap" data-i18n="num.6">Graves in an Iron Age necropolis from the 6th to 3rd century BC.</p>
           <!-- one dot per grave, filled by main.js -->
-          <div class="dots" id="dots" aria-hidden="true"></div>
+          <svg class="dots" id="dots" viewBox="0 0 160 110" aria-hidden="true"></svg>
         </li>
       </ul>
     </section>

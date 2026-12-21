@@ -56,21 +56,14 @@ body.home-page { background: var(--paper); }
 }
 
 #scroll-hint {
-  position: absolute;
-  left: 0; right: 0;
-  text-align: center;
-  font-family: "EB Garamond", Georgia, serif;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  pointer-events: none;
+  position: absolute; bottom: 5svh; left: 50%; transform: translateX(-50%);
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .5rem; min-height: 44px; padding: 0 1rem;
+  color: var(--paper); font-size: .72rem; letter-spacing: .16em;
+  text-transform: uppercase; text-decoration: none;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.85));
 }
-
-#scroll-hint { bottom: 6svh; font-size: .85rem; opacity: .8; }
-#scroll-hint::after {
-  content: ""; display: block; width: 1px; height: 42px; margin: 12px auto 0;
-  background: var(--paper); transform-origin: top; animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse { 0%,100% { transform: scaleY(.3); opacity: .4; } 50% { transform: scaleY(1); opacity: 1; } }
+.hero-arrow { width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); }
 
 /* closing lines of the hero, bottom left, over the last frames */
 #hero-end { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(48px, 9svh, 96px); opacity: 0; pointer-events: none; }
@@ -92,7 +85,6 @@ body.home-page { background: var(--paper); }
 }
 #loader.done { opacity: 0; pointer-events: none; }
 
-@media (prefers-reduced-motion: reduce) { #scroll-hint::after { animation: none; } }
 
 /* Rising water between differently coloured sections: a wave of the next colour that climbs on scroll */
 .rise { position: relative; z-index: 3; height: var(--rise-h); margin-top: calc(-1 * var(--rise-h)); pointer-events: none; }
@@ -231,6 +223,7 @@ body.home-page { background: var(--paper); }
 .yr.s { font-size: clamp(1.6rem, 2.3vw, 2.2rem); }
 .timeline p { color: var(--fg-soft); max-width: 46ch; margin-top: .6rem; }
 /* photos of the entries: under the entry on phones; on wide screens the one of the entry that is reached sits in the frame beside the list */
+.timeline p a { text-decoration: underline; text-underline-offset: .2em; }
 .tl-photo { margin-top: 1rem; max-width: 560px; }
 .tl-photo img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; display: block; border-radius: 14px; background: var(--mist); filter: saturate(.84) contrast(1.03); }
 .tl-photo figcaption, .h-frame figcaption { margin-top: .55rem; font-size: .78rem; line-height: 1.4; color: var(--fg-muted); }
@@ -260,10 +253,9 @@ body.home-page { background: var(--paper); }
 @media (prefers-reduced-motion: reduce) { .h-frame-im img, .h-frame, .h-frame-im, .h-now { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .timeline li, .timeline li::before { transition: none; } }
 
-/* Numbers: a grid of tiles, each figure with a small drawing or a photo of what it counts */
+/* A single photograph beside the town's statistics. */
 #numbers { padding: clamp(40px, 8svh, 100px) var(--gutter) clamp(70px, 12svh, 150px); }
 #numbers header { margin-bottom: clamp(28px, 5svh, 56px); }
-.bento { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(168px, auto); gap: clamp(10px, 1.2vw, 18px); }
 .tile { position: relative; min-width: 0; overflow: hidden; border-radius: 18px; padding: clamp(16px, 1.6vw, 26px); display: flex; flex-direction: column; justify-content: flex-end; }
 .tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.84) contrast(1.03); }
 .t-photo { background: var(--deep); color: var(--paper); }
@@ -272,8 +264,6 @@ body.home-page { background: var(--paper); }
 /* the darker water tone: white text on it passes AA, on --river it would not */
 .t-water { background: var(--sand-dark); color: #fff; }
 .t-plain { background: #fff; border: 1px solid var(--rule); }
-.t-56 { grid-row: span 2; }
-.t-1374 { grid-column: span 2; }
 .num { font-family: var(--serif); font-weight: 500; font-size: clamp(3.4rem, 6.2vw, 6rem); line-height: 1; font-variant-numeric: lining-nums; }
 .num .u { font-size: .36em; }
 .t-plain .num .u { color: var(--acc); }
@@ -282,9 +272,9 @@ body.home-page { background: var(--paper); }
 .t-photo .cap { color: rgba(246, 244, 238, .9); }
 
 /* 56 m: a measure beside the waterfall */
-.ruler { position: absolute; z-index: 1; right: 14px; top: 16px; bottom: 16px; width: 30px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; border-right: 1.5px solid rgba(246, 244, 238, .85); font-size: .6rem; line-height: 1; transform-origin: bottom; }
-.ruler b { position: relative; padding-right: 11px; font-weight: 400; }
-.ruler b::after { content: ""; position: absolute; right: 0; top: 50%; width: 7px; height: 1px; background: currentColor; }
+.ruler { position: absolute; right: 14px; top: 16px; height: 72%; width: auto; z-index: 1; transform-origin: bottom; }
+.ruler path { fill: none; stroke: currentColor; stroke-width: .6; }
+.ruler text { fill: currentColor; font: 5px var(--sans); text-anchor: end; }
 /* 9: nine thin lines run into one (drawn by main.js to the size of the tile) */
 .nine-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
 .nine-lines path { fill: none; stroke: rgba(255, 255, 255, .6); stroke-width: 1.2; }
@@ -300,19 +290,19 @@ body.home-page { background: var(--paper); }
 .t-photo .trk i, .t-photo .trk b { background: var(--paper); }
 .t-photo .trk b { box-shadow: 0 0 0 5px rgba(246, 244, 238, .2); }
 .t-photo .trk-ends { color: rgba(246, 244, 238, .85); }
-/* 176: one dot for each grave */
-.dots { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; margin-top: .9rem; max-width: 260px; }
-.dots i { width: 100%; max-width: 7px; aspect-ratio: 1; border-radius: 50%; background: var(--river); }
-
-@media (min-width: 900px) {
-  .bento { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(250px, auto); }
-  .t-56 { grid-column: 1; grid-row: 1 / span 2; }
-  .t-9 { grid-column: 2; grid-row: 1; }
-  .t-142 { grid-column: 3 / span 2; grid-row: 1; }
-  .t-4 { grid-column: 5; grid-row: 1 / span 2; }
-  .t-1374 { grid-column: 2 / span 2; grid-row: 2; }
-  .t-176 { grid-column: 4; grid-row: 2; }
-  .tile { border-radius: 20px; }
+.numbers-story { list-style: none; display: flex; flex-wrap: wrap; gap: 2px; overflow: hidden; border-radius: 18px; }
+.numbers-story .tile { flex: 1 1 100%; min-height: 230px; border-radius: 0; padding: clamp(22px, 4vw, 54px); }
+.numbers-story .t-photo { min-height: clamp(260px, 32vw, 390px); }
+.numbers-story .t-56 img { object-position: center 43%; }
+.numbers-story .t-4 img { object-position: center 36%; }
+.numbers-story .t-plain { border: none; background: #ebe9df; }
+.numbers-story .t-9 .cap { max-width: 21ch; }
+.numbers-story .t-176 { position: relative; }
+.dots { position: relative; width: min(100%, 175px); height: auto; margin-top: 1.15rem; color: var(--sand-dark); }
+.dots circle { fill: currentColor; }
+@media (min-width: 760px) {
+  .numbers-story .tile { flex-basis: calc(39% - 2px); }
+  .numbers-story :is(.t-56,.t-1374,.t-4) { flex-basis: 61%; }
 }
 
 /* 4. Nine rivers: the drawing is built by main.js to the size of .river-map */
@@ -393,7 +383,7 @@ html.lenis, html.lenis body { height: auto; }
 /* The lines near its bottom are lifted by the difference, so the bar does not cover them while it is shown. */
 @supports (height: 100lvh) {
   #stage { height: 100lvh; }
-  #scroll-hint { bottom: calc(100lvh - 100svh + 6svh); }
+  #scroll-hint { bottom: calc(100lvh - 100svh + 5svh + 2rem); }
   #hero-caption { bottom: calc(100lvh - 100svh + 5svh); }
   #hero-end { bottom: calc(100lvh - 100svh + clamp(48px, 9svh, 96px)); }
 }

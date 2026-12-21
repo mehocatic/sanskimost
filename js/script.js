@@ -69,7 +69,7 @@ function tick() {
   const t = clamp01(current / 0.25);
   title.style.opacity = 1 - t;
   title.style.transform = `translateY(${-t * 40}px) scale(${1 + t * 0.04})`;
-  hint.style.opacity = 0.8 * (1 - clamp01(current / 0.06));
+  hint.style.opacity = 1 - clamp01(current / 0.06);
 
   // Second half of the scroll: the lower part of the frame darkens and the closing lines are written in, letter by letter,
   // first the large line, then the small one. The letters follow the scroll (back up, they go again), and once written
