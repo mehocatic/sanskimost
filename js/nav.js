@@ -44,5 +44,5 @@
   nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => setOpen(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); toggle.focus(); } });
   // back on a wide screen the list is the row of links again
-  matchMedia('(min-width: 769px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  matchMedia('(width > 1100px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
 })();
