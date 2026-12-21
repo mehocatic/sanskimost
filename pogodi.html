@@ -22,6 +22,7 @@
   <script src="js/vt.js"></script>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/arhiv.css">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/pogodi.css">
 </head>
 <body id="top" class="on-deep arhiv-page pogodi-page">
@@ -30,8 +31,8 @@
     <a class="nav-logo" href="./">Sanski Most</a>
     <div class="nav-links" id="nav-links">
       <a class="nav-home" href="./" data-i18n="nav.home">Početna</a>
-      <a href="explore" data-i18n="nav.explore">Istraži</a>
       <a href="/3d-mapa/" data-i18n="nav.map3d">3D mapa</a>
+      <a href="explore" data-i18n="nav.explore">Istraži</a>
       <a href="historija" data-i18n="nav.history">Historija</a>
       <a href="licnosti" data-i18n="nav.people">Zlatni ljiljani</a>
       <a href="arhiv" data-i18n="nav.archive">Arhiv</a>
@@ -116,6 +117,9 @@
         <p class="kv-score"><span data-i18n="kv.score">Bodovi</span> <b id="kv-total">0</b></p>
       </div>
       <div class="kv-photo">
+      <div class="map-quiz-frame" id="map-quiz-frame" hidden>
+        <div id="map-quiz-map" role="region" aria-describedby="map-quiz-instructions" data-i18n-attr="aria-label:kv.map.label"></div>
+      </div>
         <figure class="print" id="kv-print"><img id="kv-img" alt=""></figure>
         <div class="kv-card" id="kv-card" hidden><p class="kv-card-n" id="kv-card-n"></p><p class="kv-card-q" id="kv-card-q"></p></div>
       </div>
@@ -139,6 +143,12 @@
           <button type="button" id="kv-minus" aria-label="Godinu ranije" data-i18n-attr="aria-label:kv.minus">−</button>
           <button type="button" class="btn big" id="kv-ok" data-i18n="kv.ok">Potvrdi</button>
           <button type="button" id="kv-plus" aria-label="Godinu kasnije" data-i18n-attr="aria-label:kv.plus">+</button>
+        </div>
+        <div id="map-quiz-controls" class="map-quiz-controls" hidden>
+          <p id="map-quiz-instructions" data-i18n="kv.map.instructions">Označi mjesto na karti ili pomjeri kartu strelicama i označi centar.</p>
+          <button type="button" class="btn ghost" id="map-quiz-center" data-i18n="kv.map.center">Označi centar</button>
+          <button type="button" class="btn" id="map-quiz-confirm" data-i18n="kv.ok" disabled>Potvrdi</button>
+          <p id="map-quiz-feedback" role="status"></p>
         </div>
         <div class="kv-ans" id="kv-ans" hidden>
           <p class="kv-verdict" id="kv-verdict"></p>
@@ -216,6 +226,10 @@
   <script defer src="js/i18n.js"></script>
   <script defer src="js/data/quiz-config.js"></script>
   <script defer src="js/quiz-ranked.js"></script>
+  <script defer src="vendor/leaflet/leaflet.js"></script>
+  <script defer src="js/data/places.js"></script>
+  <script defer src="js/data/rivers.js"></script>
+  <script defer src="js/pogodi-karta.js"></script>
   <script defer src="js/pogodi.js"></script>
   <script defer src="js/nav.js"></script>
 </body>

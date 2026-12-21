@@ -101,9 +101,18 @@
     const a = one(pool), b = one(pool.filter(q => q.c !== a.c));
     return [{ kind: 'photo', p: photo }, { kind: 'choice', q: a }, { kind: 'choice', q: b }];
   }
+  function withMap(questions) {
+    const mapCount = questions.length >= 20 ? 2 : 1;
+    const locations = shuffle(window.QuizMap.locations).slice(0, mapCount);
+    locations.forEach((place, i) => {
+      const slot = Math.floor((i + 1) * questions.length / (locations.length + 1));
+      questions[slot] = { kind: 'map', place };
+    });
+    return questions;
+  }
   function pick() {
     if (mode === 'daily') return pickDaily();
-    if (mode === 'quiz') return pickQuestions(len);
+    if (mode === 'quiz') return withMap(pickQuestions(len));
     // three mistakes: answers to pick only; a ruler guess is rarely spot on, so it would cost lives unfairly
     if (mode === 'surv') {
       const choice = Q.filter(q => q.t === 'choice');
@@ -111,7 +120,7 @@
       if (choice.filter(q => !s.has(q.id)).length < 20) { try { localStorage.removeItem(SEEN); } catch (e) { /* nothing to clear */ } }
       return chooseQ(choice, Math.min(choice.length, 80), {}).map(q => ({ kind: q.t, q }));
     }
-    const ph = shuffle(pickPhotos()), qs = pickQuestions(ROUNDS - PHOTOS), out = ph.slice();
+    const ph = shuffle(pickPhotos()), qs = withMap(pickQuestions(ROUNDS - PHOTOS)), out = ph.slice();
     // questions are dealt in between the photographs, never in a block
     [1, 3, 6, 8].slice(0, qs.length).forEach((slot, i) => out.splice(Math.min(slot + Math.floor(Math.random() * 2), out.length), 0, qs[i]));
     return out;
@@ -199,10 +208,11 @@
     const r = cur();
     revealed = false;
     ruler.classList.remove('shown');
-    const photo = r.kind === 'photo', pick = r.kind === 'choice';
+    const photo = r.kind === 'photo', pick = r.kind === 'choice', map = r.kind === 'map';
     const print = $('kv-print');
     $('kv-print').hidden = !photo;
-    $('kv-card').hidden = photo;
+    $('kv-card').hidden = photo || map;
+    window.QuizMap.show(map ? r.place : null);
     $('kv-card').style.animation = 'none'; void $('kv-card').offsetWidth; $('kv-card').style.animation = '';
     print.style.animation = 'none'; void print.offsetWidth; print.style.animation = '';
     print.style.setProperty('--r', `${[-1.4, 1.2, -.8, 1.6][at % 4]}deg`);
@@ -212,13 +222,13 @@
       img.alt = t('kv.alt');
     }
     // the ruler is for years only; a multiple choice shows its answers instead
-    [yearEl, ruler, $('kv-step')].forEach(el => { el.hidden = pick; });
+    [yearEl, ruler, $('kv-step')].forEach(el => { el.hidden = pick || map; });
     $('kv-opts').hidden = !pick;
     opts.forEach(b => { b.disabled = false; b.className = ''; });
     $('kv-q').hidden = false;
     $('kv-ans').hidden = true;
     UNIT = r.kind === 'num' ? r.q.u : '';
-    if (!pick) {
+    if (!pick && !map) {
       scale(photo ? PHOTO_SCALE.from : r.q.f, photo ? (r.to || PHOTO_SCALE.to) : r.q.to);
       range.disabled = false;
       yearEl.classList.remove('done');
@@ -235,7 +245,10 @@
     const r = cur();
     $('kv-n').textContent = mode === 'surv' ? t('kv.nsurv', { n: at + 1, lives }) : t(r.kind === 'photo' ? 'kv.n' : 'kv.nq', { n: at + 1, total: set.length });
     $('kv-q').textContent = t(r.kind === 'photo' ? 'kv.q' : r.kind === 'year' ? 'kv.q.when' : r.kind === 'num' ? 'kv.q.num' : 'kv.q.pick');
-    if (r.kind !== 'photo') {
+    if (r.kind === 'map') {
+      $('kv-q').textContent = t('kv.map.question', { name: I18n.place(r.place, 'name') });
+      window.QuizMap.translate();
+    } else if (r.kind !== 'photo') {
       $('kv-card-q').textContent = T(r.q.q);
       $('kv-card-n').textContent = t('kv.qcard', { n: at + 1 });
     }
@@ -281,6 +294,10 @@
       const right = choice === r.q.ok;
       entry = { r, guess: choice, d: right ? 0 : 1, e: right ? 0 : 99, pts: right ? 100 : 0 };
       opts.forEach((b, i) => { b.disabled = true; b.classList.toggle('ok', i + 1 === r.q.ok); b.classList.toggle('no', i + 1 === choice && !right); });
+    } else if (r.kind === 'map') {
+      const distance = window.QuizMap.reveal();
+      const pts = Math.round(100 * Math.max(0, 1 - distance / 750));
+      entry = { r, d: distance, e: (100 - pts) / 4, pts };
     } else {
       const truth = r.kind === 'photo' ? r.p.y : r.q.y, guess = +range.value, d = Math.abs(guess - truth), zero = Math.round((Y1 - Y0) * .22);
       entry = { r, guess, d, e: d * 25 / zero, pts: Math.max(0, Math.round(100 * (1 - d / zero))), truth };
@@ -297,7 +314,7 @@
       $('kv-q').hidden = true;
     }
     if (serverPoints !== undefined) entry.pts = serverPoints;
-    if (r.kind !== 'photo' && mode !== 'daily') markSeen(r.q.id);
+    if (r.q && mode !== 'daily') markSeen(r.q.id);
     total += entry.pts;
     log.push(entry);
     count($('kv-total'), total - entry.pts, total);
@@ -316,12 +333,15 @@
     if (r.kind === 'choice') {
       $('kv-verdict').textContent = t(x.pts ? 'kv.v.right' : 'kv.v.wrong');
       $('kv-pts').textContent = (x.pts ? '' : t('kv.yourpick', { pick: T(r.q.o[x.guess - 1]) }) + ' · ') + t('kv.pts', { n: x.pts });
+    } else if (r.kind === 'map') {
+      $('kv-verdict').textContent = t(x.pts === 100 ? 'kv.v.right' : x.pts === 0 ? 'kv.v.far' : 'kv.v.near');
+      $('kv-pts').textContent = window.QuizMap.distanceText(x.d) + ' · ' + t('kv.pts', { n: x.pts });
     } else {
       $('kv-verdict').textContent = verdict(x.e, x.d);
       $('kv-pts').textContent = (x.d ? t('kv.off', { years: r.kind === 'num' ? `${nf(x.d)} ${r.q.u}` : years(x.d), guess: fmt(x.guess) }) + ' · ' : '') + t('kv.pts', { n: x.pts });
     }
-    $('kv-cap').textContent = photo ? t(r.p.cap) : T(r.q.a);
-    source(photo ? null : r.q.source || S[r.q.s]);
+    $('kv-cap').textContent = photo ? t(r.p.cap) : r.q ? T(r.q.a) : '';
+    source(r.q ? r.q.source || S[r.q.s] : null);
     $('kv-open').hidden = !photo;
     if (photo) $('kv-open').href = `arhiv#foto=${r.p.f}`;
     $('kv-next').textContent = t(last() ? 'kv.finish' : 'kv.next');
@@ -344,6 +364,7 @@
       if (k < 1) requestAnimationFrame(step); else if (done) done();
     })(t0);
   }
+  $('map-quiz-confirm').addEventListener('click', () => reveal());
   $('kv-ok').addEventListener('click', () => reveal());
   opts.forEach((b, i) => b.addEventListener('click', () => reveal(i + 1)));
   const last = () => at === set.length - 1 || (mode === 'surv' && lives <= 0);
@@ -354,7 +375,7 @@
   function end() {
     if (mode === 'daily') return endDaily();
     $('kv-shot').parentElement.hidden = false; $('kv-dl').hidden = false; $('kv-again').hidden = false;
-    const yrs = log.filter(x => x.r.kind !== 'choice');
+    const yrs = log.filter(x => ['photo', 'year', 'num'].includes(x.r.kind));
     const avg = yrs.length ? Math.round(yrs.reduce((s, x) => s + x.e, 0) / yrs.length) : 0;
     let b = best();
     if (total > b) { try { localStorage.setItem(KEY(), total); } catch (e) { /* not kept */ } b = total; }
@@ -374,6 +395,7 @@
       const r = x.r;
       if (r.kind === 'photo') return `<li class="${grade(x.e)}"><a href="arhiv#foto=${r.p.f}"><img src="photos/arhiv/t/${r.p.f}.webp" alt="${esc(t(r.p.cap))}" loading="lazy">` +
         `<p><b>${r.p.y}</b>${t('kv.you', { guess: x.guess })} · <i>${x.d ? (x.guess > r.p.y ? '+' : '−') + x.d : '✓'}</i></p></a></li>`;
+      if (r.kind === 'map') return `<li class="${grade(x.e)} qi"><div class="kv-qcard"><small>${esc(I18n.place(r.place, 'name'))}</small></div><p><b>${window.QuizMap.distanceText(x.d)}</b>${t('kv.pts', { n: x.pts })}</p></li>`;
       const ans = r.kind === 'choice' ? T(r.q.o[r.q.ok - 1]) : fmtq(r.q.y, r.q);
       const you = r.kind !== 'choice' ? t('kv.you', { guess: fmtq(x.guess, r.q) }) + ' · <i>' + (x.d ? (x.guess > r.q.y ? '+' : '−') + nf(x.d) : '✓') + '</i>' : '<i>' + (x.pts ? '✓' : '×') + '</i>';
       return `<li class="${r.kind === 'choice' ? (x.pts ? 'g' : 'b') : grade(x.e)} qi"><div class="kv-qcard"><span aria-hidden="true">?</span><small>${T(r.q.q)}</small></div><p><b>${ans}</b>${you}</p></li>`;
