@@ -78,7 +78,7 @@ body.kt-nocna #kt-karta{background:#0f1830}
 .kt-ploca.kt-sazeta header svg { transform: none; }
 #kt-sadrzaj { display: flex; flex-direction: column; min-height: 0; }
 .kt-sazeta #kt-sadrzaj { display: none; }
-.kt-teme { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 5px; }
+.kt-teme { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 5px; }
 .kt-teme button {
   min-height: 42px; padding: 5px 2px; border: 1px solid var(--list-border); border-radius: 5px 5px 0 0;
   background: var(--list-tab); font: 600 1.25rem/1.05 Caveat, var(--serif); cursor: pointer;

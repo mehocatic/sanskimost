@@ -41,6 +41,9 @@ const M: Record<string, Cilj> = {
   vrhpoljeMost: { n: 'Spomenik na mostu u Vrhpolju', id: 'vrhpolje-most', kartica: 'Spomenik na mostu u Vrhpolju' },
   spomenikKamengrad: { n: 'Spomenik osmanskim šehidima', id: 'kamengrad', p: [-7699, 1826, 90], kartica: 'Spomenik osmanskim šehidima u Kamengradu' },
   mezarje: { n: 'Šehidsko mezarje Vrhpolje', id: 'vrhpolje-mezarje', kartica: 'Šehidsko mezarje Vrhpolje' },
+  podgrmec: { n: 'Stadion Podgrmeč', kartica: 'stadion', p: [350, -440, 1], m: 0.45 },
+  radnicki: { n: 'Stadion Radničkog u Zdeni', kartica: 'stadion-radnicki-zdena', p: [-2480, -399, 10.7], m: 0.4 },
+  rudar: { n: 'Stadion General Mehmed Alagić', kartica: 'stadion-rudara', p: [-5650, 2008, 35.6], m: 0.4 },
 };
 
 const GLAVNA = ['centar', 'most', 'hamzibegova', 'stanica', 'korzo', 'venecija', 'susnjar', 'kamengrad',
@@ -49,6 +52,7 @@ const TEME: [string, string[]][] = [
   ['Priroda', ['blihe', 'sanica', 'oko', 'dabarska', 'hrustovacka', 'kerkezova', 'dvogrla', 'celic', 'japra', 'kljevac', 'mulez', 'korcanica']],
   ['Baština', ['kamengrad', 'rimski', 'hamzibegova', 'pravoslavna', 'katolicka', 'sasina', 'musala', 'stanica']],
   ['Sjećanje', ['susnjar', 'spomenikKamengrad', 'zvecarka', 'glavica', 'hrustovo', 'vrhpolje', 'vrhpoljeMost', 'mezarje']],
+  ['Sport', ['podgrmec', 'radnicki', 'rudar']],
 ];
 
 // imaOpcine: bez pločica općine nude se samo mjesta u gradu

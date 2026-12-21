@@ -367,7 +367,13 @@ async function pokreni() {
     if (c.id && !op) { location.search = `?mjesto=${c.id}`; return; }   // izvan grada: na kartu općine
     const [x, y, z] = c.p ?? [0, 0, 0], mpp = c.m ?? 0.35;
     // izvan grada, a gleda se samo grad: na kartu općine
-    if (c.p && !op && !(x > -2500 && x < 2300 && y > -2000 && y < 2200)) { location.search = `?x=${x}&y=${y}&z=${z}&m=${mpp}`; return; }
+    if (c.p && !op && !(x > -2500 && x < 2300 && y > -2000 && y < 2200)) {
+      const cilj = new URLSearchParams({ x: String(x), y: String(y), z: String(z), m: String(mpp) });
+      if (c.kartica) cilj.set('kartica', c.kartica);
+      if (c.ugao !== undefined) cilj.set('a', String(c.ugao));
+      location.search = cilj.toString();
+      return;
+    }
     const objekat = odabir.po(c.kartica ?? c.n) ?? (c.id ? odabir.po(c.id) : null);
     odabir.otvori(objekat ?? {
       id: c.id ?? c.n, naziv: c.n, vrsta: c.vrsta ?? 'Mjesto na mapi',
@@ -393,9 +399,10 @@ async function pokreni() {
   requestAnimationFrame(pratiPin);
   postaviPopis(imaOpcine?.mjesta.map((m) => m.id) ?? [], izaberi);
   // došlo se s ploče iz prikaza grada: i to mjesto dobije oznaku
-  if (mjestoIzAdrese?.id === 'mulez' && !upit.has('x')) {
-    const objekat = odabir.po(mjestoIzAdrese.id);
-    if (objekat) odabir.otvori(objekat);
+  const karticaIzAdrese = upit.has('x') ? upit.get('kartica') : mjestoIzAdrese?.id === 'mulez' ? 'mulez' : null;
+  const objekatIzAdrese = karticaIzAdrese && odabir.po(karticaIzAdrese);
+  if (objekatIzAdrese) {
+    odabir.otvori(objekatIzAdrese);
   } else if (mjestoIzAdrese) {
     trazeno = { n: mjestoIzAdrese.naziv, id: mjestoIzAdrese.id };
     pin.querySelector('span')!.textContent = mjestoIzAdrese.naziv;
