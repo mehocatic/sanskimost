@@ -440,7 +440,7 @@ I18N.bs = {
   'arh.c.gimnazija-drveni-most': 'Zgrada stare gimnazije i drveni most preko Sane',
   'arh.c.docek-hadzije-1968': 'Doček hadžije Muharema Zukića, 1968.',
   'arh.c.trg-zastave': 'Okupljeni građani na trgu, u Ključkoj ulici, sa zastavama na zgradi',
-  'arh.c.poplava-2014-kolibica': 'Drvena kolibica u vodi do krova',
+  'arh.c.poplava-2014-kolibica': 'Ušće Zdene u Sanu tokom poplave 2014. godine',
   'arh.c.poplava-2014-most-a': 'Visoka voda uz pješački most',
   'arh.c.poplava-2014-most-b': 'Pješački most i zgrade uz rijeku za vrijeme poplave',
   'arh.c.poplava-2014-ulica': 'Poplavljena ulica',

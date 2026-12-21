@@ -438,7 +438,7 @@ I18N.en = {
   'arh.c.gimnazija-drveni-most': 'The old grammar school and the wooden bridge over the Sana',
   'arh.c.docek-hadzije-1968': 'A welcome for the hajji Muharem Zukić, 1968',
   'arh.c.trg-zastave': 'Townspeople gathered on the square, in Ključka Street, with flags on the building',
-  'arh.c.poplava-2014-kolibica': 'A wooden hut in water up to its roof',
+  'arh.c.poplava-2014-kolibica': 'Where the Zdena flows into the Sana during the 2014 flood',
   'arh.c.poplava-2014-most-a': 'High water by the footbridge',
   'arh.c.poplava-2014-most-b': 'The footbridge and the buildings by the river during the flood',
   'arh.c.poplava-2014-ulica': 'A flooded street',
