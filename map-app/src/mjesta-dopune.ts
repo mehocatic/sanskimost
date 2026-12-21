@@ -1,17 +1,21 @@
 import type { Objekat } from './odabir';
 
-export const centarMostaMulez: [number, number, number] = [11505.7, -13793.2, 760];
+export const pogledMuleza = {
+  ugao: 315,
+  centar: [11546.9, -13827.6, 718.7] as [number, number, number],
+};
 
-// Obris područja visećeg mosta u koordinatama modela; prati zaokruženi dio referentnog kadra.
+// Tačke na stijeni i oko mosta iz modela Divičkih stijena.
 const obrisMostaMulez: Objekat['dijelovi'] = [{
   p: [
-    [11483.3, -13753.5], [11500.2, -13747.5], [11514.9, -13756.5],
-    [11524.4, -13781.5], [11533.1, -13806.7], [11535.2, -13823.3],
-    [11522.9, -13839.5], [11510, -13846.7], [11498.7, -13846.4],
-    [11484.1, -13833.5], [11479.3, -13814.3], [11480.7, -13782.5],
+    [11514.5, -13743.6, 755.7], [11553.9, -13795, 719.2], [11546, -13803, 738.2],
+    [11541.3, -13809.6, 754], [11555.2, -13834.1, 744.7], [11554.5, -13849, 738.8],
+    [11549.8, -13861.6, 731.6], [11540.8, -13869.9, 723.1], [11536.1, -13868.4, 711.9],
+    [11540.7, -13865.9, 700.9], [11541.8, -13848.6, 697.2], [11545.1, -13826.5, 697.5],
+    [11541.2, -13799.6, 703.9], [11547.3, -13792.2, 700.2], [11518, -13749.9, 743.3],
   ],
-  z: 759.5,
-  v: 760,
+  z: 725,
+  v: 725,
 }];
 
 // Tlocrt prizemne trgovine iz Blender scene dvorana_bingo.py, do spoja sa zgradom iza.

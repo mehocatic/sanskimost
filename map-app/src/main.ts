@@ -4,7 +4,7 @@ import './mapa.css';
 import { crtajSvjetla, pripremiPut, type Svjetla } from './svjetla';
 import { citajSlojeve, citajVarijante, dodajSlojeve, dozvoljeniUgao, rezolucijaNaTacki, samoUglovi, STARI_REDOSLIJED, uVarijanti, ZADANI_UGAO, type Mjesto } from './slojevi';
 import { IKONE, postaviIkone } from './ikone';
-import { bingoKodDvorane, centarMostaMulez, dopuniMjesto } from './mjesta-dopune';
+import { bingoKodDvorane, pogledMuleza, dopuniMjesto } from './mjesta-dopune';
 import { stambeneZgrade } from './stambene-zgrade';
 import { postaviPopis, type Cilj } from './popis';
 import { sDruge, uz } from './izvor';
@@ -55,11 +55,14 @@ async function pokreni() {
   const sloj = (n: number) => op!.pogledi.find((q) => q.azimut === karta.pogledi[n].azimut)!;
   // adresa može zadati ugao (a), tačku (x, y, z) s razmjerom (m) ili mjesto općine (mjesto)
   const upit = new URLSearchParams(location.search);
+  const mjestoIzAdrese = op?.mjesta.find((m) => m.id === upit.get('mjesto') && m.id !== 'grad');
   if (izHistorije) {
     if (!op?.mjesta.some((m) => m.id === upit.get('mjesto'))) throw new Error('nema prikaza traženog mjesta');
   }
-  const pocetniUgao = dozvoljeniUgao(upit.has('a') ? Number(upit.get('a')) : undefined)
-    ?? (OKVIR === 'grad' && !upit.has('x') && !upit.has('mjesto') ? 315 : ZADANI_UGAO);
+  const pocetniUgao = mjestoIzAdrese?.id === 'mulez' && !upit.has('x')
+    ? pogledMuleza.ugao
+    : dozvoljeniUgao(upit.has('a') ? Number(upit.get('a')) : undefined)
+      ?? (OKVIR === 'grad' && !upit.has('x') && !upit.has('mjesto') ? 315 : ZADANI_UGAO);
   let i = Math.max(0, karta.pogledi.findIndex((q) => q.azimut === pocetniUgao)), ucitava = true;
   let prvi = true;
   // dan / noć i snijeg: iste kamere, druge pločice; nudi se samo ono što je renderovano i izbor se pamti
@@ -166,13 +169,12 @@ async function pokreni() {
   });
   // centar grada, ili tačka zadana adresom
   function pocetniPogled() {
-    const p = karta.pogledi[i], id = upit.get('mjesto');
+    const p = karta.pogledi[i];
     if (upit.has('x')) {
       const [px, py] = naSliku(p, [Number(upit.get('x')), Number(upit.get('y')), Number(upit.get('z'))]);
       namjesti(px, py, Number(upit.get('m')) || 1, true);
     } else if (op) {
-      const m = op.mjesta.find((x) => x.id === id);
-      if (m && m.id !== 'grad') { doMjesta(m, izHistorije); return; }
+      if (mjestoIzAdrese) { doMjesta(mjestoIzAdrese, izHistorije || mjestoIzAdrese.id === 'mulez'); return; }
       centrirajGrad(true);
     } else if (OKVIR === 'grad') centrirajGrad(true);
   }
@@ -196,10 +198,13 @@ async function pokreni() {
   // mjesto općine, po potrebi u njegovom uglu
   function doMjesta(m: Mjesto, odmah = false) {
     if (!op) return;
-    const trazen = uglaMjesta(m.ugao), novi = trazen === undefined ? i : Math.max(0, karta.pogledi.findIndex((q) => q.azimut === trazen));
     const jeMulez = m.id === 'mulez';
-    const [px, py] = jeMulez ? naSliku(karta.pogledi[novi], centarMostaMulez) : sloj(novi).oznake[m.id];
-    const mpp = jeMulez ? Math.max(0.25, 180 / viewer.viewport.getContainerSize().x) : m.id === 'grad' ? 1.0 : 0.4;
+    const trazen = jeMulez ? pogledMuleza.ugao : uglaMjesta(m.ugao);
+    const trazeniIndeks = karta.pogledi.findIndex((q) => q.azimut === trazen);
+    const novi = trazeniIndeks >= 0 ? trazeniIndeks : i;
+    const [px, py] = jeMulez ? naSliku(karta.pogledi[novi], pogledMuleza.centar) : sloj(novi).oznake[m.id];
+    const velicina = viewer.viewport.getContainerSize();
+    const mpp = jeMulez ? Math.max(0.25, 180 / velicina.x, 220 / velicina.y) : m.id === 'grad' ? 1.0 : 0.4;
     if (novi !== i) { prikazi(novi, 320, { px, py, mpp }); return; }
     namjesti(px, py, mpp, odmah);
   }
@@ -388,8 +393,13 @@ async function pokreni() {
   requestAnimationFrame(pratiPin);
   postaviPopis(imaOpcine?.mjesta.map((m) => m.id) ?? [], izaberi);
   // došlo se s ploče iz prikaza grada: i to mjesto dobije oznaku
-  const izAdrese = op?.mjesta.find((m) => m.id === upit.get('mjesto') && m.id !== 'grad');
-  if (izAdrese) { trazeno = { n: izAdrese.naziv, id: izAdrese.id }; pin.querySelector('span')!.textContent = izAdrese.naziv; }
+  if (mjestoIzAdrese?.id === 'mulez' && !upit.has('x')) {
+    const objekat = odabir.po(mjestoIzAdrese.id);
+    if (objekat) odabir.otvori(objekat);
+  } else if (mjestoIzAdrese) {
+    trazeno = { n: mjestoIzAdrese.naziv, id: mjestoIzAdrese.id };
+    pin.querySelector('span')!.textContent = mjestoIzAdrese.naziv;
+  }
 
   // desni klik i povlačenje (ili Ctrl + povlačenje): svakih POTEZ piksela jedan korak okretanja
   const karte = el('kt-karta'), POTEZ = 70;
