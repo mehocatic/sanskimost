@@ -28,41 +28,41 @@
 <script defer src="/i18n/en.js" ></script>
 <script defer src="/i18n/bs.js" ></script>
 <script defer src="/js/i18n.js" ></script>
-  <script type="module" crossorigin src="/3d-mapa/assets/index-B_KkqFVr.js"></script>
+  <script type="module" crossorigin src="/3d-mapa/assets/index-Cda6wHZo.js"></script>
   <link rel="stylesheet" crossorigin href="/3d-mapa/assets/index-wU8M3Kgy.css">
 </head>
 <body>
-<main id="kt-karta" aria-label="Izometrijska karta Sanskog Mosta"></main>
+<main id="kt-karta" aria-label="Izometrijska karta Sanskog Mosta" data-i18n-attr="aria-label:map3d.label"></main>
 
 <section id="kt-ploca" class="kt-ploca" aria-labelledby="kt-ploca-naslov">
   <header>
     <h1 id="kt-ploca-naslov" data-i18n="hist.atlas.places">Mjesta na karti</h1>
     <div class="kt-ploca-akcije">
       <a class="kt-povratak" id="kt-povratak" href="/"><span aria-hidden="true">&larr;</span> <span data-i18n="nav.home">Početna</span></a>
-      <button id="kt-sazmi" data-ikona="dolje" aria-label="Prikaži ili sakrij popis" aria-controls="kt-sadrzaj" aria-expanded="true"></button>
+      <button id="kt-sazmi" data-ikona="dolje" aria-label="Prikaži ili sakrij popis" data-i18n-attr="aria-label:map3d.toggle" aria-controls="kt-sadrzaj" aria-expanded="true"></button>
     </div>
   </header>
   <div id="kt-sadrzaj">
-    <div id="kt-teme" class="kt-teme" role="group" aria-label="Teme"></div>
+    <div id="kt-teme" class="kt-teme" role="group" aria-label="Teme" data-i18n-attr="aria-label:map3d.themes"></div>
     <ul id="kt-mjesta"></ul>
   </div>
 </section>
 
-<div class="kt-alati" role="group" aria-label="Upravljanje kartom">
+<div class="kt-alati" role="group" aria-label="Upravljanje kartom" data-i18n-attr="aria-label:map3d.tools">
   <div class="kt-grupa">
-    <button id="kt-kompas" aria-label="Kompas: okreni kartu" title="Kompas (klik okreće kartu)">
+    <button id="kt-kompas" aria-label="Kompas: okreni kartu" title="Kompas (klik okreće kartu)" data-i18n-attr="aria-label:map3d.compass;title:map3d.compass.t">
       <svg viewBox="0 0 32 32" aria-hidden="true"><g id="kt-igla"><path class="kt-sjever" d="M16 4l5 12H11z"/><path class="kt-jug" d="M16 28l-5-12h10z"/></g></svg>
     </button>
-    <button id="kt-lijevo" data-ikona="lijevo" aria-label="Okreni lijevo" title="Okreni lijevo (Q ili desni klik i povlačenje)"></button>
-    <button id="kt-desno" data-ikona="desno" aria-label="Okreni desno" title="Okreni desno (E ili desni klik i povlačenje)"></button>
+    <button id="kt-lijevo" data-ikona="lijevo" aria-label="Okreni lijevo" title="Okreni lijevo (Q ili desni klik i povlačenje)" data-i18n-attr="aria-label:map3d.left;title:map3d.left.t"></button>
+    <button id="kt-desno" data-ikona="desno" aria-label="Okreni desno" title="Okreni desno (E ili desni klik i povlačenje)" data-i18n-attr="aria-label:map3d.right;title:map3d.right.t"></button>
   </div>
   <div class="kt-grupa kt-zum">
-    <button id="kt-plus" data-ikona="plus" aria-label="Uvećaj" title="Uvećaj"></button>
-    <button id="kt-minus" data-ikona="minus" aria-label="Umanji" title="Umanji"></button>
+    <button id="kt-plus" data-ikona="plus" aria-label="Uvećaj" title="Uvećaj" data-i18n-attr="aria-label:map3d.zoomin;title:map3d.zoomin"></button>
+    <button id="kt-minus" data-ikona="minus" aria-label="Umanji" title="Umanji" data-i18n-attr="aria-label:map3d.zoomout;title:map3d.zoomout"></button>
   </div>
   <div class="kt-grupa">
-    <button id="kt-pocetak" data-ikona="kuca" aria-label="Centar grada" title="Centar grada"></button>
-    <button id="kt-sve" data-ikona="opcina" aria-label="Cijela općina" title="Cijela općina" hidden></button>
+    <button id="kt-pocetak" data-ikona="kuca" aria-label="Centar grada" title="Centar grada" data-i18n-attr="aria-label:map3d.center;title:map3d.center"></button>
+    <button id="kt-sve" data-ikona="opcina" aria-label="Cijela općina" title="Cijela općina" data-i18n-attr="aria-label:map3d.all;title:map3d.all" hidden></button>
     <button id="kt-doba" data-ikona="mjesec" aria-label="Uključi noć" title="Uključi noć (N)" hidden></button>
     <button id="kt-zima" data-ikona="pahulja" aria-label="Uključi snijeg" title="Uključi snijeg (S)" aria-pressed="false" hidden></button>
   </div>
@@ -71,6 +71,6 @@
 <details class="kt-izvori">
   <summary>&copy; OpenStreetMap &middot; Meho &#262;ati&#263;</summary>
   <span id="kt-atribucija"></span>
-</details>
+</details>
 </body>
 </html>

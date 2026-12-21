@@ -2,6 +2,7 @@
 // obris crta preko njih iz tlocrta i visine objekta (public/mapa/objekti.json), u bilo kojem uglu.
 import { IKONE } from './ikone';
 import { fotografijeMjesta } from './fotografije-mjesta';
+import { engleski, naziv as nazivEn, vrsta as vrstaEn, opis as opisEn, potpis as potpisEn, tekst } from './jezik';
 
 type Vektor = [number, number, number];
 type Dio = { p: [number, number, number?][]; z: number; v: number }; // Tlocrt s neobaveznom visinom terena po tački.
@@ -97,7 +98,7 @@ export function postaviOdabir(korijen: HTMLElement, objekti: Objekat[], prikaz: 
     return a;
   }
 
-  function otvori(o: Objekat | null) {
+  function otvori(o: Objekat | null, tiho = false) {
     if (o?.vrsta === 'Stambena zgrada') o = null;
     odabran = o; crtano = '';
     if (!o) {
@@ -114,20 +115,21 @@ export function postaviOdabir(korijen: HTMLElement, objekti: Objekat[], prikaz: 
     zatvori.className = 'kt-zatvori';
     zatvori.innerHTML = IKONE.zatvori;
     zatvori.firstElementChild?.setAttribute('aria-hidden', 'true');
-    zatvori.setAttribute('aria-label', 'Zatvori');
+    zatvori.setAttribute('aria-label', tekst('map3d.close'));
     zatvori.onclick = () => otvori(null);
 
     const zaglavlje = document.createElement('header');
     zaglavlje.className = 'kt-kartica-zaglavlje';
-    const naslov = element('h2', '', o.naziv);
+    const nazivO = nazivEn(o.naziv), vrstaO = vrstaEn(o.vrsta), opisO = opisEn(o.id, o.naziv, o.opis);
+    const naslov = element('h2', '', nazivO);
     naslov.id = 'kt-kartica-naslov';
     const sadrzaj = document.createElement('div');
     sadrzaj.className = 'kt-kartica-sadrzaj';
     sadrzaj.append(zaglavlje);
     const dijelovi: HTMLElement[] = [sadrzaj];
-    if (o.vrsta === o.naziv) zaglavlje.append(naslov);
+    if (vrstaO === nazivO) zaglavlje.append(naslov);
     else {
-      zaglavlje.append(element('p', 'kt-vrsta', o.vrsta));
+      zaglavlje.append(element('p', 'kt-vrsta', vrstaO));
       sadrzaj.append(naslov);
     }
     zaglavlje.append(zatvori);
@@ -136,34 +138,34 @@ export function postaviOdabir(korijen: HTMLElement, objekti: Objekat[], prikaz: 
       const okvir = document.createElement('figure');
       okvir.className = 'kt-kartica-fotografija';
       const slika = document.createElement('img');
-      slika.alt = o.naziv;
+      slika.alt = nazivO;
       slika.decoding = 'async';
       if (fotografija?.url) slika.referrerPolicy = 'no-referrer';
       slika.addEventListener('error', () => okvir.remove(), { once: true });
       slika.src = slikaMjesta;
       okvir.append(slika);
-      const potpis = fotografija?.potpis || o.autor;
+      const potpis = potpisEn(fotografija?.potpis || o.autor || '');
       if (potpis) {
         const opisSlike = document.createElement('figcaption');
         if (fotografija?.izvor) opisSlike.append(poveznica('', potpis, fotografija.izvor));
         else opisSlike.textContent = potpis;
-        if (fotografija?.licenca) opisSlike.append(' · ', poveznica('', 'Licenca', fotografija.licenca));
+        if (fotografija?.licenca) opisSlike.append(' · ', poveznica('', tekst('map3d.licence'), fotografija.licenca));
         okvir.append(opisSlike);
       }
       dijelovi.push(okvir);
     }
-    if (o.opis) sadrzaj.append(element('p', 'kt-opis', o.opis));
+    if (opisO) sadrzaj.append(element('p', 'kt-opis', opisO));
     if (fotografija?.mjesto) {
-      sadrzaj.append(poveznica('kt-veza', 'Pročitaj više', '/place?slug=' + encodeURIComponent(fotografija.mjesto)));
+      sadrzaj.append(poveznica('kt-veza', tekst('map3d.more'), '/place?slug=' + encodeURIComponent(fotografija.mjesto) + (engleski() ? '&lang=en' : '')));
     } else if (o.veza && /^https:\/\//.test(o.veza)) {
-      sadrzaj.append(poveznica('kt-veza', 'Pročitaj više', o.veza));
+      sadrzaj.append(poveznica('kt-veza', tekst('map3d.more'), o.veza));
     }
 
     kartica.replaceChildren(...dijelovi);
     kartica.scrollTop = 0;
     kartica.hidden = false;
     if (!kartica.open) kartica.show();
-    kadSeOtvori();
+    if (!tiho) kadSeOtvori();
   }
 
   function crtaj() {
@@ -176,10 +178,10 @@ export function postaviOdabir(korijen: HTMLElement, objekti: Objekat[], prikaz: 
     svg.style.display = cilj ? '' : 'none';
     natpis.hidden = !(s && lebdi && mis && lebdi !== odabran);
     if (!natpis.hidden) {
-      natpis.querySelector('b')!.textContent = lebdi!.naziv;
+      natpis.querySelector('b')!.textContent = nazivEn(lebdi!.naziv);
       const vrsta = natpis.querySelector('small')!;
       vrsta.hidden = lebdi!.naziv === lebdi!.vrsta;
-      vrsta.textContent = lebdi!.vrsta;
+      vrsta.textContent = vrstaEn(lebdi!.vrsta);
       natpis.style.transform = `translate(${mis!.x + 16}px, ${mis!.y + 16}px)`;
     }
     if (!cilj) return;
@@ -202,6 +204,8 @@ export function postaviOdabir(korijen: HTMLElement, objekti: Objekat[], prikaz: 
 
   return {
     otvori,
+    // promjena jezika: otvorena kartica se ponovo napiše na novom jeziku
+    osvjezi: () => { if (odabran) otvori(odabran, true); },
     po: (oznaka: string) => objekti.find((o) => o.id === oznaka || o.pretraga === oznaka || o.naziv === oznaka) ?? null,
     klik: (x: number, y: number) => {
       const s = prikaz();

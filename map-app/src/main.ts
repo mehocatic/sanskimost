@@ -7,6 +7,7 @@ import { IKONE, postaviIkone } from './ikone';
 import { bingoKodDvorane, pogledMuleza, dopuniMjesto } from './mjesta-dopune';
 import { stambeneZgrade } from './stambene-zgrade';
 import { postaviPopis, type Cilj } from './popis';
+import { naziv as nazivEn, tekst } from './jezik';
 import { sDruge, uz } from './izvor';
 import { postaviOdabir, type Objekat } from './odabir';
 import { dodatniOkviri, skriveniOkviri } from './okviri';
@@ -78,10 +79,10 @@ async function pokreni() {
   const oznaciDoba = () => {
     document.body.classList.toggle('kt-nocna', noc);
     document.body.classList.toggle('kt-zimska', zima);
-    const dugme = el('kt-doba'), opis = noc ? 'Uključi dan' : 'Uključi noć';
+    const dugme = el('kt-doba'), opis = tekst(noc ? 'map3d.night.off' : 'map3d.night.on');
     dugme.innerHTML = noc ? IKONE.sunce : IKONE.mjesec; dugme.title = `${opis} (N)`; dugme.setAttribute('aria-label', opis);
     dugme.setAttribute('aria-pressed', String(noc));
-    const snijeg = el('kt-zima'), kako = zima ? 'Isključi snijeg' : 'Uključi snijeg';
+    const snijeg = el('kt-zima'), kako = tekst(zima ? 'map3d.snow.off' : 'map3d.snow.on');
     snijeg.title = `${kako} (S)`; snijeg.setAttribute('aria-label', kako); snijeg.setAttribute('aria-pressed', String(zima));
   };
   el('kt-doba').hidden = !ima(true, false);
@@ -328,7 +329,7 @@ async function pokreni() {
   // izabrano mjesto dobije oznaku koja prati kartu i kroz okretanje
   const pin = document.createElement('div');
   pin.className = 'kt-pin'; pin.hidden = true;
-  pin.innerHTML = `<div><span></span><button aria-label="Ukloni oznaku">${IKONE.zatvori}</button></div><i></i><b></b>`;
+  pin.innerHTML = `<div><span></span><button aria-label="${tekst('map3d.pin.remove')}">${IKONE.zatvori}</button></div><i></i><b></b>`;
   document.body.appendChild(pin);
   pin.querySelector('button')!.onclick = () => { trazeno = null; };
   const naKarti = (c: Cilj): [number, number] | null => (c.p ? naSliku(karta.pogledi[i], c.p) : op ? sloj(i).oznake[c.id!] ?? null : null);
@@ -382,7 +383,7 @@ async function pokreni() {
     trazeno = objekat ? null : c;
     // oznaka s imenom se na dvije sekunde pokaže pa nestane sama
     clearTimeout(pinSat); pinSat = window.setTimeout(() => { if (trazeno === c) trazeno = null; }, 2000);
-    pin.querySelector('span')!.textContent = c.n;
+    pin.querySelector('span')!.textContent = nazivEn(c.n);
     if (c.id) { doMjesta(op!.mjesta.find((m) => m.id === c.id)!); return; }
     const trazen = uglaMjesta(c.ugao), novi = trazen === undefined ? i : Math.max(0, karta.pogledi.findIndex((q) => q.azimut === trazen));
     const [px, py] = naSliku(karta.pogledi[novi], c.p!);
@@ -397,7 +398,14 @@ async function pokreni() {
     pin.style.transform = `translate(${e.x}px, ${e.y}px) translate(-50%, -100%) translateY(5px)`;
   };
   requestAnimationFrame(pratiPin);
-  postaviPopis(imaOpcine?.mjesta.map((m) => m.id) ?? [], izaberi);
+  const osvjeziPopis = postaviPopis(imaOpcine?.mjesta.map((m) => m.id) ?? [], izaberi);
+  // promjena jezika na otvorenoj stranici: popis, kartica, oznaka i dugmad se ponovo napišu
+  addEventListener('langchange', () => {
+    osvjeziPopis();
+    odabir.osvjezi();
+    oznaciDoba();
+    pin.querySelector('button')!.setAttribute('aria-label', tekst('map3d.pin.remove'));
+  });
   // došlo se s ploče iz prikaza grada: i to mjesto dobije oznaku
   const karticaIzAdrese = upit.has('x') ? upit.get('kartica') : mjestoIzAdrese?.id === 'mulez' ? 'mulez' : null;
   const objekatIzAdrese = karticaIzAdrese && odabir.po(karticaIzAdrese);
@@ -405,7 +413,7 @@ async function pokreni() {
     odabir.otvori(objekatIzAdrese);
   } else if (mjestoIzAdrese) {
     trazeno = { n: mjestoIzAdrese.naziv, id: mjestoIzAdrese.id };
-    pin.querySelector('span')!.textContent = mjestoIzAdrese.naziv;
+    pin.querySelector('span')!.textContent = nazivEn(mjestoIzAdrese.naziv);
   }
 
   // desni klik i povlačenje (ili Ctrl + povlačenje): svakih POTEZ piksela jedan korak okretanja
@@ -463,4 +471,4 @@ async function pokreni() {
   el('kt-plus').onclick = () => uvecaj(1.6);
   el('kt-minus').onclick = () => uvecaj(1 / 1.6);
 }
-pokreni().catch((e) => { el('kt-karta').textContent = 'Karta se nije učitala: ' + e; });
+pokreni().catch((e) => { el('kt-karta').textContent = (tekst('map3d.error') || 'Karta se nije učitala: ') + e; });
