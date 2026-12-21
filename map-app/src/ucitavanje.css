@@ -1,0 +1,77 @@
+/* Ekran učitavanja: oblaci prekriju kartu, a kad se prve pločice učitaju, razmaknu se u stranu. */
+.kt-ucitavanje {
+  --nebo-gore: #dce8ec; --nebo-dolje: #f1f3ee;
+  --oblak: #ffffff; --oblak-sjena: #c9d6de;
+  --oblak-daleko: #e9f0f3; --sjena-daleko: #c2d0d8;
+  --kartica: #f4ebd8f0; --kartica-tinta: #30291f; --kartica-rub: #bba484;
+  position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none;
+  color: var(--kartica-tinta);
+}
+.kt-u-zima .kt-ucitavanje { --nebo-gore: #dfe6ef; --nebo-dolje: #eef2f7; --oblak: #fbfdff; --oblak-sjena: #c8d2e0; --oblak-daleko: #eaeff6; --sjena-daleko: #c3cddc; }
+.kt-u-noc .kt-ucitavanje {
+  --nebo-gore: #121a30; --nebo-dolje: #1f2a45; --oblak: #56627f; --oblak-sjena: #27304a; --oblak-daleko: #424d69; --sjena-daleko: #222a42;
+  --kartica: #312b22f0; --kartica-tinta: #faf0df; --kartica-rub: #8c785e;
+}
+.kt-u-ugradjeno .kt-ucitavanje { display: none; }
+
+/* nebo ispod oblaka: ono prvo izblijedi i otkrije kartu kroz procjepe */
+.kt-ucitavanje::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(var(--nebo-gore), var(--nebo-dolje));
+  transition: opacity .7s ease .1s;
+}
+.kt-oblaci-sloj { position: absolute; inset: 0; }
+.kt-oblaci { position: absolute; top: 0; bottom: 0; width: 66%; transition: transform 1.5s cubic-bezier(.55, 0, .3, 1); will-change: transform; }
+.kt-oblaci-lijevo { left: -6%; }
+.kt-oblaci-desno { right: -6%; }
+.kt-oblaci > div { position: absolute; inset: 0; animation: kt-plovi 9s ease-in-out infinite alternate; }
+.kt-oblaci-desno > div { transform: scaleX(-1); animation-name: kt-plovi-desno; }
+.kt-oblaci svg {
+  position: absolute; left: var(--x); top: var(--y); overflow: visible;
+  width: calc(var(--v) * 1.4vmin); height: auto;
+}
+.kt-oblaci svg.kt-d { --oblak: var(--oblak-daleko); --oblak-sjena: var(--sjena-daleko); }
+@keyframes kt-plovi { to { transform: translateX(3%); } }
+@keyframes kt-plovi-desno { to { transform: scaleX(-1) translateX(3%); } }
+
+/* snijeg pada kroz oblake */
+.kt-u-zima .kt-ucitavanje::after {
+  content: ""; position: absolute; inset: -120px 0 0;
+  background-image:
+    radial-gradient(circle, #9fb2cc 0 1.8px, transparent 2.4px),
+    radial-gradient(circle, #b4c3d8 0 1.3px, transparent 1.9px),
+    radial-gradient(circle, #c3cfdf 0 1px, transparent 1.5px);
+  background-size: 97px 113px, 61px 71px, 43px 53px;
+  background-position: 0 0, 23px 31px, 11px 17px;
+  animation: kt-snijeg 7s linear infinite;
+  transition: opacity .5s;
+}
+@keyframes kt-snijeg { to { background-position: 18px 113px, 35px 102px, 0 123px; } }
+
+.kt-u-tekst {
+  position: absolute; left: 50%; top: 50%; width: min(86vw, 420px);
+  padding: 16px 22px 18px; transform: translate(-50%, -50%);
+  border: 1px solid var(--kartica-rub); border-radius: 6px; background: var(--kartica);
+  box-shadow: 0 10px 40px #151a1826; text-align: center;
+  transition: opacity .35s ease, transform .35s ease;
+}
+.kt-u-naslov { margin: 0; font: 700 clamp(2rem, 8vw, 2.6rem)/1 Caveat, var(--serif); }
+.kt-u-red { min-height: 2.6em; margin: 8px 0 0; font: italic 400 1rem/1.3 var(--serif); display: grid; place-items: center; }
+.kt-u-red span { display: block; }
+.kt-u-skriveno { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* razilaženje */
+.kt-razilazi::before { opacity: 0; }
+.kt-razilazi::after { opacity: 0; }
+.kt-razilazi .kt-oblaci-lijevo { transform: translateX(-92%) scale(1.15); }
+.kt-razilazi .kt-oblaci-desno { transform: translateX(92%) scale(1.15); }
+.kt-razilazi .kt-u-tekst { opacity: 0; transform: translate(-50%, calc(-50% - 10px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* bez plutanja i pomjeranja: oblaci samo izblijede */
+  .kt-oblaci > div, .kt-u-zima .kt-ucitavanje::after { animation: none; }
+  .kt-oblaci { transition: opacity .5s ease !important; }
+  .kt-ucitavanje::before, .kt-u-tekst { transition: opacity .5s ease !important; }
+  .kt-razilazi .kt-oblaci { transform: none; opacity: 0; }
+  .kt-razilazi .kt-u-tekst { transform: translate(-50%, -50%); }
+}
