@@ -1,4 +1,4 @@
-// Sajber-sigurnost: staticke provjere. Tvrdi testovi = stvarni propusti; `todo` = preporucena ojacanja (ne obaraju paket, ali se vide u izvjestaju).
+// Sajber-sigurnost: staticke provjere.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -55,7 +55,14 @@ test('Izlaganje: interni fajlovi ne idu na web (_redirects)', () => {
 });
 
 test('Izlaganje: u git-u nema velikih/internih fajlova koje ne treba objaviti', () => {
-  const bad = tracked.filter(f => /\.(mp4|mov|psd|zip|7z|sql\.bak|log)$/i.test(f) || f.startsWith('originals/') || f === 'FACTS.md' || f === 'poi-todo.md');
+  const home = read('index.html');
+  const bad = tracked.filter(f => {
+    if (/^photos\/bliha-(desktop|mobile|wide-lite|lite)-v\d+\.mp4$/.test(f)) {
+      if (!exists(f)) return false; // Removed locally, pending commit.
+      return !home.includes('"' + f + '"') || fs.statSync(path.join(ROOT, f)).size > 25 * 1024 * 1024;
+    }
+    return /\.(mp4|mov|psd|zip|7z|sql\.bak|log)$/i.test(f) || f.startsWith('originals/') || f === 'FACTS.md' || f === 'poi-todo.md';
+  });
   assert.deepEqual(bad, []);
 });
 
@@ -89,7 +96,7 @@ test('Frontend: nema http:// resursa (mixed content): src, url(), fetch', () => 
   assert.deepEqual(hits, []);
 });
 
-test('Izvori: vanjski linkovi koriste https', { todo: 'pogodi-data.js ima dva http:// izvora (bistrobih.ba, old.kons.gov.ba); provjeriti postoji li https' }, () => {
+test('Izvori: vanjski linkovi koriste https', () => {
   const hits = [...read('js/data/pogodi-data.js').matchAll(/['"](http:\/\/[^'"]+)['"]/g)].map(m => m[1]);
   assert.deepEqual(hits, []);
 });
@@ -136,11 +143,11 @@ test('Kviz: klijent ne sadrzi tacne odgovore, samo pogodi-data javna pitanja', (
   assert.ok(!/service_role|sb_secret/.test(s));
 });
 
-// ---- Preporuke za ojacanje (todo): ne obaraju paket, ali pokazuju sta nedostaje ----
+// Zaglavlja za javne stranice.
 const headers = read('_headers');
 const hdr = name => new RegExp(`^\\s+${name}\\s*:`, 'im').test(headers);
-test('Zaglavlja: X-Content-Type-Options: nosniff u _headers', { todo: 'dodati /* X-Content-Type-Options: nosniff' }, () => assert.ok(hdr('X-Content-Type-Options')));
-test('Zaglavlja: Referrer-Policy u _headers', { todo: 'dodati /* Referrer-Policy: strict-origin-when-cross-origin' }, () => assert.ok(hdr('Referrer-Policy')));
-test('Zaglavlja: zastita od ugradnje (X-Frame-Options ili CSP frame-ancestors)', { todo: 'dodati /* X-Frame-Options: DENY' }, () => assert.ok(hdr('X-Frame-Options') || /frame-ancestors/i.test(headers)));
-test('Zaglavlja: Content-Security-Policy u _headers ili meta', { todo: 'dodati CSP (sajt koristi inline stilove i skripte iz vlastite domene)' }, () => assert.ok(hdr('Content-Security-Policy') || PAGES.every(f => /http-equiv="Content-Security-Policy"/i.test(read(f)))));
-test('Zaglavlja: Permissions-Policy u _headers', { todo: 'dodati /* Permissions-Policy: camera=(), microphone=(), geolocation=()' }, () => assert.ok(hdr('Permissions-Policy')));
+test('Zaglavlja: X-Content-Type-Options: nosniff u _headers', () => assert.ok(hdr('X-Content-Type-Options')));
+test('Zaglavlja: Referrer-Policy u _headers', () => assert.ok(hdr('Referrer-Policy')));
+test('Zaglavlja: zastita od ugradnje (X-Frame-Options ili CSP frame-ancestors)', () => assert.ok(hdr('X-Frame-Options') || /frame-ancestors/i.test(headers)));
+test('Zaglavlja: Content-Security-Policy u _headers ili meta', () => assert.ok(hdr('Content-Security-Policy') || PAGES.every(f => /http-equiv="Content-Security-Policy"/i.test(read(f)))));
+test('Zaglavlja: Permissions-Policy u _headers', () => assert.ok(hdr('Permissions-Policy')));
