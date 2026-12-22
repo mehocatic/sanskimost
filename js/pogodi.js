@@ -431,7 +431,11 @@
     catch { $('kv-share-status').textContent = t('kv.shareFail'); }
   }
   /* ---------- the result as a picture (1080 x 1350, the size of a post; a story crops it well) ---------- */
-  let sharedResult = null, shareUrl = '', imageUrl = '', renderId = 0;
+  let sharedResult = null, shareUrl = '', imageUrl = '', imageFile = null, renderId = 0;
+  // Facebook, Messenger and Instagram open links in their own browser, which cannot download a picture made on the page
+  const inApp = /FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
+  // on an iPhone or iPad a download lands in Files, not in Photos
+  const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const publicQuiz = document.querySelector('meta[property="og:url"]').content;
   function resultUrl({game, score, max, photo, lang}) {
     const url = new URL(publicQuiz);
@@ -462,6 +466,7 @@
     $('kv-share-status').textContent = '';
     $('kv-dl').removeAttribute('href');
     $('kv-dl').setAttribute('aria-disabled','true');
+    imageFile = null;
     const W = 1080, H = 1350, c = document.createElement('canvas');
     c.width = W; c.height = H;
     const g = c.getContext('2d');
@@ -501,12 +506,29 @@
     if (imageUrl) URL.revokeObjectURL(imageUrl);
     imageUrl = png ? URL.createObjectURL(png) : '';
     const url = imageUrl || c.toDataURL('image/png');
-    $('kv-shot').src = url;
+    const name = 'sanski-most-' + game + '-' + score + '.png';
+    if (png) try { imageFile = new File([png], name, { type: 'image/png' }); } catch (e) { /* no File constructor */ }
+    // holding a finger on the picture saves it in more in-app browsers when it is a data: address
+    $('kv-shot').src = inApp ? c.toDataURL('image/png') : url;
     $('kv-shot').alt = t('kv.shot.alt', { n: score });
     $('kv-dl').href = url;
-    $('kv-dl').download = 'sanski-most-' + game + '-' + score + '.png';
+    $('kv-dl').download = name;
     $('kv-dl').removeAttribute('aria-disabled');
   }
+  function holdHint() {
+    $('kv-share-status').textContent = t('kv.dlHold') || (I18n.lang === 'bs' ? 'Drži prst na slici pa izaberi Sačuvaj.' : 'Touch and hold the picture, then choose Save.');
+    $('kv-shot').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  // everywhere else the link's own download does the job; here the share sheet offers "Save Image"
+  $('kv-dl').addEventListener('click', async e => {
+    if (!inApp && !iOS) return;
+    const files = imageFile ? [imageFile] : [];
+    if (files.length && navigator.canShare && navigator.canShare({ files })) {
+      e.preventDefault();
+      try { await navigator.share({ files }); }
+      catch (error) { if (error.name !== 'AbortError') holdHint(); }
+    } else if (inApp) { e.preventDefault(); holdHint(); }
+  });
   $('kv-share').addEventListener('click', async () => {
     if (mode === 'daily') return shareText();
     const url = shareUrl;

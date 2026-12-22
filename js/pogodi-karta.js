@@ -11,7 +11,7 @@
 
   function createMap() {
     map = L.map('map-quiz-map', {
-      scrollWheelZoom: false, minZoom: 12, maxZoom: 18, maxBounds: L.latLngBounds(bounds).pad(1)
+      scrollWheelZoom: true, minZoom: 12, maxZoom: 16, maxBounds: L.latLngBounds(bounds).pad(1)
     });
     map.attributionControl.setPrefix(false);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {

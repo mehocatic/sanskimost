@@ -304,6 +304,7 @@
 
 .map-quiz-frame { position: relative; width: 100%; border: 1px solid rgba(246, 244, 238, .26); border-radius: 16px; overflow: hidden; }
 #map-quiz-map { height: clamp(285px, 48svh, 510px); background: #e1e6d8; isolation: isolate; cursor: crosshair; }
+#map-quiz-map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 1.5rem; }
 .map-quiz-frame::after {
   content: "+"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
   z-index: 500; pointer-events: none; color: #153438; text-shadow: 0 0 3px white, 0 0 3px white;
