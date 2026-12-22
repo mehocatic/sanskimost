@@ -4,6 +4,7 @@
 // Rules: no ethnicity, no private details. Ranges use "do" (no dashes).
 // Portraits: photos/licnosti/<id>.webp (at most 900 px) and photos/licnosti/t/<id>.webp (at most 320 px), made from Meho's folder
 // (22 Nov 2026, originals in originals/licnosti/). Sizes in LICNOSTI_PHOTOS below. TODO(verify): author and licence of each portrait are not recorded yet.
+// Besim Islamcevic added 22 Dec 2026 with Meho's photo; text from RTV Sana (27 January 2023). TODO(verify): author and licence of the photo.
 // Catic removed on 9 Dec 2026 at Meho's request. Haris Dubica added the same day from Meho's text, no source link yet, TODO(verify).
 // No portrait yet: Hasan-beg Cekic (the corridor shows their initials).
 // Removed on 22 Nov 2026 at Meho's request: Politics (except Hasan-beg Cekic, now under heritage) and Health.
@@ -298,6 +299,13 @@ window.LICNOSTI = [
       en: 'A filmmaker with roots in Sanski Most. In the documentaries Most and Svjedok he dealt with crimes committed in 1992 in villages around Sanski Most, and Most won awards in London and Moscow.' },
     src: { label: 'Etto', url: 'https://etto.ba/clanak/harisova-dva-dokumentarna-filma-sada-su-dio-filmskog-arhiva-austrije' } },
 
+  { id: 'islamcevic', cat: 'kultura', kind: 'linked', name: 'Besim Islamčević',
+    role: { bs: 'Fotograf i promotor sporta', en: 'Photographer and sports promoter' },
+    text: {
+      bs: 'Sanjani su ga zvali Besko. U mladosti je igrao za Podgrmeč, a kasnije je fotografisao gotovo svaki sportski događaj u gradu i bilježio društveni život Sanskog Mosta. Umro je u januaru 2023.',
+      en: 'People in town called him Besko. He played for Podgrmeč in his youth and later photographed almost every sports event in Sanski Most, recording the social life of the town. He died in January 2023.' },
+    src: { label: 'RTV Sana', url: 'https://sanartv.ba/napustio-nas-je-besko-islamcevic/' } },
+
   { id: 'tabakovic', cat: 'kultura', kind: 'linked', name: 'Emir Tabaković',
     role: { bs: 'Radijski novinar', en: 'Radio journalist' },
     text: {
@@ -375,7 +383,8 @@ window.LICNOSTI_PHOTOS = {
   zukic: [754, 498],
   kljucanin: [900, 506],
   cikan: [235, 194],
-  dubica: [662, 900]
+  dubica: [662, 900],
+  islamcevic: [470, 652]
 };
 
 // Golden Lily (Zlatni ljiljan) recipients from the pre-war municipality of Sanski Most (today Sanski Most and Ostra Luka), in order of award year.
