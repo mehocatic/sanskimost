@@ -508,6 +508,7 @@ I18N.en = {
   'kv.surv': 'Three strikes',
   'kv.len': 'Questions',
   'kv.dl': 'Download the picture',
+  'kv.dlHold': 'Touch and hold the picture, then choose Save.',
   'kv.nsurv': 'Question {n} · lives: {lives}',
   'kv.right': 'Right answers: {n}',
   'kv.ptsword': 'points',

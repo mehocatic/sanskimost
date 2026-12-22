@@ -510,6 +510,7 @@ I18N.bs = {
   'kv.surv': 'Do 3 greške',
   'kv.len': 'Broj pitanja',
   'kv.dl': 'Preuzmi sliku',
+  'kv.dlHold': 'Drži prst na slici pa izaberi Sačuvaj.',
   'kv.nsurv': 'Pitanje {n} · životi: {lives}',
   'kv.right': 'Tačnih odgovora: {n}',
   'kv.ptsword': 'bodova',
