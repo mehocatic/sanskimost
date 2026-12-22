@@ -10,7 +10,7 @@ I18N.bs = {
   'kv.menuTitle': "Kviz o <em>Sanskom Mostu</em>",
   'kv.choose': "Izaberi igru",
   'kv.mix': "Fotografije i pitanja",
-  'kv.map.instructions': 'Pronađi mjesto na karti pa potvrdi odabir. Tipkama sa strelicama možeš pomjerati kartu i označiti njen centar.',
+  'kv.map.instructions': 'Pronađi mjesto na karti pa potvrdi odabir. Kartu možeš približiti tipkama + i −, točkićem miša ili sa dva prsta. Tipkama sa strelicama možeš pomjerati kartu i označiti njen centar.',
   'kv.map.center': 'Označi centar',
   'kv.map.question': 'Gdje se nalazi {name}?',
   'kv.map.distance': 'Udaljenost od tačne lokacije: {distance}.',

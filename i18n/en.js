@@ -8,7 +8,7 @@ I18N.en = {
   'kv.menuTitle': "The <em>Sanski Most</em> quiz",
   'kv.choose': "Choose a game",
   'kv.mix': "Photos and questions",
-  'kv.map.instructions': 'Find the place on the map, then confirm your guess. Use the arrow keys to move the map and mark its centre.',
+  'kv.map.instructions': 'Find the place on the map, then confirm your guess. Zoom with the + and − buttons, the mouse wheel or two fingers. Use the arrow keys to move the map and mark its centre.',
   'kv.map.center': 'Mark the centre',
   'kv.map.question': 'Where is {name}?',
   'kv.map.distance': 'Distance from the correct location: {distance}.',
