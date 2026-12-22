@@ -1078,8 +1078,6 @@ I18N.bs = {
   'plan.sum.swim': 'Ljeti se kupa u Sani, na plažama u gradu i oko njega. Građani su 2026. izglasali uređenje plaža Gerzovo i Radinovac.',
   'plan.sum.fish.t': 'Ribolov',
   'plan.sum.fish': 'Vodama Sane i njenih pritoka gazduje Društvo sportskih ribolovaca „Sana“, osnovano 1950. Dozvolu i pravila tražite kod društva.',
-  'plan.sum.kayak.t': 'Kajak',
-  'plan.sum.kayak': 'Sana je mirnija od Une, pa je spuštanje kajakom pogodno i za početnike.',
   'plan.stay.eyebrow': 'Smještaj',
   'plan.stay.title': 'Gdje spavati',
   'plan.stay.beds': 'registrovanih kreveta',

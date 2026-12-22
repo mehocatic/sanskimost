@@ -1076,8 +1076,6 @@ I18N.en = {
   'plan.sum.swim': 'In summer people swim in the Sana, on beaches in and around town. In 2026 residents voted to have the Gerzovo and Radinovac beaches developed.',
   'plan.sum.fish.t': 'Fishing',
   'plan.sum.fish': 'The waters of the Sana and its tributaries are managed by the “Sana” sport fishing society, founded in 1950. Ask the society for a permit and the rules.',
-  'plan.sum.kayak.t': 'Kayaking',
-  'plan.sum.kayak': 'The Sana is calmer than the Una, so kayaking down it suits beginners too.',
   'plan.stay.eyebrow': 'Where to stay',
   'plan.stay.title': 'Where to stay',
   'plan.stay.beds': 'registered beds',

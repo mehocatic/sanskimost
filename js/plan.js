@@ -38,7 +38,7 @@
   const CARDS = [
     { id: 'blihe', tags: ['water', 'nature'], img: ['photos/bliha3.webp', 'photos/bliha3-721.webp 721w, photos/bliha3.webp 1080w'], km: 14, ps: () => t('note.cvjetna') },
     { id: 'sana', tags: ['water', 'town'], img: ['photos/grad/masinski-most-sumrak.webp'], coords: CENTRE, map: 'explore#water',
-      name: () => t('vis.sana.name'), msg: () => t('plan.sum.swim'), ps: () => t('plan.sum.kayak'), when: () => `${t('plan.y.sana.when')} · ${inDays(daysTo(next(7, 20)))}` },
+      name: () => t('vis.sana.name'), msg: () => t('plan.sum.swim'), when: () => `${t('plan.y.sana.when')} · ${inDays(daysTo(next(7, 20)))}` },
     { id: 'kamengrad', tags: ['past'], img: ['photos/kamengrad.webp'], ps: () => P('kamengrad', 'note') },
     { id: 'hamzibegova', tags: ['past', 'town'], img: ['photos/hamzibegova5.webp', 'photos/hamzibegova5-626.webp 626w, photos/hamzibegova5.webp 1024w'] },
     { id: 'dabarska', tags: ['cave', 'water'], img: ['photos/dabarska7.webp'], ps: () => P('dabarska', 'note') },
@@ -360,7 +360,7 @@
           <div class="blk wide rv">
             <h3 class="k">${esc(t('plan.sum.title'))}</h3>
             <p>${esc(t('plan.sum.lead'))}</p>
-            <ul class="river-l">${['plan.sum.fest', 'plan.sum.swim', 'plan.sum.fish', 'plan.sum.kayak'].map(k => `<li><h4>${esc(t(k + '.t'))}</h4><p>${esc(t(k))}</p></li>`).join('')}</ul>
+            <ul class="river-l">${['plan.sum.fest', 'plan.sum.swim', 'plan.sum.fish'].map(k => `<li><h4>${esc(t(k + '.t'))}</h4><p>${esc(t(k))}</p></li>`).join('')}</ul>
           </div>
         </div>
         <div class="v-end rv">

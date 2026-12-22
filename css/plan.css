@@ -365,6 +365,7 @@ main { display: block; }
   .blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .blk.wide { grid-column: 1 / -1; }
   .river-l { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .river-l li:first-child { grid-column: 1 / -1; }
   .cal-list { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .blk { padding: 30px 28px; }
   .sheet { margin: auto; border-radius: 22px; }
