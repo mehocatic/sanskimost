@@ -159,6 +159,50 @@ body.kt-nocna #kt-karta{background:#0f1830}
 .kt-kartica-papir figcaption{text-align:center;color:var(--mutna-tinta)}
 .kt-kartica-papir .kt-opis{margin:7px 0 0;font-size:13px;line-height:1.45}
 .kt-kartica-papir .kt-veza{margin-top:8px;color:var(--tinta-kartice);text-underline-offset:3px}
+/* fotografija kadra: prozor za dijeljenje, isti papir kao kartica znamenitosti */
+.kt-dijeli{
+  --papir-kartice:#f5ecda;--tinta-kartice:#30291f;--mutna-tinta:#695846;--rub-kartice:#bba484;--omjer:9 / 16;--r:.5625;
+  width:min(400px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--rub-kartice);border-radius:10px;
+  color:var(--tinta-kartice);background-color:var(--papir-kartice);
+  background-image:radial-gradient(ellipse at 12% 0%,#b1834824,transparent 58%),radial-gradient(ellipse at 100% 96%,#a4783e25,transparent 55%),radial-gradient(circle,#5f401c13 .55px,transparent .8px);
+  background-size:auto,auto,4px 5px;box-shadow:0 18px 65px #13120e59,inset 0 0 28px #8c663016;overscroll-behavior:contain;
+}
+.kt-dijeli::backdrop{background:#151a1866;backdrop-filter:blur(3px)}
+.kt-nocna .kt-dijeli{--papir-kartice:#312b22;--tinta-kartice:#faf0df;--mutna-tinta:#dccab0;--rub-kartice:#8c785e}
+.kt-dijeli-sadrzaj{display:flex;flex-direction:column;gap:12px;padding:12px 16px 16px}
+.kt-dijeli-zaglavlje{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--rub-kartice)}
+.kt-dijeli h2{margin:0;font:700 2rem/1 Caveat,var(--serif)}
+.kt-dijeli .kt-zatvori{color:inherit;border-color:var(--rub-kartice)}
+.kt-dijeli .kt-zatvori:hover{background:#906b4820}
+.kt-dijeli-pregled{--visina:min(52dvh,440px);box-sizing:content-box;position:relative;display:grid;place-items:center;aspect-ratio:var(--omjer);width:min(calc(100% - 12px),calc(var(--visina) * var(--r)));margin-inline:auto;
+  border:6px solid #fffaf0;background:#c9d3bd;box-shadow:0 2px 10px #4b362b40;transition:aspect-ratio .2s}
+.kt-nocna .kt-dijeli-pregled{border-color:#4a4134;background:#0f1830}
+.kt-dijeli-pregled img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.kt-dijeli-stanje{margin:0;padding:0 16px;color:var(--mutna-tinta);font:600 1.35rem/1.1 Caveat,var(--serif);text-align:center}
+.kt-radi .kt-dijeli-stanje::before{content:"";display:block;width:26px;height:26px;margin:0 auto 10px;border:2.5px solid var(--rub-kartice);border-top-color:var(--sana);border-radius:50%;animation:kt-vrti .8s linear infinite}
+@keyframes kt-vrti{to{transform:rotate(360deg)}}
+.kt-dijeli-formati{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 5px;border-bottom:1px solid var(--rub-kartice)}
+.kt-dijeli-formati button{min-height:44px;padding:5px 2px;border:1px solid var(--rub-kartice);border-bottom:0;border-radius:5px 5px 0 0;background:#dcd0b6;font:600 1.25rem/1 Caveat,var(--serif);cursor:pointer}
+.kt-nocna .kt-dijeli-formati button{background:#544937}
+.kt-dijeli-formati button small{font:500 .7rem/1 var(--sans);color:var(--mutna-tinta)}
+.kt-dijeli-formati button:hover,.kt-dijeli-formati button[aria-checked=true]{background:var(--papir-kartice)}
+.kt-dijeli-formati button[aria-checked=true]{box-shadow:inset 0 -2px var(--sana)}
+.kt-dijeli-glavno,.kt-dijeli-red button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:8px;font:600 .95rem/1 var(--sans);cursor:pointer}
+.kt-dijeli-glavno{border:0;background:var(--sand-dark);color:#fff}
+.kt-dijeli-glavno:hover{background:#0b6670}
+.kt-dijeli-red{display:flex;gap:8px}
+.kt-dijeli-red button{flex:1;border:1px solid var(--rub-kartice);background:#fffaf066;color:inherit}
+.kt-nocna .kt-dijeli-red button{background:#0002}
+.kt-dijeli-red button:hover{background:#906b4820}
+.kt-dijeli button:disabled{opacity:.5;cursor:wait}
+.kt-dijeli-glavno svg,.kt-dijeli-red svg{width:18px;height:18px}
+.kt-dijeli button:focus-visible{outline:2px solid var(--sana);outline-offset:2px}
+@media (max-width:700px){
+  .kt-dijeli{margin:auto auto max(8px,env(safe-area-inset-bottom));width:calc(100% - 16px)}
+  .kt-dijeli-pregled{--visina:min(46dvh,400px)}
+}
+@media (max-height:620px){.kt-dijeli-pregled{--visina:38dvh}}
+
 /* izvori podataka */
 .kt-izvori{position:fixed;right:0;bottom:0;z-index:5;max-width:min(560px,100%);padding:2px 8px;border-radius:8px 0 0 0;background:var(--papir);font-size:10.5px;color:var(--tiho)}
 .kt-izvori summary{cursor:pointer;text-align:right;list-style:none}.kt-izvori summary::-webkit-details-marker{display:none}

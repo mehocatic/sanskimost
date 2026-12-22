@@ -7,11 +7,12 @@ import { IKONE, postaviIkone } from './ikone';
 import { bingoKodDvorane, pogledMuleza, dopuniMjesto } from './mjesta-dopune';
 import { stambeneZgrade } from './stambene-zgrade';
 import { postaviPopis, type Cilj } from './popis';
-import { naziv as nazivEn, tekst } from './jezik';
+import { engleski, naziv as nazivEn, tekst } from './jezik';
 import { sDruge, uz } from './izvor';
 import { postaviOdabir, type Objekat } from './odabir';
 import { dodatniOkviri, skriveniOkviri } from './okviri';
 import { postaviUcitavanje } from './ucitavanje';
+import { postaviFotografiju } from './fotografija';
 
 type Vektor = [number, number, number];
 type Pogled = { azimut: number; dzi: string; sirina: number; visina: number; m_po_pikselu: number; centar: Vektor; desno: Vektor; gore: Vektor; u0: number; v1: number };
@@ -418,8 +419,40 @@ async function pokreni() {
   };
   requestAnimationFrame(pratiPin);
   const osvjeziPopis = postaviPopis(imaOpcine?.mjesta.map((m) => m.id) ?? [], izaberi);
+  // fotografija kadra: slika za dijeljenje i link na isti kadar (isti parametri adrese kao doMjesta / x, y, z, m, a)
+  const fotografija = postaviFotografiju(el('kt-foto'), () => {
+    if (ucitava || !viewer.world.getItemAt(0)) return null;
+    const p = karta.pogledi[i], c = sredina(), tlo = naTlo(p, c.x, c.y, tloSada(c));
+    const adresa = new URLSearchParams({
+      x: tlo[0].toFixed(1), y: tlo[1].toFixed(1), z: tlo[2].toFixed(1), m: mppSada().toPrecision(3), a: String(p.azimut),
+    });
+    if (noc) adresa.set('noc', '1');
+    if (zima) adresa.set('zima', '1');
+    if (engleski()) adresa.set('lang', 'en');
+    // naslov slike: najbliže mjesto općine koje je u kadru, inače sam grad
+    let naslov = 'Sanski Most';
+    if (op) {
+      const o = sloj(i).oznake, b = viewer.viewport.getBounds(true);
+      const vidljiva = op.mjesta.filter((m) => {
+        const t = o[m.id]; if (!t) return false;
+        const v = uVidu(p, t[0], t[1]);
+        return v.x > b.x && v.x < b.x + b.width && v.y > b.y && v.y < b.y + b.height;
+      });
+      const naj = vidljiva.sort((a, b2) => Math.hypot(o[a.id][0] - c.x, o[a.id][1] - c.y) - Math.hypot(o[b2.id][0] - c.x, o[b2.id][1] - c.y))[0];
+      if (naj && mppSada() < 3) naslov = nazivEn(naj.naziv);
+    }
+    const mapa = engleski() ? '3D map' : '3D mapa';
+    return {
+      viewer, crossOrigin: sDruge ? 'Anonymous' : false, noc,
+      pozadina: noc ? '#0f1830' : zima ? '#d5dbe4' : '#c9d3bd',
+      naslov, podnaslov: naslov === 'Sanski Most' ? mapa : `Sanski Most · ${mapa}`,
+      link: `https://hellosanskimost.com/3d-mapa/?${adresa}`,
+    };
+  });
+  el('kt-foto').hidden = izHistorije;
   // promjena jezika na otvorenoj stranici: popis, kartica, oznaka i dugmad se ponovo napišu
   addEventListener('langchange', () => {
+    fotografija.osvjezi();
     osvjeziPopis();
     odabir.osvjezi();
     oznaciDoba();
@@ -475,7 +508,7 @@ async function pokreni() {
     if (['r', 'f'].includes(e.originalEvent.key.toLowerCase())) e.preventDefaultAction = true;
   });
   addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLInputElement) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLInputElement || fotografija.otvoren()) return;
     if (e.key.toLowerCase() === 'q') okreni(1);
     if (e.key.toLowerCase() === 'e') okreni(-1);
     if (e.key.toLowerCase() === 'n') promijeni(!noc, zima);
