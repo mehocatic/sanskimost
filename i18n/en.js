@@ -1215,7 +1215,6 @@ I18N.en = {
       long: 'The Hamzibeg Mosque was built and endowed (as a vakuf) by the sanjak-bey Hamza-beg Biharović, who came from the area of Sanski Most, probably from Kamengrad. It was built before 1557, the year its founder died, and is assumed to have existed in 1555.\n\nThe original building had one minaret, of stone with a wooden interior. The mosque was rebuilt in 1705 after war damage and last reconstructed in 1984.\n\nIt was destroyed on 27 June 1992. Construction of the new mosque began in July 1997, and it was opened on 6 August 2000.\n\nIt is reportedly the only mosque in Bosnia and Herzegovina with four minarets. The Commission to Preserve National Monuments has put it on the provisional list of national monuments of Bosnia and Herzegovina.',
       see: [
         'The adjoining Muslim cemetery, with gravestones from about 1751-52.',
-        'Rafting on the Sana can start near the mosque.',
         'The Town Bridge over the Sana, lit at night by LED lights.'
       ]
     },

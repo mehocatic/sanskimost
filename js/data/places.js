@@ -98,7 +98,7 @@ const PLACES = [
     // the building material and gravestones were taken to a dump. No source is named, so only the date is on the site.
     // Left out: "the largest mosque in Sanski Most" (a superlative; no source gives its size) (checked 2026-11-23).
     // hamzibegova4.webp: confirmed by Meho (2026-11-23), an older photograph of the Hamzibeg Mosque; no author, free to use.
-    see: [null, null, null],
+    see: [null, null],
     photos: [
       pic("hamzibegova.webp"),
       pic("hamzibegova5.webp", { srcset: "photos/hamzibegova5-626.webp 626w, photos/hamzibegova5.webp 1024w", main: true }), // the mosque with four minarets, shown at the top (1024 x 1472)
