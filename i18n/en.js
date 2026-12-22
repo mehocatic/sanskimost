@@ -756,7 +756,7 @@ I18N.en = {
   'map3d.share.making': "Making the image…",
   'map3d.share.failed': "The image could not be made. Please try again.",
   'map3d.share.preview': "Image preview",
-  'map3d.share.source': "Sources: © OpenStreetMap contributors, Microsoft, Copernicus, ESA, Meta and WRI",
+  'map3d.share.author': "Author: Meho Ćatić",
   'map3d.share.text': "3D map of Sanski Most",
   'map3d.place': "Place on the map",
   'map3d.error': "The map did not load: ",

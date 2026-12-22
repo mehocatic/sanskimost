@@ -758,7 +758,7 @@ I18N.bs = {
   'map3d.share.making': "Pravim sliku…",
   'map3d.share.failed': "Slika se nije napravila. Pokušajte ponovo.",
   'map3d.share.preview': "Pregled slike",
-  'map3d.share.source': "Izvori: © OpenStreetMap saradnici, Microsoft, Copernicus, ESA, Meta i WRI",
+  'map3d.share.author': "Autor: Meho Ćatić",
   'map3d.share.text': "3D mapa Sanskog Mosta",
   'map3d.place': "Mjesto na mapi",
   'map3d.error': "Karta se nije učitala: ",

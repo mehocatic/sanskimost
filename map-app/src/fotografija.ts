@@ -1,5 +1,5 @@
 // Fotografija karte: kadar sa ekrana postane slika za Story (9:16), objavu (4:5) ili kvadrat (1:1),
-// s natpisom i izvorima, pa se može podijeliti, sačuvati ili poslati kao link na isti kadar.
+// s natpisom (mjesto, adresa sajta i autor), pa se može podijeliti, sačuvati ili poslati kao link na isti kadar.
 // Slika se ne reže iz ekrana: isti slojevi se otvore u skrivenom pregledniku veličine slike, pa je oštra i na
 // širokom ekranu, gdje bi uski Story kadar inače imao premalo piksela.
 import OpenSeadragon from 'openseadragon';
@@ -41,7 +41,7 @@ const T = {
   pravim: () => t('map3d.share.making', 'Pravim sliku…', 'Making the image…'),
   greska: () => t('map3d.share.failed', 'Slika se nije napravila. Pokušajte ponovo.', 'The image could not be made. Please try again.'),
   pregled: () => t('map3d.share.preview', 'Pregled slike', 'Image preview'),
-  izvori: () => t('map3d.share.source', 'Izvori: © OpenStreetMap saradnici, Microsoft, Copernicus, ESA, Meta i WRI', 'Sources: © OpenStreetMap contributors, Microsoft, Copernicus, ESA, Meta and WRI'),
+  autor: () => t('map3d.share.author', 'Autor: Meho Ćatić', 'Author: Meho Ćatić'),
   tekst: () => t('map3d.share.text', '3D mapa Sanskog Mosta', '3D map of Sanski Most'),
   zatvori: () => tekst('map3d.close') || (engleski() ? 'Close' : 'Zatvori'),
 };
@@ -112,17 +112,18 @@ async function snimiKartu(k: Kadar, f: Format): Promise<HTMLCanvasElement> {
   }
 }
 
-// natpis na slici: listić papira kao popis mjesta, s naslovom, podnaslovom i izvorima
+// natpis na slici: listić papira kao popis mjesta, s naslovom, podnaslovom, adresom sajta i autorom
 async function natpis(platno: HTMLCanvasElement, k: Kadar) {
   await Promise.all(['600 60px "EB Garamond"', '500 20px Inter', '600 20px Inter'].map((f) => document.fonts.load(f).catch(() => null)));
   const ctx = platno.getContext('2d')!, W = platno.width, H = platno.height, s = W / 1080;
   const rub = 44 * s, unutra = 34 * s, margina = 18 * s;
   const naslovF = `600 ${82 * s}px "EB Garamond", Georgia, serif`, podF = `600 ${31 * s}px Inter, system-ui, sans-serif`;
-  const izvoriF = `500 ${19 * s}px Inter, system-ui, sans-serif`;
-  const izvori = T.izvori();
+  const autorF = `500 ${21 * s}px Inter, system-ui, sans-serif`;
+  // licenca OpenStreetMapa traži navod i na slici; puni popis izvora je na samoj karti
+  const autor = `${T.autor()} · © OpenStreetMap`;
   const adresaF = `600 ${22 * s}px Inter, system-ui, sans-serif`;
   const mjeri = (font: string, tekst: string) => { ctx.font = font; return ctx.measureText(tekst).width; };
-  const sadrzaj = Math.max(mjeri(naslovF, k.naslov), mjeri(podF, k.podnaslov), mjeri(izvoriF, izvori), mjeri(adresaF, ADRESA_SAJTA));
+  const sadrzaj = Math.max(mjeri(naslovF, k.naslov), mjeri(podF, k.podnaslov), mjeri(adresaF, ADRESA_SAJTA), mjeri(autorF, autor));
   const sirina = Math.min(W - 2 * rub, sadrzaj + margina + unutra * 1.8 + 4 * s);
   const visina = 292 * s, x = rub, y = H - rub - visina;
 
@@ -148,12 +149,12 @@ async function natpis(platno: HTMLCanvasElement, k: Kadar) {
   ctx.font = naslovF; ctx.fillText(k.naslov, tx, y + 92 * s, sirinaTeksta);
   ctx.fillStyle = k.noc ? '#7fd6dc' : '#0f7a85';
   ctx.font = podF; ctx.fillText(k.podnaslov, tx, y + 144 * s, sirinaTeksta);
-  // ispod crte izvori, pa adresa sajta, svako u svom redu
+  // ispod crte adresa sajta, pa autor, svako u svom redu
   ctx.fillStyle = k.noc ? '#8c785e' : '#bba484'; ctx.fillRect(tx, y + 180 * s, sirina - (tx - x) - unutra * 0.8, 1.2 * s);
-  ctx.fillStyle = k.noc ? '#dccab0' : '#695846';
-  ctx.font = izvoriF; ctx.fillText(izvori, tx, y + 222 * s, sirinaTeksta);
   ctx.fillStyle = k.noc ? '#faf0df' : '#30291f';
-  ctx.font = adresaF; ctx.fillText(ADRESA_SAJTA, tx, y + 260 * s, sirinaTeksta);
+  ctx.font = adresaF; ctx.fillText(ADRESA_SAJTA, tx, y + 224 * s, sirinaTeksta);
+  ctx.fillStyle = k.noc ? '#dccab0' : '#695846';
+  ctx.font = autorF; ctx.fillText(autor, tx, y + 260 * s, sirinaTeksta);
 }
 
 export async function napraviSliku(k: Kadar, f: Format): Promise<Blob> {
