@@ -1087,6 +1087,7 @@ I18N.en = {
   'plan.stay.spa.k': 'Spa',
   'plan.stay.spa.t': 'Sanska Ilidža',
   'plan.stay.spa': 'About 13 km upstream, at the foot of Mulež: thermal pools, healing mud and rooms. Check the opening hours before you go.',
+  // campsite: price, facilities and cash only are from campercontact.com #196499 and Google reviews, not from the owner; TODO(verify)
   'plan.stay.camp.k': 'Campsite',
   'plan.stay.camp.t': 'SAN Soul and Nature',
   'plan.stay.camp': 'At the mouth of the Sanica into the Sana, in Begići near Hrustovo. About 13 km from the centre, 15 minutes by car.',

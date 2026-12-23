@@ -1089,6 +1089,7 @@ I18N.bs = {
   'plan.stay.spa.k': 'Banja',
   'plan.stay.spa.t': 'Sanska Ilidža',
   'plan.stay.spa': 'Oko 13 km uzvodno, u podnožju Muleža: termalni bazeni, ljekovito blato i smještaj. Radno vrijeme provjerite prije polaska.',
+  // campsite: price, facilities and cash only are from campercontact.com #196499 and Google reviews, not from the owner; TODO(verify)
   'plan.stay.camp.k': 'Kamp',
   'plan.stay.camp.t': 'SAN Soul and Nature',
   'plan.stay.camp': 'Na ušću Sanice u Sanu, u Begićima kod Hrustova. Oko 13 km od centra, 15 minuta vožnje.',
