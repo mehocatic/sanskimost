@@ -1034,6 +1034,7 @@ I18N.bs = {
   'cat.culture': 'Kultura',
   'cat.camps': 'Logori',
   'cat.memorials': 'Spomen-obilježja',
+  'cat.camping': 'Kampovanje',
 
   // plan page (plan.html); distances, notes and routes come from the place texts and routes.js
   'plan.doctitle': 'Planirajte posjetu · Sanski Most',
@@ -1088,6 +1089,14 @@ I18N.bs = {
   'plan.stay.spa.k': 'Banja',
   'plan.stay.spa.t': 'Sanska Ilidža',
   'plan.stay.spa': 'Oko 13 km uzvodno, u podnožju Muleža: termalni bazeni, ljekovito blato i smještaj. Radno vrijeme provjerite prije polaska.',
+  'plan.stay.camp.k': 'Kamp',
+  'plan.stay.camp.t': 'SAN Soul and Nature',
+  'plan.stay.camp': 'Na ušću Sanice u Sanu, u Begićima kod Hrustova. Oko 13 km od centra, 15 minuta vožnje.',
+  'plan.stay.camp.has': 'Mjesta za šatore i kampere na travi, struja, tuševi, kuhinja za goste, WiFi i veš mašina. Psi su dozvoljeni.',
+  'plan.stay.camp.pay': 'Oko 25 € po noći za dvoje (2026). Plaća se samo gotovinom, u eurima ili KM. Slobodna mjesta provjerite telefonom.',
+  'plan.stay.camp.map': 'Na karti',
+  'plan.stay.camp.nav': 'Navigacija',
+  'plan.stay.camp.safe': 'Kampujte samo u uređenim kampovima. Ne silazite s puteva i označenih staza: u Bosni i Hercegovini još ima minski sumnjivih površina.',
   'plan.stay.list': 'Službeni popis smještaja',
   'plan.stay.tz': 'Turistička zajednica Sanski Most',
   'plan.y.sana.when': '20. juli',
