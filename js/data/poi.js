@@ -5,6 +5,7 @@
 // Points with a page copy their texts from i18n/en.js and i18n/bs.js; the map shows the live texts from there.
 // What could not be confirmed is listed in poi-todo.md.
 // Memorials are added only after Meho approves each one (source for both the location and the nature of the place).
+// Camping (campsites for visitors) is its own category, never "camps".
 // Camps: first kept off the map (Meho, 2026-10-24); on the map since 2026-10-27, when Meho gave the coordinates (see the end of the list).
 
 const POI_CATS = [
@@ -13,6 +14,7 @@ const POI_CATS = [
   { id: "history", color: "#b89b72" },
   { id: "culture", color: "#8e6bb0" },
   { id: "camps", color: "#8c4a4a" },
+  { id: "camping", color: "#b5762a" }, // campsites for visitors; not "camps", which are the wartime camps
   { id: "memorials", color: "#8a8f98" }
 ];
 
@@ -491,6 +493,18 @@ const POI = [
   // Nature of each place: the texts are written from the text Meho pasted on 2026-10-27 (sources named there: inmedia.ba/logor-smrti-sanski-most/ 2016,
   // ratnizlocin.detektor.ba, rtvusk.ba, federalna.ba); the site names no source in the popup.
   // Locations and descriptions confirmed by Meho. For the transfer of 7 July 1992, see the ICTY Karadžić judgement, paragraphs 1416 onwards.
+  {
+    // Google Maps place "SAN - Soul And Nature" (44.690969, 16.7255842), link given by Meho on 2026-12-23.
+    // Facilities: campercontact.com #196499 and Google reviews; TODO(verify) with the owner.
+    id: "kamp-san",
+    cat: "camping",
+    coords: [44.690969, 16.7255842],
+    name: { en: "SAN Soul and Nature campsite", bs: "Kamp SAN Soul and Nature" },
+    short: {
+      en: "A small campsite at the mouth of the Sanica into the Sana, in Begići near Hrustovo. Pitches for tents and campervans, showers and a guest kitchen.",
+      bs: "Mali kamp na ušću Sanice u Sanu, u Begićima kod Hrustova. Mjesta za šatore i kampere, tuševi i kuhinja za goste."
+    }
+  },
   {
     // given by Meho; Inmedia: "Betonirka", a concrete plant, over 1,000 detained
     id: "logor-betonirka",
