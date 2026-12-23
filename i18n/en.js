@@ -293,6 +293,7 @@ I18N.en = {
   'arh.y.c1970': 'c. 1970',
   'arh.y.8182': '1981/82',
   'arh.y.80s': '1980s',
+  'arh.y.c1985': 'c. 1985',
   'arh.y.40s': '1940s',
   'arh.y.apr2024': 'April 2024',
   'arh.end': "Explore the photographs by location",

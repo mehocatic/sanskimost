@@ -295,6 +295,7 @@ I18N.bs = {
   'arh.y.c1970': 'oko 1970.',
   'arh.y.8182': '1981/82.',
   'arh.y.80s': '1980-ih',
+  'arh.y.c1985': 'oko 1985.',
   'arh.y.40s': '1940-ih',
   'arh.y.apr2024': 'april 2024.',
   'arh.end': "Istražite fotografije po mjestu",
