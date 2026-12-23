@@ -1092,7 +1092,7 @@ I18N.bs = {
   'plan.stay.camp.k': 'Kamp',
   'plan.stay.camp.t': 'SAN Soul and Nature',
   'plan.stay.camp': 'Na ušću Sanice u Sanu, u Begićima kod Hrustova. Oko 13 km od centra, 15 minuta vožnje.',
-  'plan.stay.camp.has': 'Mjesta za šatore i kampere na travi, struja, tuševi, kuhinja za goste, WiFi i veš mašina. Psi su dozvoljeni.',
+  'plan.stay.camp.has': 'Mjesta za kampere na travi, struja, tuševi, kuhinja za goste, WiFi i veš mašina. Psi su dozvoljeni.',
   'plan.stay.camp.pay': 'Oko 25 € po noći za dvoje (2026). Plaća se samo gotovinom, u eurima ili KM. Slobodna mjesta provjerite telefonom.',
   'plan.stay.camp.map': 'Na karti',
   'plan.stay.camp.nav': 'Navigacija',

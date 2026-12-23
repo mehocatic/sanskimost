@@ -495,14 +495,15 @@ const POI = [
   // Locations and descriptions confirmed by Meho. For the transfer of 7 July 1992, see the ICTY Karadžić judgement, paragraphs 1416 onwards.
   {
     // Google Maps place "SAN - Soul And Nature" (44.690969, 16.7255842), link given by Meho on 2026-12-23.
-    // Facilities: campercontact.com #196499 and Google reviews; TODO(verify) with the owner.
+    // Facilities: campercontact.com #196499 and Google reviews; TODO(verify) with the owner,
+    // also whether tents are taken (no source says so).
     id: "kamp-san",
     cat: "camping",
     coords: [44.690969, 16.7255842],
     name: { en: "SAN Soul and Nature campsite", bs: "Kamp SAN Soul and Nature" },
     short: {
-      en: "A small campsite at the mouth of the Sanica into the Sana, in Begići near Hrustovo. Pitches for tents and campervans, showers and a guest kitchen.",
-      bs: "Mali kamp na ušću Sanice u Sanu, u Begićima kod Hrustova. Mjesta za šatore i kampere, tuševi i kuhinja za goste."
+      en: "A small campsite at the mouth of the Sanica into the Sana, in Begići near Hrustovo. Pitches for campervans, showers and a guest kitchen.",
+      bs: "Mali kamp na ušću Sanice u Sanu, u Begićima kod Hrustova. Mjesta za kampere, tuševi i kuhinja za goste."
     }
   },
   {
