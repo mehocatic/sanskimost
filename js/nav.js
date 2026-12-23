@@ -46,3 +46,31 @@
   // back on a wide screen the list is the row of links again
   matchMedia('(width > 1100px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
 })();
+
+// "Na vrh" in the footer: glide back up to the top instead of jumping there.
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const ease = t => (t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  let anim = 0;
+  const stop = () => { cancelAnimationFrame(anim); anim = 0; };
+  // a finger or the wheel takes the page back from the glide
+  ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => anim && stop(), { passive: true }));
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.foot-top');
+    if (!a) return;
+    e.preventDefault();
+    const from = scrollY;
+    if (reduce.matches || from < 2) { scrollTo(0, 0); return; }
+    const ms = Math.min(2000, Math.max(900, from / 3)); // longer pages take a little longer
+    if (window.lenis) { window.lenis.scrollTo(0, { duration: ms / 1000, easing: ease }); return; }
+    stop();
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / ms);
+      scrollTo(0, from * (1 - ease(t)));
+      anim = t < 1 ? requestAnimationFrame(step) : 0;
+    };
+    anim = requestAnimationFrame(step);
+  });
+})();
