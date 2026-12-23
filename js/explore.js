@@ -46,6 +46,8 @@
     culture: '<path class="f" d="M4.5 13.5c0-3.2 2.3-5.3 5.3-6.3 3 1 5.3 3.1 5.3 6.3z"/><path d="M4.5 13.5c0-3.2 2.3-5.3 5.3-6.3 3 1 5.3 3.1 5.3 6.3M9.8 7.2V4.8M4.5 13.5v7M15.1 13.5v7M3.5 13.5h12.6"/><path d="M8.3 20.5v-2.7a1.5 1.5 0 0 1 3 0v2.7M18.5 20.5V8.3l1-4 1 4v12.2M17.7 11.6h3.6M2.5 20.5h19.5"/>',
     // a building with a barred window: the places used as camps
     camps: '<path class="f" d="M8.3 9.3h7.4v6.4H8.3z"/><path d="M5 20.5V5.5h14v15M8.3 9.3h7.4v6.4H8.3zM10.8 9.3v6.4M13.2 9.3v6.4M3 20.5h18"/>',
+    // a tent: the campsites
+    camping: '<path class="f" d="M12 4.5 2.8 20.5h18.4z"/><path d="M2 20.5h20M12 4.5 2.8 20.5M12 4.5l9.2 16M10.6 2.2 12 4.5l1.4-2.3M12 12.5l-2.6 8M12 12.5l2.6 8"/>',
     // a memorial stone with a flower laid at it
     memorials: '<path class="f" d="M8 20.5V8.6a4 4 0 0 1 8 0v11.9z"/><path d="M8 20.5V8.6a4 4 0 0 1 8 0v11.9M10.3 10.5h3.4M10.3 13h3.4M4 20.5h16"/><path d="M5.5 20.5v-4.2M5.5 18.6c-1.3-.1-2-.8-2.1-1.8 1.1 0 1.9.7 2.1 1.8z"/><circle class="f" cx="5.5" cy="14.6" r="1.8"/><circle cx="5.5" cy="14.6" r="1.8"/>'
   };

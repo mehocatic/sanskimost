@@ -1032,6 +1032,7 @@ I18N.en = {
   'cat.culture': 'Culture',
   'cat.camps': 'Camps',
   'cat.memorials': 'Memorials',
+  'cat.camping': 'Camping',
 
   // plan page (plan.html); distances, notes and routes come from the place texts and routes.js
   'plan.doctitle': 'Plan your visit · Sanski Most',
@@ -1086,6 +1087,15 @@ I18N.en = {
   'plan.stay.spa.k': 'Spa',
   'plan.stay.spa.t': 'Sanska Ilidža',
   'plan.stay.spa': 'About 13 km upstream, at the foot of Mulež: thermal pools, healing mud and rooms. Check the opening hours before you go.',
+  // campsite: price, facilities and cash only are from campercontact.com #196499 and Google reviews, not from the owner; TODO(verify)
+  'plan.stay.camp.k': 'Campsite',
+  'plan.stay.camp.t': 'SAN Soul and Nature',
+  'plan.stay.camp': 'At the mouth of the Sanica into the Sana, in Begići near Hrustovo. About 13 km from the centre, 15 minutes by car.',
+  'plan.stay.camp.has': 'Grass pitches for campervans, electricity, showers, a guest kitchen, Wi-Fi and a washing machine. Dogs are allowed.',
+  'plan.stay.camp.pay': 'About €25 a night for two (2026). Cash only, in euros or KM. Call ahead to check for free pitches.',
+  'plan.stay.camp.map': 'On the map',
+  'plan.stay.camp.nav': 'Directions',
+  'plan.stay.camp.safe': 'Camp only at campsites. Stay on roads and marked paths: Bosnia and Herzegovina still has areas suspected of mines.',
   'plan.stay.list': 'Official list of accommodation',
   'plan.stay.tz': 'Sanski Most Tourist Board',
   'plan.y.sana.when': '20 July',
