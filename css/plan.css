@@ -254,6 +254,9 @@ main { display: block; }
 .spa .lbl { font-size: .74rem; color: var(--sand); }
 .spa h4 { margin-top: 2px; font-family: var(--serif); font-weight: 400; font-size: 1.3rem; color: var(--fg); }
 .spa p { margin-top: 4px; }
+.camp-a { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px !important; }
+.camp-a a { color: var(--fg); text-underline-offset: 3px; }
+.camp .fine { margin-top: 10px; }
 
 /* the year: twelve months, the seasons as bands, the days as marks, today as a line; then the same as cards */
 .cal { margin-top: 18px; }
