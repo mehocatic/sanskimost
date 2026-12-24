@@ -673,7 +673,6 @@ I18N.bs = {
   'place.archive': 'Arhiv',
   // the lamp over the cave photo (js/lamp.js)
   'place.lamp.mouse': 'Svjetlo prati miš.',
-  'place.lamp.touch': 'Prevucite prstom preko fotografije.',
 
   // "then and now" photos (thennow.js)
   'tn.old': 'Nekad',

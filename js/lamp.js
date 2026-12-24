@@ -1,14 +1,14 @@
 // The lamp in the cave: the photo at the top of a place page is dark and a warm light moves over it (places.js: `lamp` on the hero photo).
 // - A mouse points the light; when it leaves the photo, or before it comes, the light walks slowly along lamp.path.
-// - On a phone the light walks by itself and follows a finger that moves sideways; up and down still scrolls the page, and a tap
-//   still opens the photo (whole and fully lit) in the viewer.
+// - On a phone the light only walks by itself; a finger scrolls the page as usual. A click or a tap still opens the photo (whole and
+//   fully lit) in the viewer.
 // - Two small canvases stretched over the photo (a quarter of its size, the light has no sharp edges): the dark with a hole in it,
 //   and the warm light. They are drawn only while the photo is on the screen.
 // - With reduced motion there is no lamp, only the photo.
 window.CaveLamp = (() => {
   const SCALE = 4;           // canvas pixels are this many times larger than CSS pixels
   const LAP = 22;            // seconds for one walk along the path
-  const IDLE = 1600;         // ms after the mouse or finger is gone until the light walks on by itself
+  const IDLE = 1600;         // ms after the mouse is gone until the light walks on by itself
   const WARM = '255,214,150';
 
   // a point on the closed curve through the points of the path, k = 0..1
@@ -21,7 +21,7 @@ window.CaveLamp = (() => {
     });
   }
 
-  // head: the header (gets the class has-lamp), box: the holder of the photo, img: the photo, hit: what takes the mouse and the finger,
+  // head: the header (gets the class has-lamp), box: the holder of the photo, img: the photo, hit: what takes the mouse,
   // path: points of the photo (x from the left, y from the top, 0..1), onUse: called once when the visitor has moved the light
   function start({ head, box, img, hit, path, onUse }) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -102,16 +102,9 @@ window.CaveLamp = (() => {
       if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
     };
 
-    const point = e => { const r = box.getBoundingClientRect(); aim = [e.clientX - r.left, e.clientY - r.top]; aimed = performance.now(); holding = true; };
+    const point = e => { if (e.pointerType !== 'mouse') return; const r = box.getBoundingClientRect(); aim = [e.clientX - r.left, e.clientY - r.top]; aimed = performance.now(); holding = true; };
     const leave = () => { if (holding) { holding = false; aimed = performance.now(); } };
-    let down = null;                               // where a finger touched the photo
-    hit.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') down = [e.clientX, e.clientY]; });
-    hit.addEventListener('pointermove', e => {
-      // a finger points the light only once it moves, so a tap that opens the photo does not
-      if (e.pointerType !== 'mouse' && !(holding || (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8))) return;
-      point(e);
-    });
-    for (const type of ['pointerup', 'pointercancel']) hit.addEventListener(type, e => { if (e.pointerType !== 'mouse') { down = null; leave(); } });
+    hit.addEventListener('pointermove', point);
     hit.addEventListener('pointerleave', leave);
 
     new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; run(); }).observe(box);

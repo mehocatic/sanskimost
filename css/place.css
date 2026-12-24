@@ -46,7 +46,7 @@ body { color: var(--fg); min-height: 100svh; }
 .lamp-dark, .lamp-warm { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .lamp-dark[hidden], .lamp-warm[hidden] { display: none; }
 .lamp-warm { mix-blend-mode: soft-light; }
-.has-lamp .hero-open { background: linear-gradient(to top, rgba(10, 12, 12, .72) 0%, rgba(10, 12, 12, 0) 45%); touch-action: pan-y; }
+.has-lamp .hero-open { background: linear-gradient(to top, rgba(10, 12, 12, .72) 0%, rgba(10, 12, 12, 0) 45%); }
 .lamp-hint { display: none; margin-top: .7rem; font-size: .9rem; color: rgba(246, 244, 238, .78); transition: opacity .8s ease; }
 .has-lamp .lamp-hint { display: block; }
 .lamp-hint.done { opacity: 0; }
