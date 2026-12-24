@@ -7,7 +7,7 @@ import { IKONE, postaviIkone } from './ikone';
 import { bingoKodDvorane, pogledMuleza, dopuniMjesto } from './mjesta-dopune';
 import { stambeneZgrade } from './stambene-zgrade';
 import { postaviPopis, type Cilj } from './popis';
-import { engleski, naziv as nazivEn, tekst } from './jezik';
+import { jezik, naziv as nazivEn, poJeziku, tekst } from './jezik';
 import { sDruge, uz } from './izvor';
 import { postaviOdabir, type Objekat } from './odabir';
 import { dodatniOkviri, skriveniOkviri } from './okviri';
@@ -428,7 +428,7 @@ async function pokreni() {
     });
     if (noc) adresa.set('noc', '1');
     if (zima) adresa.set('zima', '1');
-    if (engleski()) adresa.set('lang', 'en');
+    if (jezik() !== 'bs') adresa.set('lang', jezik());
     // naslov slike: najbliže mjesto općine koje je u kadru, inače sam grad
     let naslov = 'Sanski Most';
     if (op) {
@@ -441,7 +441,7 @@ async function pokreni() {
       const naj = vidljiva.sort((a, b2) => Math.hypot(o[a.id][0] - c.x, o[a.id][1] - c.y) - Math.hypot(o[b2.id][0] - c.x, o[b2.id][1] - c.y))[0];
       if (naj && mppSada() < 3) naslov = nazivEn(naj.naziv);
     }
-    const mapa = engleski() ? '3D map' : '3D mapa';
+    const mapa = poJeziku('3D mapa', '3D map', '3D-Karte');
     return {
       viewer, crossOrigin: sDruge ? 'Anonymous' : false, noc,
       pozadina: noc ? '#0f1830' : zima ? '#d5dbe4' : '#c9d3bd',

@@ -1,7 +1,7 @@
 // Ekran učitavanja: oblaci i kratke rečenice preko karte dok se ne učitaju prve pločice.
 // Nema umjetnog čekanja: čim je karta spremna, oblaci se razmaknu.
 import './ucitavanje.css';
-import { engleski, tekst } from './jezik';
+import { jezik, tekst } from './jezik';
 
 const RECENICA = 11;        // ključevi map3d.load.1 ... map3d.load.11 u i18n/*.js
 const SVAKIH_MS = 1700;
@@ -13,9 +13,12 @@ const REZERVA = {
   en: ['The map is loading', 'Letting the water into the Sana…', 'Laying the stones of Kamengrad Fortress…', 'Building 27,537 buildings…',
     'Laying 1,629 km of roads…', 'Filling 51 lakes…', 'Guiding 185 km of rivers through the valleys…', 'Planting about 18.5 million trees…',
     'Switching on 614 street lights…', 'Raising the minaret of the Hamzibeg Mosque…', 'Starting the Bliha Waterfall…', 'Unrolling 955 km² of the municipality…'],
+  de: ['Die Karte wird geladen', 'Das Wasser wird in die Sana gelassen…', 'Die Steine der Burg Kamengrad werden gesetzt…', '27.537 Gebäude werden gebaut…',
+    '1.629 km Straßen werden verlegt…', '51 Seen werden gefüllt…', '185 km Flüsse werden durch die Täler geführt…', 'Etwa 18,5 Millionen Bäume werden gepflanzt…',
+    '614 Straßenlaternen werden eingeschaltet…', 'Das Minarett der Hamzibeg-Moschee wird errichtet…', 'Der Bliha-Wasserfall wird angestellt…', '955 km² Gemeinde werden ausgerollt…'],
 };
 // n = 0 je natpis za čitače ekrana, 1 ... RECENICA su rečenice
-const recenica = (n: number) => tekst(n ? `map3d.load.${n}` : 'map3d.loading') || REZERVA[engleski() ? 'en' : 'bs'][n];
+const recenica = (n: number) => tekst(n ? `map3d.load.${n}` : 'map3d.loading') || REZERVA[jezik()][n];
 
 export function postaviUcitavanje() {
   const ekran = document.getElementById('kt-ucitavanje');

@@ -1,11 +1,19 @@
-// Engleski prikaz mjesta na karti. Podaci o mjestima (nazivi, vrste, opisi) su na bosanskom, pa se pri
+// Engleski i njemački prikaz mjesta na karti (njemačke tablice su u jezik-de.ts). Podaci o mjestima (nazivi, vrste, opisi) su na bosanskom, pa se pri
 // prikazu prevode iz ovih tablica; što nije u tablici, ostaje kako jest. Tekstovi sučelja su u i18n/*.js
 // (ključevi map3d.*), a jezik određuje js/i18n.js zajedno sa ostatkom sajta.
+
+import { NAZIVI_DE, VRSTE_DE, OPISI_DE, POTPISI_DE } from './jezik-de';
 
 type I18n = { lang: string; t: (kljuc: string) => string };
 const i18n = (): I18n | undefined => (window as unknown as { I18n?: I18n }).I18n;
 
-export const engleski = () => i18n()?.lang === 'en';
+export type Jezik = 'bs' | 'en' | 'de';
+export const jezik = (): Jezik => {
+  const l = i18n()?.lang;
+  return l === 'en' || l === 'de' ? l : 'bs';
+};
+// tekst po jeziku, kad ključa u i18n nema (stari keš ili greška pri učitavanju)
+export const poJeziku = (bs: string, en: string, de: string) => ({ bs, en, de })[jezik()];
 export const tekst = (kljuc: string) => i18n()?.t(kljuc) || '';
 
 const NAZIVI: Record<string, string> = {
@@ -303,11 +311,18 @@ const POTPISI: Record<string, string> = {
 
 const ima = (m: Record<string, string>, k: string | undefined) => (k !== undefined && Object.prototype.hasOwnProperty.call(m, k) ? m[k] : undefined);
 
-export const naziv = (bs: string) => (engleski() ? ima(NAZIVI, bs) ?? bs : bs);
-export const vrsta = (bs: string) => (engleski() ? ima(VRSTE, bs) ?? bs : bs);
-export const potpis = (bs: string) => (engleski() ? ima(POTPISI, bs) ?? bs : bs);
+const TABLICE = {
+  en: { nazivi: NAZIVI, vrste: VRSTE, opisi: OPISI, potpisi: POTPISI },
+  de: { nazivi: NAZIVI_DE, vrste: VRSTE_DE, opisi: OPISI_DE, potpisi: POTPISI_DE },
+};
+const tablice = () => { const j = jezik(); return j === 'bs' ? undefined : TABLICE[j]; };
+
+export const naziv = (bs: string) => { const t = tablice(); return t ? ima(t.nazivi, bs) ?? bs : bs; };
+export const vrsta = (bs: string) => { const t = tablice(); return t ? ima(t.vrste, bs) ?? bs : bs; };
+export const potpis = (bs: string) => { const t = tablice(); return t ? ima(t.potpisi, bs) ?? bs : bs; };
 // opis objekta: po oznaci, a ako nje nema (Centar, Korzo), po nazivu; bosanski tekst ostaje ako prijevoda nema
 export function opis(id: string, nazivBs: string, bs: string | undefined): string | undefined {
-  if (!engleski() || !bs) return bs;
-  return ima(OPISI, id) ?? ima(OPISI, nazivBs) ?? ima(OPISI, bs) ?? bs;
+  const t = tablice();
+  if (!t || !bs) return bs;
+  return ima(t.opisi, id) ?? ima(t.opisi, nazivBs) ?? ima(t.opisi, bs) ?? bs;
 }
