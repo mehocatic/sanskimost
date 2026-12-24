@@ -96,7 +96,28 @@
     document.body.classList.add('hero-page');
     heroItem.btn = heroBtn;
     heroBtn.addEventListener('click', () => openLightbox(heroItem));
-    if (e.lamp && img && window.CaveLamp) { head.classList.add('cave'); if (e.lamp.ar) heroBox.style.setProperty('--ar', e.lamp.ar); startLamp(e.lamp, img); }
+    if (e.lamp && img && window.CaveLamp) startCave(e, h, img);
+  }
+
+  // the header of a cave (place.css): the photo stands at the right in its own proportions, and the rock goes on to the left of it:
+  // the same photo mirrored at its edge, so the light has something to fall on across the whole header
+  function startCave(e, holder, img) {
+    head.classList.add('cave');
+    holder.classList.add('cave-photo');
+    if (e.lamp.ar) heroBox.style.setProperty('--ar', e.lamp.ar);
+    if (!phone.matches) {
+      const wall = document.createElement('div');
+      wall.className = 'cave-wall';
+      for (let i = 0; i < 3; i++) {
+        const tile = new Image();
+        tile.alt = '';
+        if (e.srcset) { tile.sizes = img.sizes; tile.srcset = e.srcset; }
+        tile.src = e.src;
+        wall.appendChild(tile);
+      }
+      heroBox.prepend(wall);
+    }
+    startLamp(e.lamp, img);
   }
 
   // a cave: the photo is dark and a light moves over it (lamp.js), and with a mouse one line under the title says how; the line goes when it was used

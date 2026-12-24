@@ -39,23 +39,25 @@ window.CaveLamp = (() => {
       const r = box.getBoundingClientRect();
       if (!r.width || !r.height) return;
       W = r.width; H = r.height;
-      R = Math.min(W * .27, Math.max(105, W * .15));
+      R = Math.min(W * .27, Math.max(105, H * .3));
       for (const c of [dark, warm]) { c.width = Math.ceil(W / SCALE); c.height = Math.ceil(H / SCALE); }
       if (raf || !placed) return;
       draw(0);
     }
 
-    // a point of the photo on the screen: the photo is cropped by object-fit: cover, and a point outside the crop moves to its edge
+    // a point of the photo on the screen: the photo may take only a part of the box, it is cropped by object-fit: cover, and a point
+    // outside the crop moves to its edge
     function onScreen([px, py]) {
-      const nw = img.naturalWidth || 1, nh = img.naturalHeight || 1, s = Math.max(W / nw, H / nh);
+      const a = box.getBoundingClientRect(), b = img.getBoundingClientRect(), w = b.width || W, h = b.height || H;
+      const nw = img.naturalWidth || 1, nh = img.naturalHeight || 1, s = Math.max(w / nw, h / nh);
       const [ox, oy] = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
-      return inside((W - nw * s) * ox + px * nw * s, (H - nh * s) * oy + py * nh * s);
+      return inside(b.left - a.left + (w - nw * s) * ox + px * nw * s, b.top - a.top + (h - nh * s) * oy + py * nh * s);
     }
 
-    // the light stays on the photo, also when the mouse is in the dark beside it
+    // the light stays a little inside the edges
     function inside(px, py) {
-      const m = R * .5, left = box.offsetLeft > 0 ? Math.max(m, W * .25) : m; // a photo with dark on its left fades out there (place.css)
-      return [Math.min(W - m, Math.max(left, px)), Math.min(H - m, Math.max(m, py))];
+      const m = R * .5;
+      return [Math.min(W - m, Math.max(m, px)), Math.min(H - m, Math.max(m, py))];
     }
 
     // one radial gradient, stretched a little in the direction of a quick move
