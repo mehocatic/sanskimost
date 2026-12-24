@@ -96,6 +96,24 @@
     document.body.classList.add('hero-page');
     heroItem.btn = heroBtn;
     heroBtn.addEventListener('click', () => openLightbox(heroItem));
+    if (e.lamp && img && window.CaveLamp) startLamp(e.lamp, img);
+  }
+
+  // a cave: the photo is dark and a light moves over it (lamp.js), with one line under the title that says how; the line goes when it was used
+  function startLamp(lamp, img) {
+    const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const key = mouse ? 'place.lamp.mouse' : 'place.lamp.touch';
+    // a visitor may still have older language files in the cache, without these texts
+    const spare = { 'place.lamp.mouse': ['Svjetlo prati miš.', 'The light follows the mouse.'], 'place.lamp.touch': ['Prevucite prstom preko fotografije.', 'Swipe across the photo.'] };
+    const hint = document.createElement('p');
+    hint.className = 'lamp-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    const say = () => { hint.textContent = I18n.t(key) || spare[key][I18n.lang === 'bs' ? 0 : 1]; };
+    say();
+    window.addEventListener('langchange', say);
+    head.querySelector('.place-head-text').appendChild(hint);
+    const go = () => window.CaveLamp.start({ head, box: heroBox, img, hit: heroBtn, path: lamp.path, onUse: () => hint.classList.add('done') });
+    if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
   }
 
   // the slider shows the other photos; the hero is not repeated in it (it is still in the viewer)

@@ -24,6 +24,8 @@
 //             landscape photo at least about 1600 px wide. A place without one gets a banner: its main photo (main: true,
 //             otherwise the first) blurred and darkened across the whole width, with the same photo sharp and whole on it,
 //             never larger than it is. Nothing is ever enlarged by the banner.
+//           - lamp: { path } on a hero photo of a cave: the photo is dark and a light moves over it (js/lamp.js). path: the points the light
+//             passes when nobody points it, [x, y] from the top left corner of the photo (0 to 1), in a circle, starting at the first
 //           - pos / posM: object-position of the hero on wide screens / on phones (CSS, e.g. "50% 30%")
 //           The gallery is a masonry of the other photos, each whole in its own proportions (the photo at the top of the page
 //           is not repeated there, but it is in the viewer). In the viewer every photo is shown whole (object-fit: contain).
@@ -171,7 +173,8 @@ const PLACES = [
       pic("dabarska.jpg"),
       // dabarska2.webp and dabarska7.webp carry the Canva authors "lejla avdagic" / "Antonio Ivičević" in their metadata; that is the
       // account that exported the file, not necessarily the photographer, so no author is set
-      pic("dabarska2.webp", { hero: true, pos: "50% 50%", posM: "60% 50%", srcset: "photos/dabarska2-1200.webp 1200w, photos/dabarska2.webp 1640w" }), // 1640 x 924
+      pic("dabarska2.webp", { hero: true, pos: "50% 50%", posM: "60% 50%", srcset: "photos/dabarska2-1200.webp 1200w, photos/dabarska2.webp 1640w",
+        lamp: { path: [[.62, .6], [.74, .4], [.56, .2], [.32, .3], [.24, .5], [.45, .42]] } }), // 1640 x 924; the lamp: the man, the right wall, the vault, the left wall and back
       pic("dabarska3.jpg"),
       pic("dabarska4.jpg"),
       pic("dabarska6.jpg"), // has a "DOK" mark at the bottom, probably the author's
