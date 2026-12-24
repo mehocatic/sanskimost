@@ -83,7 +83,7 @@
       head.classList.remove('has-hero');
       document.body.classList.remove('hero-page');
       heroBox.hidden = heroBtn.hidden = true;
-    }, true, { srcset: e.srcset, sizes: '100vw' });
+    }, true, { srcset: e.srcset, sizes: e.lamp ? '(max-width: 768px) 180vw, 1640px' : '100vw' }); // a cave is wider than the phone (cropped)
     const img = h.querySelector('img');
     if (img) {
       img.alt = '';
@@ -96,7 +96,7 @@
     document.body.classList.add('hero-page');
     heroItem.btn = heroBtn;
     heroBtn.addEventListener('click', () => openLightbox(heroItem));
-    if (e.lamp && img && window.CaveLamp) startLamp(e.lamp, img);
+    if (e.lamp && img && window.CaveLamp) { head.classList.add('cave'); startLamp(e.lamp, img); }
   }
 
   // a cave: the photo is dark and a light moves over it (lamp.js), and with a mouse one line under the title says how; the line goes when it was used

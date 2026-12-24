@@ -49,8 +49,13 @@ window.CaveLamp = (() => {
     function onScreen([px, py]) {
       const nw = img.naturalWidth || 1, nh = img.naturalHeight || 1, s = Math.max(W / nw, H / nh);
       const [ox, oy] = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
-      const m = R * .5, sx = (W - nw * s) * ox + px * nw * s, sy = (H - nh * s) * oy + py * nh * s;
-      return [Math.min(W - m, Math.max(m, sx)), Math.min(H - m, Math.max(m, sy))];
+      return inside((W - nw * s) * ox + px * nw * s, (H - nh * s) * oy + py * nh * s);
+    }
+
+    // the light stays on the photo, also when the mouse is in the dark beside it
+    function inside(px, py) {
+      const m = R * .5, left = box.offsetLeft > 0 ? Math.max(m, W * .25) : m; // a photo with dark on its left fades out there (place.css)
+      return [Math.min(W - m, Math.max(left, px)), Math.min(H - m, Math.max(m, py))];
     }
 
     // one radial gradient, stretched a little in the direction of a quick move
@@ -102,7 +107,7 @@ window.CaveLamp = (() => {
       if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
     };
 
-    const point = e => { if (e.pointerType !== 'mouse') return; const r = box.getBoundingClientRect(); aim = [e.clientX - r.left, e.clientY - r.top]; aimed = performance.now(); holding = true; };
+    const point = e => { if (e.pointerType !== 'mouse') return; const r = box.getBoundingClientRect(); aim = inside(e.clientX - r.left, e.clientY - r.top); aimed = performance.now(); holding = true; };
     const leave = () => { if (holding) { holding = false; aimed = performance.now(); } };
     hit.addEventListener('pointermove', point);
     hit.addEventListener('pointerleave', leave);

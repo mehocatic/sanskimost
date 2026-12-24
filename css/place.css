@@ -41,12 +41,18 @@ body { color: var(--fg); min-height: 100svh; }
   .place-head.has-hero h1 { font-size: clamp(3rem, 5.4vw, 4.6rem); }
 }
 
-/* the lamp in the cave (lamp.js): the dark and the warm light over the photo; the gradient under the title is lighter, the dark does its work */
+/* the lamp in the cave (lamp.js): the dark and the warm light over the photo */
+/* the photo of a cave does not fill the header: it stands at the right (on a phone at the top) at about its own sharpness, and its edges go into the dark */
 .place-hero { isolation: isolate; }
+.place-head.cave { background: #0a0b0b; }
+.cave .place-hero { bottom: 27%; --fade: linear-gradient(to top, transparent, #000 42%); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+.cave .hero-open { background: linear-gradient(to top, rgba(10, 11, 11, .6) 0%, rgba(10, 11, 11, 0) 50%); }
+@media (min-width: 769px) {
+  .cave .place-hero { bottom: 0; left: auto; aspect-ratio: 16 / 9; max-width: 100%; --fade: linear-gradient(to right, transparent, #000 28%); }
+}
 .lamp-dark, .lamp-warm { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .lamp-dark[hidden], .lamp-warm[hidden] { display: none; }
 .lamp-warm { mix-blend-mode: soft-light; }
-.has-lamp .hero-open { background: linear-gradient(to top, rgba(10, 12, 12, .72) 0%, rgba(10, 12, 12, 0) 45%); }
 .lamp-hint { display: none; margin-top: .7rem; font-size: .9rem; color: rgba(246, 244, 238, .78); transition: opacity .8s ease; }
 .has-lamp .lamp-hint { display: block; }
 .lamp-hint.done { opacity: 0; }
