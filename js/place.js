@@ -96,7 +96,7 @@
     document.body.classList.add('hero-page');
     heroItem.btn = heroBtn;
     heroBtn.addEventListener('click', () => openLightbox(heroItem));
-    if (e.lamp && img && window.CaveLamp) { head.classList.add('cave'); startLamp(e.lamp, img); }
+    if (e.lamp && img && window.CaveLamp) { head.classList.add('cave'); if (e.lamp.ar) heroBox.style.setProperty('--ar', e.lamp.ar); startLamp(e.lamp, img); }
   }
 
   // a cave: the photo is dark and a light moves over it (lamp.js), and with a mouse one line under the title says how; the line goes when it was used
