@@ -83,7 +83,7 @@
       head.classList.remove('has-hero');
       document.body.classList.remove('hero-page');
       heroBox.hidden = heroBtn.hidden = true;
-    }, true, { srcset: e.srcset, sizes: '100vw' });
+    }, true, { srcset: e.srcset, sizes: e.lamp ? '(max-width: 768px) 180vw, 1640px' : '100vw' }); // a cave is wider than the phone (cropped)
     const img = h.querySelector('img');
     if (img) {
       img.alt = '';
@@ -96,6 +96,44 @@
     document.body.classList.add('hero-page');
     heroItem.btn = heroBtn;
     heroBtn.addEventListener('click', () => openLightbox(heroItem));
+    if (e.lamp && img && window.CaveLamp) startCave(e, h, img);
+  }
+
+  // the header of a cave (place.css): the photo stands at the right in its own proportions, and the rock goes on to the left of it:
+  // the same photo mirrored at its edge, so the light has something to fall on across the whole header
+  function startCave(e, holder, img) {
+    head.classList.add('cave');
+    holder.classList.add('cave-photo');
+    if (e.lamp.ar) heroBox.style.setProperty('--ar', e.lamp.ar);
+    if (!phone.matches) {
+      const wall = document.createElement('div');
+      wall.className = 'cave-wall';
+      for (let i = 0; i < 3; i++) {
+        const tile = new Image();
+        tile.alt = '';
+        if (e.srcset) { tile.sizes = img.sizes; tile.srcset = e.srcset; }
+        tile.src = e.src;
+        wall.appendChild(tile);
+      }
+      heroBox.prepend(wall);
+    }
+    startLamp(e.lamp, img);
+  }
+
+  // a cave: the photo is dark and a light moves over it (lamp.js), and with a mouse one line under the title says how; the line goes when it was used
+  function startLamp(lamp, img) {
+    const hint = document.createElement('p');
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      hint.className = 'lamp-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      // a visitor may still have older language files in the cache, without this text
+      const say = () => { hint.textContent = I18n.t('place.lamp.mouse') || (I18n.lang === 'bs' ? 'Svjetlo prati miš.' : 'The light follows the mouse.'); };
+      say();
+      window.addEventListener('langchange', say);
+      head.querySelector('.place-head-text').appendChild(hint);
+    }
+    const go = () => window.CaveLamp.start({ head, box: heroBox, img, hit: heroBtn, path: lamp.path, onUse: () => hint.classList.add('done') });
+    if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
   }
 
   // the slider shows the other photos; the hero is not repeated in it (it is still in the viewer)
