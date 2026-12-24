@@ -669,6 +669,9 @@ I18N.en = {
   'lb.photo': 'Photo',
   'lb.source': 'Source',
   'place.archive': 'Archive',
+  // the lamp over the cave photo (js/lamp.js)
+  'place.lamp.mouse': 'The light follows the mouse.',
+  'place.lamp.touch': 'Swipe across the photo.',
 
   // "then and now" photos (thennow.js)
   'tn.old': 'Then',
