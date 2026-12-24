@@ -15,7 +15,7 @@ export const pageUrl = f => (f === 'index.html' ? '/' : '/' + f.replace(/\.html$
 // Jezicke datoteke ucitane kao u pregledniku (window.I18N)
 export function loadI18n() {
   const ctx = {}; ctx.window = ctx;
-  for (const l of ['en', 'bs']) vm.runInNewContext(read(`i18n/${l}.js`), ctx);
+  for (const l of ['en', 'bs', 'de']) vm.runInNewContext(read(`i18n/${l}.js`), ctx);
   return ctx.window.I18N;
 }
 export function loadPlaces() {
