@@ -670,6 +670,7 @@ I18N.de = {
   'lb.photo': 'Foto',
   'lb.source': 'Quelle',
   'place.archive': 'Archiv',
+  'place.lamp.mouse': 'Das Licht folgt der Maus.',
 
   // Fotos „damals und heute“ (thennow.js)
   'tn.old': 'Damals',

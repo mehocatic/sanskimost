@@ -127,7 +127,7 @@
       hint.className = 'lamp-hint';
       hint.setAttribute('aria-hidden', 'true');
       // a visitor may still have older language files in the cache, without this text
-      const say = () => { hint.textContent = I18n.t('place.lamp.mouse') || (I18n.lang === 'bs' ? 'Svjetlo prati miš.' : 'The light follows the mouse.'); };
+      const say = () => { hint.textContent = I18n.t('place.lamp.mouse') || ({bs: 'Svjetlo prati miš.', de: 'Das Licht folgt der Maus.'})[I18n.lang] || 'The light follows the mouse.'; };
       say();
       window.addEventListener('langchange', say);
       head.querySelector('.place-head-text').appendChild(hint);
