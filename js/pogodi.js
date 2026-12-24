@@ -8,7 +8,8 @@
   const $ = id => document.getElementById(id);
   const t = (k, v) => I18n.t(k, v);
   // texts of the question bank carry both languages: [bosnian, english]
-  const T = v => Array.isArray(v) ? v[I18n.lang === 'bs' ? 0 : 1] : v;
+  // a text in the bank is plain or [bs, en, de]; German falls back to English where a text has none (ranked rows from the server)
+  const T = v => Array.isArray(v) ? (I18n.lang === 'de' && v[2]) || v[I18n.lang === 'bs' ? 0 : 1] : v;
   const S = window.KVS;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ROUNDS = 10, PHOTOS = 6, SEEN = 'sm-pogodi-seen', LIVES = 3;
@@ -26,7 +27,7 @@
   const pct = y => (y - Y0) / (Y1 - Y0) * 100;
   // a ruler holds years or, when the question has a unit, plain numbers (km, m, inhabitants)
   let UNIT = '';
-  const nf = n => n.toLocaleString(I18n.lang === 'bs' ? 'de' : 'en').replace('-', '−');
+  const nf = n => n.toLocaleString(I18n.lang === 'en' ? 'en' : 'de').replace('-', '−');
   const fmt = y => UNIT ? `${nf(y)} ${UNIT}` : (y < 0 ? t('kv.bce', { n: -y }) : String(y));
 
   // Left out: documents, photographs with only a rough date (unless marked quiz: true, e.g. Tito's visit, about 1972),
@@ -278,7 +279,7 @@
       try {
         const result = await ranked.answer(at + 1, pickQ ? choice : +range.value);
         if (r.kind === 'photo') r.p.y = result.target;
-        else Object.assign(r.q, {ok:result.ok, y:result.target, a:result.a, source:result.source});
+        else Object.assign(r.q, {ok:result.ok, y:result.target, a:Array.isArray(result.a) && r.q.aDe ? [result.a[0], result.a[1], r.q.aDe] : result.a, source:result.source});
         serverPoints = result.points;
         choice = result.choice;
         if (!pickQ) setYear(result.choice);
@@ -451,7 +452,7 @@
     const validMax = {mix:[1000], quiz:[1000,2000], surv:[0]};
     if (!Object.hasOwn(validMax,game) || !validMax[game].includes(max) ||
         !Number.isInteger(score) || score > (game === 'surv' ? 8000 : max) ||
-        (game === 'surv' && score % 100 !== 0) || !['bs','en'].includes(lang) ||
+        (game === 'surv' && score % 100 !== 0) || !['bs','en','de'].includes(lang) ||
         !A.photos.some(p => p.f === photo)) return null;
     return {game, score, max, photo, lang};
   }

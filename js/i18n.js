@@ -1,4 +1,4 @@
-// Language switch (EN | BS) for every page. Texts: i18n/en.js and i18n/bs.js; a text missing in bs shows the English one.
+// Language switch (BS | EN | DE) for every page. Texts: i18n/en.js, i18n/bs.js and i18n/de.js; a text missing in bs or de shows the English one.
 // Elements are marked in the HTML:
 //   data-i18n="key"             textContent
 //   data-i18n-html="key"        innerHTML (keys ending in .html)
@@ -7,12 +7,12 @@
 // Page scripts re-render their own texts on the "langchange" event ("beforelangchange" fires first).
 // The choice is kept in localStorage when it is available; without it the page still works, in Bosnian (the default language).
 window.I18n = (() => {
-  const LANGS = ['en', 'bs'];
+  const LANGS = ['en', 'bs', 'de'];
   const KEY = 'lang';
   let lang = 'bs';
   try { const saved = localStorage.getItem(KEY); if (LANGS.includes(saved)) lang = saved; } catch (e) { /* no storage */ }
-  // ?lang=en (or ?lang=bs) in the address wins over the saved choice and becomes the saved choice;
-  // this is the English address that search engines get from hreflang and the sitemap
+  // ?lang=en, ?lang=de (or ?lang=bs) in the address wins over the saved choice and becomes the saved choice;
+  // these are the English and German addresses that search engines get from hreflang and the sitemap
   const fromUrl = new URLSearchParams(location.search).get('lang');
   if (LANGS.includes(fromUrl)) {
     lang = fromUrl;
@@ -49,7 +49,7 @@ window.I18n = (() => {
     return (texts('en', p).see || []).map((en, i) => ({ slug: (p.see && p.see[i]) || undefined, text: own[i] || en }));
   }
 
-  // The address bar shows the language: ?lang=en for English; an existing lang parameter is kept and updated
+  // The address bar shows the language: ?lang=en for English, ?lang=de for German; an existing lang parameter is kept and updated
   function syncAddress() {
     const q = new URLSearchParams(location.search);
     if (q.get('lang') === lang || (!q.has('lang') && lang === 'bs')) return;
@@ -57,7 +57,7 @@ window.I18n = (() => {
     try { history.replaceState(history.state, '', `${location.pathname}?${q}${location.hash}`); } catch (e) { /* the address just is not updated */ }
   }
 
-  // canonical, hreflang (bs, en, x-default) and og:url for this page; only ?slug= (place pages) is part of a page's address
+  // canonical, hreflang (bs, en, de, x-default) and og:url for this page; only ?slug= (place pages) is part of a page's address
   function syncHead() {
     if (document.querySelector('meta[name="robots"][content*="noindex"]')) return;
     const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
@@ -65,7 +65,7 @@ window.I18n = (() => {
     const url = l => {
       const q = new URLSearchParams();
       if (slug) q.set('slug', slug);
-      if (l === 'en') q.set('lang', 'en');
+      if (l !== 'bs') q.set('lang', l);
       return SITE + path + (q.toString() ? `?${q}` : '');
     };
     const link = (rel, hreflang) => {
@@ -82,6 +82,7 @@ window.I18n = (() => {
     link('canonical').href = url(lang);
     link('alternate', 'bs').href = url('bs');
     link('alternate', 'en').href = url('en');
+    link('alternate', 'de').href = url('de');
     link('alternate', 'x-default').href = url('bs');
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.content = url(lang);
@@ -104,8 +105,8 @@ window.I18n = (() => {
         if (p) el.textContent = place(p, 'name');
       });
     }
-    // Open Graph locale follows the language: bs_BA or en_US, the other one as alternate
-    const loc = { bs: 'bs_BA', en: 'en_US' };
+    // Open Graph locale follows the language: bs_BA, en_US or de_DE; the alternate is Bosnian, or English on the Bosnian page
+    const loc = { bs: 'bs_BA', en: 'en_US', de: 'de_DE' };
     const ogLoc = document.querySelector('meta[property="og:locale"]');
     const ogAlt = document.querySelector('meta[property="og:locale:alternate"]');
     if (ogLoc) ogLoc.content = loc[lang];
@@ -124,14 +125,14 @@ window.I18n = (() => {
     dispatchEvent(new Event('langchange'));
   }
 
-  // BS / EN in the main menu (Bosnian, the default language, first)
+  // BS / EN / DE in the main menu (Bosnian, the default language, first)
   const nav = document.querySelector('.site-nav');
   if (nav) {
     const box = document.createElement('div');
     box.className = 'lang-switch';
     box.setAttribute('role', 'group');
     box.dataset.i18nAttr = 'aria-label:nav.lang';
-    [['bs', 'BS', 'Bosanski'], ['en', 'EN', 'English']].forEach(([code, label, full], i) => {
+    [['bs', 'BS', 'Bosanski'], ['en', 'EN', 'English'], ['de', 'DE', 'Deutsch']].forEach(([code, label, full], i) => {
       if (i) {
         const sep = document.createElement('span');
         sep.setAttribute('aria-hidden', 'true');

@@ -4,7 +4,7 @@
 // širokom ekranu, gdje bi uski Story kadar inače imao premalo piksela.
 import OpenSeadragon from 'openseadragon';
 import { IKONE } from './ikone';
-import { engleski, tekst } from './jezik';
+import { poJeziku, tekst } from './jezik';
 
 export type Format = { id: 'story' | 'post' | 'kvadrat'; sirina: number; visina: number };
 export const FORMATI: Format[] = [
@@ -26,24 +26,24 @@ export type Kadar = {
 };
 
 // tekst sučelja; dok preglednik ima stari i18n fajl u kešu (do 4 h), vrijedi tekst iz koda
-const t = (kljuc: string, bs: string, en: string) => tekst(kljuc) || (engleski() ? en : bs);
+const t = (kljuc: string, bs: string, en: string, de: string) => tekst(kljuc) || poJeziku(bs, en, de);
 const T = {
-  dugme: () => t('map3d.photo', 'Fotografija kadra', 'Photo of this view'),
-  naslov: () => t('map3d.share.title', 'Podijeli', 'Share'),
-  format: () => t('map3d.share.format', 'Format slike', 'Image format'),
+  dugme: () => t('map3d.photo', 'Fotografija kadra', 'Photo of this view', 'Foto dieser Ansicht'),
+  naslov: () => t('map3d.share.title', 'Podijeli', 'Share', 'Teilen'),
+  format: () => t('map3d.share.format', 'Format slike', 'Image format', 'Bildformat'),
   story: () => 'Story',
-  post: () => t('map3d.share.post', 'Objava', 'Post'),
-  kvadrat: () => t('map3d.share.square', 'Kvadrat', 'Square'),
-  podijeli: () => t('map3d.share.share', 'Podijeli', 'Share'),
-  sacuvaj: () => t('map3d.share.save', 'Sačuvaj', 'Save'),
-  kopiraj: () => t('map3d.share.copy', 'Kopiraj link', 'Copy link'),
-  kopirano: () => t('map3d.share.copied', 'Link je kopiran', 'Link copied'),
-  pravim: () => t('map3d.share.making', 'Pravim sliku…', 'Making the image…'),
-  greska: () => t('map3d.share.failed', 'Slika se nije napravila. Pokušajte ponovo.', 'The image could not be made. Please try again.'),
-  pregled: () => t('map3d.share.preview', 'Pregled slike', 'Image preview'),
-  autor: () => t('map3d.share.author', 'Autor: Meho Ćatić', 'Author: Meho Ćatić'),
-  tekst: () => t('map3d.share.text', '3D mapa Sanskog Mosta', '3D map of Sanski Most'),
-  zatvori: () => tekst('map3d.close') || (engleski() ? 'Close' : 'Zatvori'),
+  post: () => t('map3d.share.post', 'Objava', 'Post', 'Beitrag'),
+  kvadrat: () => t('map3d.share.square', 'Kvadrat', 'Square', 'Quadrat'),
+  podijeli: () => t('map3d.share.share', 'Podijeli', 'Share', 'Teilen'),
+  sacuvaj: () => t('map3d.share.save', 'Sačuvaj', 'Save', 'Speichern'),
+  kopiraj: () => t('map3d.share.copy', 'Kopiraj link', 'Copy link', 'Link kopieren'),
+  kopirano: () => t('map3d.share.copied', 'Link je kopiran', 'Link copied', 'Link kopiert'),
+  pravim: () => t('map3d.share.making', 'Pravim sliku…', 'Making the image…', 'Das Bild wird erstellt…'),
+  greska: () => t('map3d.share.failed', 'Slika se nije napravila. Pokušajte ponovo.', 'The image could not be made. Please try again.', 'Das Bild konnte nicht erstellt werden. Bitte versuchen Sie es noch einmal.'),
+  pregled: () => t('map3d.share.preview', 'Pregled slike', 'Image preview', 'Bildvorschau'),
+  autor: () => t('map3d.share.author', 'Autor: Meho Ćatić', 'Author: Meho Ćatić', 'Autor: Meho Ćatić'),
+  tekst: () => t('map3d.share.text', '3D mapa Sanskog Mosta', '3D map of Sanski Most', '3D-Karte von Sanski Most'),
+  zatvori: () => tekst('map3d.close') || poJeziku('Zatvori', 'Close', 'Schließen'),
 };
 const ADRESA_SAJTA = 'hellosanskimost.com/3d-mapa';
 

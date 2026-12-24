@@ -2,7 +2,7 @@
 // obris crta preko njih iz tlocrta i visine objekta (public/mapa/objekti.json), u bilo kojem uglu.
 import { IKONE } from './ikone';
 import { fotografijeMjesta } from './fotografije-mjesta';
-import { engleski, naziv as nazivEn, vrsta as vrstaEn, opis as opisEn, potpis as potpisEn, tekst } from './jezik';
+import { jezik, naziv as nazivEn, vrsta as vrstaEn, opis as opisEn, potpis as potpisEn, tekst } from './jezik';
 
 type Vektor = [number, number, number];
 type Dio = { p: [number, number, number?][]; z: number; v: number }; // Tlocrt s neobaveznom visinom terena po tački.
@@ -156,7 +156,7 @@ export function postaviOdabir(korijen: HTMLElement, objekti: Objekat[], prikaz: 
     }
     if (opisO) sadrzaj.append(element('p', 'kt-opis', opisO));
     if (fotografija?.mjesto) {
-      sadrzaj.append(poveznica('kt-veza', tekst('map3d.more'), '/place?slug=' + encodeURIComponent(fotografija.mjesto) + (engleski() ? '&lang=en' : '')));
+      sadrzaj.append(poveznica('kt-veza', tekst('map3d.more'), '/place?slug=' + encodeURIComponent(fotografija.mjesto) + (jezik() !== 'bs' ? '&lang=' + jezik() : '')));
     } else if (o.veza && /^https:\/\//.test(o.veza)) {
       sadrzaj.append(poveznica('kt-veza', tekst('map3d.more'), o.veza));
     }

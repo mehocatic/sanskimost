@@ -74,18 +74,24 @@ test('i18n: EN i BS imaju isti skup kljuceva (pravilo iz CLAUDE.md)', () => {
     { onlyEn: [], onlyBs: [], counts: [en.size, en.size] });
 });
 
+test('i18n: DE ima isti skup kljuceva kao EN', () => {
+  const en = new Set(flatKeys(I18N.en)), de = new Set(flatKeys(I18N.de));
+  const onlyEn = [...en].filter(k => !de.has(k)), onlyDe = [...de].filter(k => !en.has(k));
+  assert.deepEqual({ onlyEn: onlyEn.slice(0, 20), onlyDe: onlyDe.slice(0, 20) }, { onlyEn: [], onlyDe: [] });
+});
+
 test('i18n: nema praznih vrijednosti ni nepodudarnih {var} oznaka', () => {
   const get = (o, k) => k.split('.').reduce((a, p) => a?.[p], o);
   const flat = (o, l) => Object.fromEntries(Object.entries(o).filter(([k]) => typeof o[k] === 'string'));
   const empty = [], vars = [];
-  for (const l of ['en', 'bs']) for (const [k, v] of Object.entries(I18N[l])) {
+  for (const l of ['en', 'bs', 'de']) for (const [k, v] of Object.entries(I18N[l])) {
     if (typeof v === 'string' && !v.trim()) empty.push(`${l}:${k}`);
   }
-  for (const [k, v] of Object.entries(I18N.en)) {
-    const b = I18N.bs[k];
+  for (const l of ['bs', 'de']) for (const [k, v] of Object.entries(I18N.en)) {
+    const b = I18N[l][k];
     if (typeof v !== 'string' || typeof b !== 'string') continue;
     const a1 = (v.match(/\{\w+\}/g) || []).sort().join(), b1 = (b.match(/\{\w+\}/g) || []).sort().join();
-    if (a1 !== b1) vars.push(`${k}: ${a1} <> ${b1}`);
+    if (a1 !== b1) vars.push(`${l}:${k}: ${a1} <> ${b1}`);
   }
   assert.deepEqual(empty, [], 'prazni tekstovi');
   assert.deepEqual(vars, [], 'razlicite {var} oznake');
@@ -95,13 +101,13 @@ test('i18n: svaki data-i18n kljuc iz HTML-a postoji u oba jezika', async t => {
   for (const f of PAGES) await t.test(f, () => {
     const keys = [...read(f).matchAll(/data-i18n(?:-html)?="([^"]+)"/g)].map(m => m[1]);
     const attrs = [...read(f).matchAll(/data-i18n-attr="([^"]+)"/g)].flatMap(m => m[1].split(';').map(x => x.split(':')[1]));
-    const miss = [...new Set([...keys, ...attrs])].filter(k => k && !(k in I18N.en && k in I18N.bs));
+    const miss = [...new Set([...keys, ...attrs])].filter(k => k && !(k in I18N.en && k in I18N.bs && k in I18N.de));
     assert.deepEqual(miss, []);
   });
 });
 
 test('Pravilo: bez em dasha u tekstovima i HTML-u (en dash u rasponu godina je dopusten)', () => {
-  const files = [...PAGES, 'i18n/en.js', 'i18n/bs.js', ...fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f)];
+  const files = [...PAGES, 'i18n/en.js', 'i18n/bs.js', 'i18n/de.js', ...fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f)];
   const hits = [];
   for (const f of files) read(f).split('\n').forEach((l, i) => { if (l.includes(String.fromCharCode(0x2014)) && !/^\s*(\/\/|\*|\/\*)/.test(l)) hits.push(`${f}:${i + 1}`); });
   assert.deepEqual(hits.slice(0, 15), [], `ukupno ${hits.length}`);
@@ -124,7 +130,7 @@ test('Podaci: mjesta imaju jedinstven slug, koordinate u Bosni i tekst u oba jez
       const [la, lo] = p.coords;
       assert.ok(la > 44.2 && la < 45.0 && lo > 16.3 && lo < 17.2, `${p.slug} koordinate izvan Sanskog Mosta: ${p.coords}`);
     }
-    for (const l of ['en', 'bs']) {
+    for (const l of ['en', 'bs', 'de']) {
       const tx = I18N[l].places?.[p.slug];
       assert.ok(tx && tx.name && tx.short, `${p.slug} nema tekst (${l})`);
     }
@@ -184,13 +190,14 @@ test('SEO: og:url i canonical odgovaraju domeni', () => {
   }
 });
 
-test('SEO: hreflang bs, en i x-default na stranicama s og:url', () => {
+test('SEO: hreflang bs, en, de i x-default na stranicama s og:url', () => {
   for (const f of PAGES) {
     const h = read(f);
     const og = h.match(/property="og:url" content="([^"]+)"/);
     if (!og) continue;
-    for (const l of ['bs', 'en', 'x-default']) assert.match(h, new RegExp(`hreflang="${l}" href="https://hellosanskimost\\.com/`), `${f} ${l}`);
+    for (const l of ['bs', 'en', 'de', 'x-default']) assert.match(h, new RegExp(`hreflang="${l}" href="https://hellosanskimost\\.com/`), `${f} ${l}`);
     assert.ok(h.includes(`hreflang="en" href="${og[1]}?lang=en"`), `${f} en adresa`);
+    assert.ok(h.includes(`hreflang="de" href="${og[1]}?lang=de"`), `${f} de adresa`);
   }
 });
 

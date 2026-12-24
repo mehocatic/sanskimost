@@ -150,8 +150,11 @@ window.QuizRanked = (() => {
         if (!photo) throw new Error('unknown_photo');
         return {kind: 'photo', p: {...photo}, to: row.to};
       }
-      const q = {id: row.id, t: row.kind, q: row.q};
-      if (row.kind === 'choice') q.o = row.bs.map((v, i) => [v, row.en[i]]);
+      // German is not stored on the server: it comes from the local bank (js/data/pogodi-data.js), only when the Bosnian question there is the same
+      const local = (window.KVQ || []).find(x => x.id === row.id && Array.isArray(x.q) && x.q[0] === row.q[0]);
+      const de = (v, i) => { const o = local && local.o && local.o[i]; return Array.isArray(o) && o[0] === v ? o[2] : undefined; };
+      const q = {id: row.id, t: row.kind, q: local && local.q[2] ? [row.q[0], row.q[1], local.q[2]] : row.q, aDe: local && local.a && local.a[2]};
+      if (row.kind === 'choice') q.o = row.bs.map((v, i) => de(v, i) ? [v, row.en[i], de(v, i)] : [v, row.en[i]]);
       else Object.assign(q, {f: row.f, to: row.to, u: row.u});
       return {kind: row.kind, q};
     });
