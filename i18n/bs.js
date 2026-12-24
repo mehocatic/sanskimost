@@ -671,6 +671,8 @@ I18N.bs = {
   'lb.photo': 'Fotografija',
   'lb.source': 'Izvor',
   'place.archive': 'Arhiv',
+  // the lamp over the cave photo (js/lamp.js)
+  'place.lamp.mouse': 'Svjetlo prati miš.',
 
   // "then and now" photos (thennow.js)
   'tn.old': 'Nekad',
