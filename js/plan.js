@@ -350,8 +350,8 @@
             <p>${esc(t('plan.stay.tip'))}</p>
             <div class="spa"><span class="lbl">${esc(t('plan.stay.spa.k'))}</span><h4>${esc(t('plan.stay.spa.t'))}</h4><p>${esc(t('plan.stay.spa'))}</p></div>
             <div class="spa camp" id="kamp"><span class="lbl">${esc(t('plan.stay.camp.k'))}</span><h4>${esc(t('plan.stay.camp.t'))}</h4>
-              <p>${esc(t('plan.stay.camp'))}</p><p>${esc(t('plan.stay.camp.has'))}</p><p>${esc(t('plan.stay.camp.pay'))}</p>
-              <p class="camp-a"><a href="explore?place=kamp-san#camping">${esc(t('plan.stay.camp.map'))} →</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=44.690969,16.7255842" rel="noopener" target="_blank">${esc(t('plan.stay.camp.nav'))} ↗</a><a href="tel:+387603356470">060 33 56 470</a></p>
+              <p>${esc(t('plan.stay.camp'))}</p>
+              <p class="camp-a"><a href="explore?place=kamp-san#camping">${esc(t('plan.stay.camp.map'))} →</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=44.690969,16.7255842" rel="noopener" target="_blank">${esc(t('plan.stay.camp.nav'))} ↗</a></p>
               <p class="fine">${esc(t('plan.stay.camp.safe'))}</p></div>
             <p><a class="ext" href="https://exploresanskimost.ba/planiraj-posjetu/" rel="noopener" target="_blank">${esc(t('plan.stay.list'))} ↗</a></p>
             <p class="fine">${esc(t('plan.stay.tz'))} · Prijedorska 5 · <a href="tel:+38761355120">061 355 120</a></p>
