@@ -1087,12 +1087,10 @@ I18N.en = {
   'plan.stay.spa.k': 'Spa',
   'plan.stay.spa.t': 'Sanska Ilidža',
   'plan.stay.spa': 'About 13 km upstream, at the foot of Mulež: thermal pools, healing mud and rooms. Check the opening hours before you go.',
-  // campsite: price, facilities and cash only are from campercontact.com #196499 and Google reviews, not from the owner; TODO(verify)
+  // campsite: only the name, place and distance until the owner confirms the rest (Meho, 2026-12-24)
   'plan.stay.camp.k': 'Campsite',
   'plan.stay.camp.t': 'SAN Soul and Nature',
   'plan.stay.camp': 'At the mouth of the Sanica into the Sana, in Begići near Hrustovo. About 13 km from the centre, 15 minutes by car.',
-  'plan.stay.camp.has': 'Grass pitches for campervans, electricity, showers, a guest kitchen, Wi-Fi and a washing machine. Dogs are allowed.',
-  'plan.stay.camp.pay': 'About €25 a night for two (2026). Cash only, in euros or KM. Call ahead to check for free pitches.',
   'plan.stay.camp.map': 'On the map',
   'plan.stay.camp.nav': 'Directions',
   'plan.stay.camp.safe': 'Camp only at campsites. Stay on roads and marked paths: Bosnia and Herzegovina still has areas suspected of mines.',
