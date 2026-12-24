@@ -77,7 +77,7 @@
     const g = polar(co);
     return { ...g, dir: Math.round(g.deg / 45) % 8 };
   }
-  const num = km => km >= 10 ? String(Math.round(km)) : (Math.round(km * 10) / 10).toString().replace('.', I18n.lang === 'bs' ? ',' : '.');
+  const num = km => km >= 10 ? String(Math.round(km)) : (Math.round(km * 10) / 10).toString().replace('.', I18n.lang === 'en' ? '.' : ',');
   const centre = c => { const g = geo(c); return g && g.km < .4; };
   const kmOf = c => c.km || (geo(c) ? geo(c).km : Infinity);
   const dirWord = c => { const g = geo(c); return g && g.km >= .4 ? t('vis.dirs').split(',')[g.dir] : ''; };

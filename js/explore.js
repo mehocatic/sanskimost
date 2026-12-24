@@ -66,7 +66,7 @@
     return Math.round(((Math.atan2(y, x) * 180 / Math.PI + 360) % 360) / 45) % 8;
   };
   // one decimal under 10 km; a decimal comma in Bosnian
-  const fmtKm = d => { const s = String(d < 10 ? Math.round(d * 10) / 10 : Math.round(d)); return (I18n.lang === 'bs' ? s.replace('.', ',') : s) + ' km'; };
+  const fmtKm = d => { const s = String(d < 10 ? Math.round(d * 10) / 10 : Math.round(d)); return (I18n.lang === 'en' ? s : s.replace('.', ',')) + ' km'; };
   const inTown = p => km(CENTRE, p.coords) < .8;
   const fromCentre = p => inTown(p) ? t('vis.centre') : `${fmtKm(km(CENTRE, p.coords))} · ${t('vis.dirs').split(',')[bearing(CENTRE, p.coords)]}`;
 
