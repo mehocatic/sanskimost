@@ -133,7 +133,8 @@
   };
   // a miss is judged in "photo years": the same share of the ruler counts the same on every scale
   const grade = e => e <= 3 ? 'g' : (e <= 10 ? 'm' : 'b');
-  const verdict = (e, d) => t(d === 0 ? 'kv.v.exact' : e <= 2 ? 'kv.v.close' : e <= 5 ? 'kv.v.near' : e <= 10 ? 'kv.v.ok' : e <= 20 ? 'kv.v.far' : 'kv.v.miss');
+  // only years can be "exact to the year" or "the wrong era", and an era only when it is more than 20 years off
+  const verdict = (e, d, isYear) => t(d === 0 ? (isYear ? 'kv.v.exact' : 'kv.v.right') : e <= 2 ? 'kv.v.close' : e <= 5 ? 'kv.v.near' : e <= 10 ? 'kv.v.ok' : e > 20 && isYear && d > 20 ? 'kv.v.miss' : 'kv.v.far');
   // the same names for every length: the share of the most a game can give (three mistakes: the number of right answers)
   const rankKey = (s, game, max) => { const k = game === 'surv' ? Math.min(1, s / 1500) * 1000 : s / (max || 1000) * 1000; return k >= 900 ? 'kv.r.5' : k >= 750 ? 'kv.r.4' : k >= 550 ? 'kv.r.3' : k >= 350 ? 'kv.r.2' : 'kv.r.1'; };
   const rank = score => t(rankKey(score,mode,MAX()));
@@ -334,10 +335,10 @@
       $('kv-verdict').textContent = t(x.pts ? 'kv.v.right' : 'kv.v.wrong');
       $('kv-pts').textContent = (x.pts ? '' : t('kv.yourpick', { pick: T(r.q.o[x.guess - 1]) }) + ' · ') + t('kv.pts', { n: x.pts });
     } else if (r.kind === 'map') {
-      $('kv-verdict').textContent = t(x.pts === 100 ? 'kv.v.right' : x.pts === 0 ? 'kv.v.far' : 'kv.v.near');
+      $('kv-verdict').textContent = x.pts === 100 ? t('kv.v.right') : verdict(x.e, x.d, false);
       $('kv-pts').textContent = window.QuizMap.distanceText(x.d) + ' · ' + t('kv.pts', { n: x.pts });
     } else {
-      $('kv-verdict').textContent = verdict(x.e, x.d);
+      $('kv-verdict').textContent = verdict(x.e, x.d, r.kind !== 'num');
       $('kv-pts').textContent = (x.d ? t('kv.off', { years: r.kind === 'num' ? `${nf(x.d)} ${r.q.u}` : years(x.d), guess: fmt(x.guess) }) + ' · ' : '') + t('kv.pts', { n: x.pts });
     }
     $('kv-cap').textContent = photo ? t(r.p.cap) : r.q ? T(r.q.a) : '';
@@ -375,7 +376,7 @@
   function end() {
     if (mode === 'daily') return endDaily();
     $('kv-shot').parentElement.hidden = false; $('kv-dl').hidden = false; $('kv-again').hidden = false;
-    const yrs = log.filter(x => ['photo', 'year', 'num'].includes(x.r.kind));
+    const yrs = log.filter(x => ['photo', 'year'].includes(x.r.kind));
     const avg = yrs.length ? Math.round(yrs.reduce((s, x) => s + x.e, 0) / yrs.length) : 0;
     let b = best();
     if (total > b) { try { localStorage.setItem(KEY(), total); } catch (e) { /* not kept */ } b = total; }
