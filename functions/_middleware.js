@@ -1,0 +1,17 @@
+// Privatna proba. Fajlovi u folderu f/ su šifrovani, a ključ je samo u linku koji je poslan.
+const UNTIL = Date.UTC(2027, 0, 9), TYPE = {html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', txt: 'text/plain; charset=utf-8', bin: 'application/octet-stream', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', mp3: 'audio/mpeg', woff2: 'font/woff2'}, ZIP = new Set(['html', 'js', 'css', 'json', 'txt', 'bin']);
+const te = new TextEncoder(), sha = s => crypto.subtle.digest('SHA-256', te.encode(s)), keys = new Map();
+const open = k => { if (!keys.has(k)) { if (keys.size > 20) keys.clear(); keys.set(k, (async () => ({c: await crypto.subtle.importKey('raw', await sha('sadrzaj:' + k), 'AES-GCM', false, ['decrypt']), n: await crypto.subtle.importKey('raw', await sha('ime:' + k), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign'])}))()); } return keys.get(k); };
+const HEAD = {'X-Robots-Tag': 'noindex, nofollow, noarchive', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff'};
+const note = (t, status) => new Response(`<!DOCTYPE html><html lang="bs"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Privatna proba</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0b2527;color:#fff;font:600 20px/1.5 system-ui,sans-serif;text-align:center"><p style="padding:24px;max-width:22em">${t}</p>`, {status, headers: {...HEAD, 'Content-Type': TYPE.html, 'Cache-Control': 'no-store'}});
+export async function onRequest({request, env}) {
+  const u = new URL(request.url); if (request.method !== 'GET' && request.method !== 'HEAD') return note('Ova stranica nije dostupna.', 405);
+  if (Date.now() > UNTIL) return note('Proba je završena i ovaj link više ne radi.', 410);
+  const q = u.searchParams.get('k'); if (q) return /^[\w-]{22}$/.test(q) ? new Response(null, {status: 302, headers: {...HEAD, Location: '/', 'Cache-Control': 'no-store', 'Set-Cookie': `proba=${q}; Path=/; Max-Age=1209600; HttpOnly; Secure; SameSite=Lax`}}) : note('Link nije potpun. Otvori cijeli link koji ti je poslan.', 403);
+  const k = /(?:^|;\s*)proba=([\w-]{22})(?:;|$)/.exec(request.headers.get('Cookie') || '')?.[1]; if (!k) return note('Ovo je privatna proba. Otvori je linkom koji ti je poslan.', 403);
+  let p; try { p = decodeURIComponent(u.pathname).slice(1) || 'index.html'; } catch { return note('Te stranice nema.', 404); }
+  const {c, n} = await open(k), name = [...new Uint8Array(await crypto.subtle.sign('HMAC', n, te.encode(p)))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 40), r = await env.ASSETS.fetch(new URL('/f/' + name, u)); if (r.status !== 200) return p === 'index.html' ? note('Link nije ispravan. Otvori cijeli link koji ti je poslan.', 403) : note('Te stranice nema.', 404);
+  const e = new Uint8Array(await r.arrayBuffer()); let b; try { b = await crypto.subtle.decrypt({name: 'AES-GCM', iv: e.subarray(0, 12)}, c, e.subarray(12)); } catch { return note('Te stranice nema.', 404); }
+  const x = p.split('.').pop(), z = ZIP.has(x), h = {...HEAD, 'Content-Type': TYPE[x] || TYPE.bin, 'Cache-Control': x === 'html' ? 'private, no-cache' : 'private, max-age=3600'}; if (z) h['Content-Encoding'] = 'gzip';
+  return new Response(b, z ? {headers: h, encodeBody: 'manual'} : {headers: h});
+}
